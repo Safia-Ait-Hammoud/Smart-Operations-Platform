@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+venv/
+.env
+__pycache__/
+*.pyc
