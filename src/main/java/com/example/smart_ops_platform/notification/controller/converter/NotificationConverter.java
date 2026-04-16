@@ -12,7 +12,11 @@ public class NotificationConverter {
         dto.setMessage(entity.getMessage());
         dto.setIsRead(entity.getIsRead());
         dto.setCreatedAt(entity.getCreatedAt());
-        dto.setRecipientId(entity.getRecipient() != null ? entity.getRecipient().getEmail() : null);
+        dto.setRecipientId(
+                entity.getRecipient() != null
+                        ? entity.getRecipient().getId()   // ✅ Long
+                        : null
+        );
         return dto;
     }
     // Add fromDto if needed

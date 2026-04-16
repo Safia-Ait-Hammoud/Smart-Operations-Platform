@@ -10,7 +10,7 @@ public class NotificationDto {
     private String message;
     private Boolean isRead;
     private LocalDateTime createdAt;
-    private String recipientId;
+    private Long recipientId;
 
     // Getters and setters
     public Long getId() {
@@ -61,11 +61,11 @@ public class NotificationDto {
         this.createdAt = createdAt;
     }
 
-    public String getRecipientId() {
+    public Long getRecipientId() {
         return recipientId;
     }
 
-    public void setRecipientId(String recipientId) {
+    public void setRecipientId(Long recipientId) {
         this.recipientId = recipientId;
     }
 }

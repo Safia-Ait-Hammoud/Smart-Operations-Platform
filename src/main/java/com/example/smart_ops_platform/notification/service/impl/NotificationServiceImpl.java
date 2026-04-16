@@ -1,5 +1,7 @@
 package com.example.smart_ops_platform.notification.service.impl;
 
+import com.example.smart_ops_platform.User_Management.bean.User;
+import com.example.smart_ops_platform.User_Management.repository.UserRepository;
 import com.example.smart_ops_platform.notification.bean.Notification;
 import com.example.smart_ops_platform.notification.controller.converter.NotificationConverter;
 import com.example.smart_ops_platform.notification.controller.dto.NotificationDto;
@@ -13,6 +15,9 @@ import java.util.stream.Collectors;
 
 @Service
 public class NotificationServiceImpl implements NotificationService {
+    @Autowired
+    private UserRepository userRepository;
+
     @Autowired
     private NotificationRepository notificationRepository;
 
@@ -37,6 +42,11 @@ public class NotificationServiceImpl implements NotificationService {
         entity.setTitle(dto.getTitle());
         entity.setMessage(dto.getMessage());
         entity.setIsRead(false);
+        User user = userRepository.findById(dto.getRecipientId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        entity.setRecipient(user);
+
         Notification saved = notificationRepository.save(entity);
         return NotificationConverter.toDto(saved);
     }
