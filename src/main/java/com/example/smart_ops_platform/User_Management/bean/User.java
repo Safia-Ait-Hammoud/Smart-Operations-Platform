@@ -7,12 +7,12 @@ import com.example.smart_ops_platform.bean_enums.Role;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "user")
+@Table(name = "users")
 
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     private String firstName;
     private String lastName;
@@ -22,34 +22,36 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    private boolean isActive;
+    private Boolean active;
 
     private LocalDateTime createdAt;
 
     public String getFullName() {
         return firstName + " " + lastName;
     }
-
-    public User(long id, String firstName, String lastName, String email, String password, Role role, boolean isActive,
-            LocalDateTime createdAt) {
+    @PrePersist
+    public void prePersist() {
+        this.createdAt = LocalDateTime.now();
+    }
+    public User(long id, String firstName, String lastName, String email, String password, Role role, Boolean active) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.password = password;
         this.role = role;
-        this.isActive = isActive;
-        this.createdAt = createdAt;
+        this.active = active;
+        this.createdAt = LocalDateTime.now();
     }
 
     public User() {
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -93,12 +95,12 @@ public class User {
         this.role = role;
     }
 
-    public boolean isActive() {
-        return isActive;
+    public Boolean getactive() {
+        return active;
     }
 
-    public void setActive(boolean active) {
-        isActive = active;
+    public void setactive(Boolean active) {
+        this.active = active;
     }
 
     public LocalDateTime getCreatedAt() {

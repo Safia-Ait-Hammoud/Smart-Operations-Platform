@@ -10,7 +10,7 @@ public class UserDto {
     private String email;
     private String password;
     private Role role;
-    private boolean isActive;
+    private Boolean active;
     private LocalDateTime createdAt;
 
     public Long getId() {
@@ -61,12 +61,12 @@ public class UserDto {
         this.role = role;
     }
 
-    public boolean isActive() {
-        return isActive;
+    public Boolean getActive() {
+        return active;
     }
 
-    public void setActive(boolean active) {
-        isActive = active;
+    public void setActive(Boolean active) {
+        this.active = active;
     }
 
     public LocalDateTime getCreatedAt() {
