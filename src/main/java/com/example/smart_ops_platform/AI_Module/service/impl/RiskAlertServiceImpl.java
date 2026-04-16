@@ -1,7 +1,7 @@
 package com.example.smart_ops_platform.AI_Module.service.impl;
 
 import com.example.smart_ops_platform.AI_Module.bean.RiskAlert;
-import com.example.smart_ops_platform.AI_Module.bean.Employee;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 import com.example.smart_ops_platform.AI_Module.repository.RiskAlertRepository;
 import com.example.smart_ops_platform.AI_Module.service.facade.RiskAlertService;
 import org.springframework.stereotype.Service;

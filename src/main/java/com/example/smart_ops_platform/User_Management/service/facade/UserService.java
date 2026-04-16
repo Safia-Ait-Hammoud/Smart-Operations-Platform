@@ -1,18 +1,18 @@
 package com.example.smart_ops_platform.User_Management.service.facade;
 
-import com.example.smart_ops_platform.User_Management.bean.user;
+import com.example.smart_ops_platform.User_Management.bean.User;
 import java.util.List;
 
 public interface UserService {
-    List<user> findAll();
+    List<User> findAll();
 
-    user findById(Long id);
+    User findById(Long id);
 
-    user save(user u);
+    User save(User u);
 
-    user update(user u);
+    User update(User u);
 
     int deleteById(Long id);
 
-    user findByEmail(String email);
+    User findByEmail(String email);
 }

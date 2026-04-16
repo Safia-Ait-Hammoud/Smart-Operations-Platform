@@ -1,6 +1,7 @@
 package com.example.smart_ops_platform.AI_Module.bean;
 
 import jakarta.persistence.*;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 import java.time.LocalDate;
 
 @Entity
@@ -17,16 +18,17 @@ public class ProductivityScore {
     private Double score;
     private Integer tasksCompleted;
     private Integer tasksAssigned;
-    private Double  onTimeDeliveryRate;
+    private Double onTimeDeliveryRate;
     private Integer leaveFrequency;
     private Integer sickLeaveDays;
-    private Double  hoursRatio;
+    private Double hoursRatio;
 
     private LocalDate periodStart;
     private LocalDate periodEnd;
 
     public Double getCompletionRate() {
-        if (tasksAssigned == null || tasksAssigned == 0) return 0.0;
+        if (tasksAssigned == null || tasksAssigned == 0)
+            return 0.0;
         return (double) tasksCompleted / tasksAssigned;
     }
 

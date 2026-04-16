@@ -1,14 +1,16 @@
 package com.example.smart_ops_platform.AI_Module.bean;
+
 import com.example.smart_ops_platform.bean_enums.*;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-
 
 @Entity
 @Table(name = "risk_alerts")
 public class RiskAlert {
 
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne
@@ -16,9 +18,9 @@ public class RiskAlert {
     private Employee employee;
 
     @Enumerated(EnumType.STRING)
-    private RiskLevel riskLevel;        // LOW, MEDIUM, HIGH, CRITICAL
+    private RiskLevel riskLevel; // LOW, MEDIUM, HIGH, CRITICAL
 
-    private String riskType;            // SURCHARGE, ABSENTEISME, BAISSE_PERFORMANCE, MIXTE
+    private String riskType; // SURCHARGE, ABSENTEISME, BAISSE_PERFORMANCE, MIXTE
     private String description;
 
     @Column(nullable = false)

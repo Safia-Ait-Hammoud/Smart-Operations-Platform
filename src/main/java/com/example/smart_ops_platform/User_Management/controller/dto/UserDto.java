@@ -1,7 +1,7 @@
 package com.example.smart_ops_platform.User_Management.controller.dto;
 
 import java.time.LocalDateTime;
-import javax.management.relation.Role;
+import com.example.smart_ops_platform.bean_enums.Role;
 
 public class UserDto {
     private Long id;

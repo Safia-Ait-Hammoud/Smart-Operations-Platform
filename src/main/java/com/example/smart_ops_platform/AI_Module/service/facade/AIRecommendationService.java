@@ -1,7 +1,7 @@
 package com.example.smart_ops_platform.AI_Module.service.facade;
 
 import com.example.smart_ops_platform.AI_Module.bean.AIRecommendation;
-import com.example.smart_ops_platform.AI_Module.bean.Task;
+import com.example.smart_ops_platform.Project_Management.bean.Task;
 
 import java.util.List;
 

@@ -24,8 +24,12 @@ public class NotificationServiceImpl implements NotificationService {
 
     @Override
     public NotificationDto create(NotificationDto dto) {
-        // Conversion from DTO to entity and save logic should be implemented here
-        // For now, just return the input dto as a stub
-        return dto;
+        Notification entity = new Notification();
+        entity.setType(dto.getType());
+        entity.setTitle(dto.getTitle());
+        entity.setMessage(dto.getMessage());
+        entity.setIsRead(false);
+        Notification saved = notificationRepository.save(entity);
+        return NotificationConverter.toDto(saved);
     }
 }

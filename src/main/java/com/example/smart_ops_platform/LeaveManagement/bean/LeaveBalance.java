@@ -2,7 +2,7 @@ package com.example.smart_ops_platform.LeaveManagement.bean;
 
 
 import jakarta.persistence.*;
-import org.apache.catalina.User;
+import com.example.smart_ops_platform.User_Management.bean.User;
 
 
 @Entity

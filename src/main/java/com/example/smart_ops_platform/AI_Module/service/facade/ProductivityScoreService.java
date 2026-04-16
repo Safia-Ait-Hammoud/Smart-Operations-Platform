@@ -1,7 +1,7 @@
 package com.example.smart_ops_platform.AI_Module.service.facade;
 
 import com.example.smart_ops_platform.AI_Module.bean.ProductivityScore;
-import com.example.smart_ops_platform.AI_Module.bean.Employee;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 
 import java.time.LocalDate;
 import java.util.List;

@@ -2,8 +2,8 @@ package com.example.smart_ops_platform.AI_Module.controller.converter;
 
 import com.example.smart_ops_platform.AI_Module.bean.AIRecommendation;
 import com.example.smart_ops_platform.AI_Module.controller.dto.AIRecommendationDTO;
-import com.example.smart_ops_platform.AI_Module.bean.Task;
-import com.example.smart_ops_platform.AI_Module.bean.Employee;
+import com.example.smart_ops_platform.Project_Management.bean.Task;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;

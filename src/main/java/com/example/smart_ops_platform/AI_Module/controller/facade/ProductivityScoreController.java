@@ -3,6 +3,8 @@ package com.example.smart_ops_platform.AI_Module.controller.facade;
 import com.example.smart_ops_platform.AI_Module.controller.converter.ProductivityScoreConverter;
 import com.example.smart_ops_platform.AI_Module.controller.dto.ProductivityScoreDTO;
 import com.example.smart_ops_platform.AI_Module.service.facade.ProductivityScoreService;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
+import com.example.smart_ops_platform.User_Management.repository.EmployeeRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,8 +33,7 @@ public class ProductivityScoreController {
         Employee employee = employeeRepository.findById(dto.getEmployeeId()).orElseThrow();
 
         return ResponseEntity.ok(
-                converter.toDto(service.save(converter.toEntity(dto, employee)))
-        );
+                converter.toDto(service.save(converter.toEntity(dto, employee))));
     }
 
     @GetMapping("/employee/{employeeId}")
@@ -44,7 +45,6 @@ public class ProductivityScoreController {
                 service.findByEmployee(employee)
                         .stream()
                         .map(converter::toDto)
-                        .toList()
-        );
+                        .toList());
     }
 }

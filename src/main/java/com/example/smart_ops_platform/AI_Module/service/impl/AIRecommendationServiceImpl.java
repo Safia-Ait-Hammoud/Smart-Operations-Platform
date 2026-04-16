@@ -1,7 +1,7 @@
 package com.example.smart_ops_platform.AI_Module.service.impl;
 
 import com.example.smart_ops_platform.AI_Module.bean.AIRecommendation;
-import com.example.smart_ops_platform.AI_Module.bean.Task;
+import com.example.smart_ops_platform.Project_Management.bean.Task;
 import com.example.smart_ops_platform.AI_Module.repository.AIRecommendationRepository;
 import com.example.smart_ops_platform.AI_Module.service.facade.AIRecommendationService;
 import org.springframework.stereotype.Service;

@@ -2,7 +2,7 @@ package com.example.smart_ops_platform.AI_Module.controller.converter;
 
 import com.example.smart_ops_platform.AI_Module.bean.ProductivityScore;
 import com.example.smart_ops_platform.AI_Module.controller.dto.ProductivityScoreDTO;
-import com.example.smart_ops_platform.AI_Module.bean.Employee;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 import org.springframework.stereotype.Component;
 
 @Component

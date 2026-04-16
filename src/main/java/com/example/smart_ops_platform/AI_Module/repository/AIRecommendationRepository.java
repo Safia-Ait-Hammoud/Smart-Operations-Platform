@@ -1,8 +1,8 @@
 package com.example.smart_ops_platform.AI_Module.repository;
 
 import com.example.smart_ops_platform.AI_Module.bean.AIRecommendation;
-import com.example.smart_ops_platform.AI_Module.bean.Task;
-import com.example.smart_ops_platform.AI_Module.bean.Employee;
+import com.example.smart_ops_platform.Project_Management.bean.Task;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

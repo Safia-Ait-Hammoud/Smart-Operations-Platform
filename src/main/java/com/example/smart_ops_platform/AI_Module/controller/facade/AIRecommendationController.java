@@ -4,6 +4,10 @@ import com.example.smart_ops_platform.AI_Module.bean.AIRecommendation;
 import com.example.smart_ops_platform.AI_Module.controller.converter.AIRecommendationConverter;
 import com.example.smart_ops_platform.AI_Module.controller.dto.AIRecommendationDTO;
 import com.example.smart_ops_platform.AI_Module.service.facade.AIRecommendationService;
+import com.example.smart_ops_platform.Project_Management.bean.Task;
+import com.example.smart_ops_platform.Project_Management.repository.TaskRepository;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
+import com.example.smart_ops_platform.User_Management.repository.EmployeeRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -49,8 +53,7 @@ public class AIRecommendationController {
                 service.findByTask(task)
                         .stream()
                         .map(converter::toDto)
-                        .toList()
-        );
+                        .toList());
     }
 
     @GetMapping("/task/{taskId}/ranked")
@@ -62,7 +65,6 @@ public class AIRecommendationController {
                 service.getRankedRecommendations(task)
                         .stream()
                         .map(converter::toDto)
-                        .toList()
-        );
+                        .toList());
     }
 }

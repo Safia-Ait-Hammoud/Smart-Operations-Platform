@@ -1,7 +1,8 @@
 package com.example.smart_ops_platform.AI_Module.bean;
 
 import jakarta.persistence.*;
-
+import com.example.smart_ops_platform.Project_Management.bean.Task;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 
 import java.time.LocalDateTime;
 

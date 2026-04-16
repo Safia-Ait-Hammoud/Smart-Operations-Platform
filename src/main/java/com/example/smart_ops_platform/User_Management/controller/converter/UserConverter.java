@@ -1,6 +1,6 @@
 package com.example.smart_ops_platform.User_Management.controller.converter;
 
-import com.example.smart_ops_platform.User_Management.bean.user;
+import com.example.smart_ops_platform.User_Management.bean.User;
 import com.example.smart_ops_platform.User_Management.controller.dto.UserDto;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Component;
@@ -9,7 +9,7 @@ import java.util.List;
 
 @Component
 public class UserConverter {
-    public UserDto toDto(user entity) {
+    public UserDto toDto(User entity) {
         if (entity == null)
             return null;
         UserDto dto = new UserDto();
@@ -17,15 +17,15 @@ public class UserConverter {
         return dto;
     }
 
-    public user toEntity(UserDto dto) {
+    public User toEntity(UserDto dto) {
         if (dto == null)
             return null;
-        user entity = new user();
+        User entity = new User();
         BeanUtils.copyProperties(dto, entity);
         return entity;
     }
 
-    public List<UserDto> toDtos(List<user> list) {
+    public List<UserDto> toDtos(List<User> list) {
         if (list == null)
             return new ArrayList<>();
         List<UserDto> dtos = new ArrayList<>();

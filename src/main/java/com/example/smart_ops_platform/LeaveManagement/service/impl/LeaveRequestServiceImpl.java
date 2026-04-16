@@ -24,8 +24,13 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
 
     @Override
     public LeaveRequestDto create(LeaveRequestDto dto) {
-        // Conversion from DTO to entity and save logic should be implemented here
-        // For now, just return the input dto as a stub
-        return dto;
+        LeaveRequest entity = new LeaveRequest();
+        entity.setType(dto.getType());
+        entity.setStatus(dto.getStatus());
+        entity.setStartDate(dto.getStartDate());
+        entity.setEndDate(dto.getEndDate());
+        entity.setReason(dto.getReason());
+        LeaveRequest saved = leaveRequestRepository.save(entity);
+        return LeaveRequestConverter.toDto(saved);
     }
 }

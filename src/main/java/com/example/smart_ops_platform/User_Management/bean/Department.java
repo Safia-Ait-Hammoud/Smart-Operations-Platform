@@ -1,13 +1,11 @@
 package com.example.smart_ops_platform.User_Management.bean;
 
 import jakarta.persistence.*;
-import org.springframework.data.annotation.Id;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import javax.management.relation.Role;
 @Entity
 @Table(name = "departments")
 public class Department {

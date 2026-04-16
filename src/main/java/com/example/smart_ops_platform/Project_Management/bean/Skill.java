@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.*;
 import java.util.List;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 
 @Entity
 @Table(name = "skill")
@@ -36,4 +37,4 @@ public class Skill {
     public List<Employee> getEmployees() { return employees; }
     public void setEmployees(List<Employee> employees) { this.employees = employees; }
 }
-}
+

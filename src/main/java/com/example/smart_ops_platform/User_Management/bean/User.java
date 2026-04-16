@@ -2,14 +2,14 @@ package com.example.smart_ops_platform.User_Management.bean;
 
 import java.time.LocalDateTime;
 
-import javax.management.relation.Role;
+import com.example.smart_ops_platform.bean_enums.Role;
 
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="user")
+@Table(name = "user")
 
-public class user {
+public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
@@ -30,7 +30,8 @@ public class user {
         return firstName + " " + lastName;
     }
 
-    public user(long id, String firstName, String lastName, String email, String password, Role role, boolean isActive, LocalDateTime createdAt) {
+    public User(long id, String firstName, String lastName, String email, String password, Role role, boolean isActive,
+            LocalDateTime createdAt) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -41,7 +42,7 @@ public class user {
         this.createdAt = createdAt;
     }
 
-    public user() {
+    public User() {
     }
 
     public long getId() {
@@ -108,4 +109,3 @@ public class user {
         this.createdAt = createdAt;
     }
 }
-

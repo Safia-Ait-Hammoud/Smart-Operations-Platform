@@ -3,6 +3,8 @@ package com.example.smart_ops_platform.AI_Module.controller.facade;
 import com.example.smart_ops_platform.AI_Module.controller.converter.RiskAlertConverter;
 import com.example.smart_ops_platform.AI_Module.controller.dto.RiskAlertDTO;
 import com.example.smart_ops_platform.AI_Module.service.facade.RiskAlertService;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
+import com.example.smart_ops_platform.User_Management.repository.EmployeeRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,8 +33,7 @@ public class RiskAlertController {
         Employee employee = employeeRepository.findById(dto.getEmployeeId()).orElseThrow();
 
         return ResponseEntity.ok(
-                converter.toDto(service.save(converter.toEntity(dto, employee)))
-        );
+                converter.toDto(service.save(converter.toEntity(dto, employee))));
     }
 
     @GetMapping("/employee/{employeeId}")
@@ -44,15 +45,13 @@ public class RiskAlertController {
                 service.findByEmployee(employee)
                         .stream()
                         .map(converter::toDto)
-                        .toList()
-        );
+                        .toList());
     }
 
     @PutMapping("/{id}/resolve")
     public ResponseEntity<RiskAlertDTO> resolve(@PathVariable Long id) {
 
         return ResponseEntity.ok(
-                converter.toDto(service.resolve(id))
-        );
+                converter.toDto(service.resolve(id)));
     }
 }

@@ -15,8 +15,8 @@ public class LeaveRequestConverter {
         dto.setManagerComment(entity.getManagerComment());
         dto.setHrComment(entity.getHrComment());
         dto.setCreatedAt(entity.getCreatedAt());
-        dto.setEmployeeId(entity.getEmployee() != null ? entity.getEmployee().getUsername() : null);
-        dto.setManagerId(entity.getManager() != null ? entity.getManager().getUsername() : null);
+        dto.setEmployeeId(entity.getEmployee() != null ? entity.getEmployee().getEmail() : null);
+        dto.setManagerId(entity.getManager() != null ? entity.getManager().getEmail() : null);
         return dto;
     }
     // Add fromDto if needed
