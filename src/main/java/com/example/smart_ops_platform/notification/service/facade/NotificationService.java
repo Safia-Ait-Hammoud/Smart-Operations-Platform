@@ -6,6 +6,11 @@ import java.util.List;
 public interface NotificationService {
     List<NotificationDto> findAll();
 
+    NotificationDto findById(Long id);
+
     NotificationDto create(NotificationDto dto);
-    // Add more service methods as needed
+
+    NotificationDto update(NotificationDto dto);
+
+    int deleteById(Long id);
 }

@@ -1,17 +1,25 @@
 package com.example.smart_ops_platform.AI_Module.service.impl;
 
 import com.example.smart_ops_platform.AI_Module.bean.RiskAlert;
+import com.example.smart_ops_platform.AI_Module.controller.converter.RiskAlertConverter;
+import com.example.smart_ops_platform.AI_Module.controller.dto.RiskAlertDTO;
 import com.example.smart_ops_platform.User_Management.bean.Employee;
 import com.example.smart_ops_platform.AI_Module.repository.RiskAlertRepository;
 import com.example.smart_ops_platform.AI_Module.service.facade.RiskAlertService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class RiskAlertServiceImpl implements RiskAlertService {
 
     private final RiskAlertRepository repository;
+
+    @Autowired
+    private RiskAlertConverter converter;
 
     public RiskAlertServiceImpl(RiskAlertRepository repository) {
         this.repository = repository;
@@ -44,5 +52,45 @@ public class RiskAlertServiceImpl implements RiskAlertService {
 
         alert.resolve();
         return repository.save(alert);
+    }
+
+    @Override
+    public List<RiskAlertDTO> findAll() {
+        return repository.findAll().stream()
+                .map(converter::toDto)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public RiskAlertDTO findById(Long id) {
+        return repository.findById(id)
+                .map(converter::toDto)
+                .orElse(null);
+    }
+
+    @Override
+    public RiskAlertDTO update(RiskAlertDTO dto) {
+        if (repository.findById(dto.getId()).isEmpty())
+            return null;
+        RiskAlert entity = repository.findById(dto.getId()).get();
+        if (dto.getRiskLevel() != null)
+            entity.setRiskLevel(dto.getRiskLevel());
+        if (dto.getRiskType() != null)
+            entity.setRiskType(dto.getRiskType());
+        if (dto.getDescription() != null)
+            entity.setDescription(dto.getDescription());
+        if (dto.getIsResolved() != null)
+            entity.setResolved(dto.getIsResolved());
+        RiskAlert updated = repository.save(entity);
+        return converter.toDto(updated);
+    }
+
+    @Override
+    @Transactional
+    public int deleteById(Long id) {
+        if (repository.findById(id).isEmpty())
+            return -1;
+        repository.deleteById(id);
+        return 1;
     }
 }
