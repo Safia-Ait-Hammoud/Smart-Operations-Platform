@@ -16,9 +16,9 @@ import logging
 import pandas as pd
 from datetime import datetime, timezone
 
-from utils.model_loader       import load_model, get_model_version
-from utils.experience_encoder import encode_experience
-from utils.skill_similarity   import compute_skill_similarity
+from app.utils.model_loader       import load_model, get_model_version
+from app.utils.experience_encoder import encode_experience
+from app.utils.skill_similarity   import compute_skill_similarity
 
 logger = logging.getLogger(__name__)
 
