@@ -1,6 +1,6 @@
 """
 Point d'entrée FastAPI — assemble les routes et configure l'application.
-Lancement : uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+Lancement : uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 """
 
 import logging
@@ -9,9 +9,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routes.recommendation_routes import router as recommendation_router
-from utils.model_loader   import load_model, load_metadata
-from utils.skill_similarity import warmup as sbert_warmup
+from app.routes.recommendation_routes import router as recommendation_router
+from app.utils.model_loader   import load_model, load_metadata
+from app.utils.skill_similarity import warmup as sbert_warmup
 
 # ─── Logging ───────────────────────────────────────────────────────────────────
 logging.basicConfig(

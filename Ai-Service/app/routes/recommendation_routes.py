@@ -10,12 +10,12 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, HTTPException, status
 
-from schemas.recommendation_schema import (
+from app.schemas.recommendation_schema import (
     PredictionRequest,
     PredictionResponse,
     ErrorResponse,
 )
-from services.recommendation_service import RecommendationService
+from app.services.recommendation_service import RecommendationService
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1", tags=["Recommendation"])
@@ -76,7 +76,7 @@ async def health_check() -> dict:
     GET /api/v1/health
     Utilisé par Spring Boot ou un orchestrateur (K8s, Docker) pour le liveness check.
     """
-    from utils.model_loader import load_metadata
+    from app.utils.model_loader import load_metadata
     meta = load_metadata()
     return {
         "status":         "ok",
