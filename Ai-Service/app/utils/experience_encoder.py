@@ -1,52 +1,39 @@
-import pandas as pd 
-
 """
-Encode an experience column (junior / mid / senior / lead) to integers (0 / 1 / 2 / 3).
-Unknown or missing values are mapped to 0 (treated as junior level).
+Convertit le niveau d'expérience textuel (depuis Spring Boot / BDD)
+en entier utilisable par le modèle RandomForest.
 
-Parameters
-    df  : pd.DataFrame  — the input dataset
-    col : str           — name of the experience column (default: 'experience')
- 
-Returns
-    pd.DataFrame with the encoded column (original df is not mutated).
-
+  JUNIOR → 0
+  MID    → 1
+  SENIOR → 2
+  LEAD   → 3
 """
 
-#Mapping dictionary
-EXPERIENCE_MAP = {
-    'junior': 0,
-    'mid':    1,
-    'senior': 2,
-    'lead':   3,
+# Mapping officiel — ordre ordinal intentionnel (JUNIOR < MID < SENIOR < LEAD)
+EXPERIENCE_MAP: dict[str, int] = {
+    "JUNIOR": 0,
+    "MID":    1,
+    "SENIOR": 2,
+    "LEAD":   3,
 }
 
-def experience_encoder(df: pd.DataFrame, col:str='experience') -> pd.DataFrame:
-    # Work on a copy so the original DataFrame is never modified in place
-    df = df.copy()
+# Inverse : utile pour les logs / debug
+EXPERIENCE_MAP_INVERSE: dict[int, str] = {v: k for k, v in EXPERIENCE_MAP.items()}
 
-    df[col]=(
-        df[col].str.strip() # remove accidental leading/trailing spaces
-        .str.lower()        # normalise case: 'Junior' → 'junior'
-        .map(EXPERIENCE_MAP)  # .map() replaces each value using the dictionary.
-        .fillna(0)            # Values NOT found in the dict become NaN automatically.
-        .astype(int)         # .fillna(0) then converts those NaN → 0  (unknown → junior)
-    )
 
-    return df 
+def encode_experience(level: str) -> int:
+    normalized = level.strip().upper()
+    if normalized not in EXPERIENCE_MAP:
+        raise ValueError(
+            f"Niveau d'expérience inconnu : '{level}'. "
+            f"Valeurs acceptées : {list(EXPERIENCE_MAP.keys())}"
+        )
+    return EXPERIENCE_MAP[normalized]
 
-#test
 
-if __name__ == '__main__':
-    sample = pd.DataFrame({
-        'name':       ['Alice', 'Bob', 'Carol', 'Dave', 'Eve'],
-        'experience': ['junior', 'Mid', 'SENIOR', 'lead', 'unknown'],
-    })
- 
-    print("Before encoding:")
-    print(sample)
- 
-    encoded = experience_encoder(sample)
- 
-    print("\nAfter encoding:")
-    print(encoded)
+def decode_experience(value: int) -> str:
+    if value not in EXPERIENCE_MAP_INVERSE:
+        raise ValueError(
+            f"Valeur d'expérience inconnue : {value}. "
+            f"Valeurs acceptées : {list(EXPERIENCE_MAP_INVERSE.keys())}"
+        )
+    return EXPERIENCE_MAP_INVERSE[value]
