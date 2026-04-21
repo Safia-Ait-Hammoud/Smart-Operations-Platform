@@ -10,8 +10,9 @@ public class LeaveBalance {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    @Column(name = "balance_year")
     private Integer year;
+
     private Integer totalAnnualDays;
     private Integer usedDays;
     private Integer balanceStartDays;
