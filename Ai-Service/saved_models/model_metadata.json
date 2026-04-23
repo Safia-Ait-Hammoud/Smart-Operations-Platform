@@ -1,7 +1,7 @@
 {
   "model_name": "productivity_model",
   "version": "1.0",
-  "trained_at": "2026-04-23T15:04:18.203972",
+  "trained_at": "2026-04-23T15:59:59.601428",
   "features": [
     "experience_level",
     "scenario",
@@ -38,21 +38,21 @@
     "verbose": 0,
     "warm_start": false
   },
-  "mae": 2.9889,
-  "r2": 0.9694,
+  "mae": 2.9436,
+  "r2": 0.9708,
   "feature_importances": {
-    "experience_level": 0.007,
-    "scenario": 0.0011,
-    "tasks_completed": 0.0149,
-    "tasks_assigned": 0.001,
-    "completion_rate": 0.0046,
-    "tasks_overdue": 0.0031,
-    "on_time_delivery_rate": 0.0509,
-    "hours_ratio": 0.0055,
-    "workload_percent": 0.0006,
-    "leave_days": 0.0059,
-    "sick_leave_days": 0.0001,
-    "days_worked": 0.0002,
+    "experience_level": 0.0073,
+    "scenario": 0.0015,
+    "tasks_completed": 0.0154,
+    "tasks_assigned": 0.0014,
+    "completion_rate": 0.005,
+    "tasks_overdue": 0.0038,
+    "on_time_delivery_rate": 0.051,
+    "hours_ratio": 0.0056,
+    "workload_percent": 0.0009,
+    "leave_days": 0.0058,
+    "sick_leave_days": 0.0054,
+    "days_worked": 0.0001,
     "productivity_trend": 0.0002
   }
 }

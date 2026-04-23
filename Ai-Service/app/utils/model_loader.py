@@ -1,5 +1,5 @@
 """
-Charge le modèle RandomForest depuis le disque et le garde en mémoire.
+Charge tous les modèles RandomForest depuis le disque et les garde en mémoire.
 Centralise le chargement : un seul endroit à modifier si le format change.
 """
 
@@ -7,58 +7,100 @@ import os
 import json
 import logging
 import joblib
-from sklearn.ensemble import RandomForestClassifier
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
 # ─── Chemins ───────────────────────────────────────────────────────────────────
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-MODEL_PATH    = os.path.join(BASE_DIR, "saved_models", "recommendation_model.pkl")
-METADATA_PATH = os.path.join(BASE_DIR, "saved_models", "model_metadata.json")
+MODELS_DIR = os.path.join(BASE_DIR, "saved_models")
+
+# Model files to load
+RECOMMENDATION_MODEL_PATH = os.path.join(MODELS_DIR, "recommendation_model.pkl")
+PRODUCTIVITY_MODEL_PATH = os.path.join(MODELS_DIR, "Productivity_model.pkl")
+METADATA_PATH = os.path.join(MODELS_DIR, "model_metadata.json")
 
 # ─── Cache en mémoire (singleton) ─────────────────────────────────────────────
-_model_cache:    RandomForestClassifier | None = None
+_models_cache: dict | None = None
 _metadata_cache: dict | None = None
 
 
-def load_model() -> RandomForestClassifier:
+def load_model(model_name: str = None):
     """
+    Load a specific model by name, or all models if no name specified.
+
+    Args:
+        model_name: Name of specific model ('recommendation', 'productivity', etc.)
+                   If None, returns dict of all available models
+
     Returns:
-        Instance du RandomForestClassifier entraîné
+        If model_name specified: Single model instance
+        If model_name is None: Dict of all loaded models {"recommendation": model, "productivity": model, ...}
 
     Raises:
-        FileNotFoundError: si recommendation_model.pkl n'existe pas
-        RuntimeError:      si le fichier est corrompu ou incompatible
+        FileNotFoundError: if no models found
+        RuntimeError: if a model file is corrupted
     """
-    global _model_cache
+    global _models_cache
 
-    if _model_cache is not None:
-        return _model_cache
+    # Load all models if cache is empty
+    if _models_cache is None:
+        _models_cache = _load_all_models()
 
-    if not os.path.exists(MODEL_PATH):
+    # Return specific model or all models
+    if model_name:
+        if model_name not in _models_cache:
+            raise KeyError(f"Model '{model_name}' not found. Available: {list(_models_cache.keys())}")
+        return _models_cache[model_name]
+
+    return _models_cache
+
+
+def _load_all_models() -> dict:
+    """
+    Load all available models from saved_models directory.
+
+    Returns:
+        Dict mapping model names to loaded model instances
+    """
+    models = {}
+
+    # Define models to load
+    model_files = {
+        "recommendation": RECOMMENDATION_MODEL_PATH,
+        "productivity": PRODUCTIVITY_MODEL_PATH,
+    }
+
+    for model_name, model_path in model_files.items():
+        if os.path.exists(model_path):
+            try:
+                logger.info(f"Chargement du modèle '{model_name}' depuis : {model_path}")
+                models[model_name] = joblib.load(model_path)
+                logger.info(f"✓ Modèle '{model_name}' chargé avec succès")
+            except Exception as e:
+                logger.error(f"✗ Impossible de charger le modèle '{model_name}': {e}")
+                raise RuntimeError(
+                    f"Impossible de charger le modèle '{model_name}' ({model_path}) : {e}"
+                ) from e
+        else:
+            logger.warning(f"Modèle '{model_name}' introuvable : {model_path}")
+
+    if not models:
         raise FileNotFoundError(
-            f"Modèle introuvable : {MODEL_PATH}\n"
-            "Exécutez training/train_recommendation.py pour générer le modèle."
+            f"Aucun modèle trouvé dans {MODELS_DIR}\n"
+            "Exécutez les scripts d'entraînement pour générer les modèles."
         )
 
-    try:
-        logger.info(f"Chargement du modèle depuis : {MODEL_PATH}")
-        _model_cache = joblib.load(MODEL_PATH)
-        logger.info("Modèle chargé avec succès et mis en cache.")
-        return _model_cache
-
-    except Exception as e:
-        raise RuntimeError(
-            f"Impossible de charger le modèle ({MODEL_PATH}) : {e}"
-        ) from e
+    logger.info(f"Tous les modèles chargés avec succès. Total: {len(models)} modèles")
+    return models
 
 
 def load_metadata() -> dict:
     """
-    Charge les métadonnées du modèle (version, accuracy, date d'entraînement…).
+    Load model metadata (version, metrics, training date…).
 
     Returns:
-        dict des métadonnées, ou {} si le fichier est absent
+        dict with metadata, or {} if file is missing
     """
     global _metadata_cache
 
@@ -72,7 +114,9 @@ def load_metadata() -> dict:
     try:
         with open(METADATA_PATH, "r", encoding="utf-8") as f:
             _metadata_cache = json.load(f)
-        logger.info(f"Métadonnées chargées — version : {_metadata_cache.get('version', 'N/A')}")
+        logger.info(
+            f"Métadonnées chargées — version : {_metadata_cache.get('version', 'N/A')}"
+        )
         return _metadata_cache
 
     except Exception as e:
@@ -81,15 +125,24 @@ def load_metadata() -> dict:
 
 
 def get_model_version() -> str:
-    """Retourne la version du modèle en production (depuis les métadonnées)."""
+    """Return the model version from metadata."""
     return load_metadata().get("version", "unknown")
+
+
+def get_available_models() -> list:
+    """Return list of available model names."""
+    try:
+        models = load_model()
+        return list(models.keys())
+    except FileNotFoundError:
+        return []
 
 
 def clear_cache() -> None:
     """
-    Vide le cache (utile pour les tests ou le rechargement à chaud).
+    Clear model cache (useful for tests or hot reload).
     """
-    global _model_cache, _metadata_cache
-    _model_cache    = None
+    global _models_cache, _metadata_cache
+    _models_cache = None
     _metadata_cache = None
-    logger.info("Cache du modèle vidé.")
+    logger.info("Cache des modèles vidé.")

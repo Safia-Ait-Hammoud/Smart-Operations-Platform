@@ -72,8 +72,7 @@ def split_data(df:pd.DataFrame):
 def encoding_cat_date(df: pd.DataFrame) -> pd.DataFrame:
     df = pd.get_dummies(df, columns=[
         "experience_level",
-        "scenario",
-        "productivity_trend"
+        "scenario"
     ])
     return df
 

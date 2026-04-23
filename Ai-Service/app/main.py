@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routes.recommendation_routes import router as recommendation_router
+from app.routes.productivity_routes import router as productivity_router
 from app.utils.model_loader   import load_model, load_metadata
 from app.utils.skill_similarity import warmup as sbert_warmup
 
@@ -58,6 +59,7 @@ app.add_middleware(
 
 # Routes
 app.include_router(recommendation_router)
+app.include_router(productivity_router)
 
 
 # ─── Lancement direct ─────────────────────────────────────────────────────────
