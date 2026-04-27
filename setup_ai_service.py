@@ -12,7 +12,7 @@ STRUCTURE = [
     "app/routes/__init__.py",
     "app/routes/recommendation_routes.py",
     "app/routes/productivity_routes.py",
-    "app/routes/risk_routes.py",
+    "app/routes/riskalert_routes.py",
     "app/services/__init__.py",
     "app/services/recommendation_service.py",
     "app/services/productivity_service.py",

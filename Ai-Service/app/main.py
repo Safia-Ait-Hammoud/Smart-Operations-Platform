@@ -13,6 +13,12 @@ from app.routes.recommendation_routes import router as recommendation_router
 from app.routes.productivity_routes import router as productivity_router
 from app.utils.model_loader   import load_model, load_metadata
 from app.utils.skill_similarity import warmup as sbert_warmup
+from app.routes.recommendation_routes  import router as recommendation_router
+from app.routes.riskalert_routes        import router as riskalert_router
+
+from app.utils.model_loader             import load_model, load_metadata
+from app.utils.riskalert_model_loader   import load_model as load_riskalert_model, load_metadata as load_riskalert_metadata
+from app.utils.skill_similarity         import warmup as sbert_warmup
 
 # ─── Logging ───────────────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -25,25 +31,40 @@ logger = logging.getLogger(__name__)
 # ─── Lifespan (startup / shutdown) ────────────────────────────────────────────
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Charge le modèle au démarrage — évite le cold start sur le premier appel."""
-    logger.info("Démarrage de l'API — chargement du modèle…")
+    """Charge les deux modèles au démarrage — évite le cold start sur le premier appel."""
+
+    # Recommendation model
+    logger.info("Chargement du modèle AIRecommendation…")
     load_model()
-    sbert_warmup()   # précharge Sentence-BERT pour éviter la latence sur le 1er appel
-    meta = load_metadata()
+    sbert_warmup()
+    meta_rec = load_metadata()
     logger.info(
-        f"Modèle v{meta.get('version', 'N/A')} chargé "
-        f"(accuracy={meta.get('accuracy', 'N/A')})"
+        f"AIRecommendation v{meta_rec.get('version', 'N/A')} chargé "
+        f"(accuracy={meta_rec.get('accuracy', 'N/A')})"
     )
+
+    # RiskAlert model
+    logger.info("Chargement du modèle RiskAlert…")
+    load_riskalert_model()
+    meta_risk = load_riskalert_metadata()
+    logger.info(
+        f"RiskAlert v{meta_risk.get('version', 'N/A')} chargé "
+        f"(accuracy={meta_risk.get('accuracy', 'N/A')}, "
+        f"f1_macro={meta_risk.get('f1_macro', 'N/A')})"
+    )
+
     yield
     logger.info("Arrêt de l'API.")
 
 
 # ─── Application ───────────────────────────────────────────────────────────────
 app = FastAPI(
-    title="AI Recommendation Service",
+    title="AI Service — Smart Ops Platform",
     description=(
-        "Microservice Python (FastAPI) qui prédit si un employé va réussir une tâche. "
-        "Appelé par le backend Spring Boot de Smart_Ops_Platform."
+        "Microservice Python (FastAPI) exposant deux modèles ML : \n\n"
+        "• **AIRecommendation** — prédit si un employé va réussir une tâche.\n"
+        "• **RiskAlert** — prédit le niveau de risque hebdomadaire d'un employé "
+        "(LOW / MEDIUM / HIGH / CRITICAL)."
     ),
     version="1.0.0",
     lifespan=lifespan,
@@ -59,7 +80,8 @@ app.add_middleware(
 
 # Routes
 app.include_router(recommendation_router)
-app.include_router(productivity_router)
+app.include_router(productivity_router)   # /api/v1/predict
+app.include_router(riskalert_router)        # /api/v1/risk-alert/predict
 
 
 # ─── Lancement direct ─────────────────────────────────────────────────────────
