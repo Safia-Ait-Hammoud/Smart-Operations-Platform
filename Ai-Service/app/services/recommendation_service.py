@@ -37,7 +37,7 @@ class RecommendationService:
 
     def __init__(self) -> None:
         logger.info("Initialisation du RecommendationService…")
-        self._model = load_model()
+        self._model = load_model("recommendation")
         logger.info("RecommendationService prêt.")
 
     def predict(self, request) -> dict:
