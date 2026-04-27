@@ -15,7 +15,7 @@ BASE_DIR        = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATASET_PATH    = os.path.join(BASE_DIR, "dataset", "productivity_dataset.csv")
 MODELS_DIR      = os.path.join(BASE_DIR, "saved_models")
 MODEL_PATH      = os.path.join(MODELS_DIR, "Productivity_model.pkl")
-METADATA_PATH   = os.path.join(MODELS_DIR, "model_metadata.json")
+METADATA_PATH   = os.path.join(MODELS_DIR, "Productivity_model_metadata.json")
  
 os.makedirs(MODELS_DIR, exist_ok=True)
 

@@ -1,7 +1,7 @@
 {
   "model_name": "productivity_model",
   "version": "1.0",
-  "trained_at": "2026-04-23T15:59:59.601428",
+  "trained_at": "2026-04-27T11:02:42.434226",
   "features": [
     "experience_level",
     "scenario",
