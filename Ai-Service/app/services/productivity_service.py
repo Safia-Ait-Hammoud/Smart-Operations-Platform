@@ -47,9 +47,6 @@ class ProductivityService:
         Returns:
             {
                 "productivity_score": float,    # 0-100
-                "confidence":        float,    # 0.0-1.0
-                "risk_level":        str,      # LOW, MEDIUM, HIGH
-                "recommendations":   list[str],
                 "model_version":     str,
                 "timestamp":         str,
             }

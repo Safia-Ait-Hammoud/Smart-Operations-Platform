@@ -19,7 +19,7 @@ from app.routes.riskalert_routes        import router as riskalert_router
 from app.utils.model_loader             import load_model, load_metadata
 from app.utils.riskalert_model_loader   import load_model as load_riskalert_model, load_metadata as load_riskalert_metadata
 from app.utils.skill_similarity         import warmup as sbert_warmup
-
+from app.utils.productivity_model_loader import load_model as load_productivity_model, load_metadata ,get_model_version
 # ─── Logging ───────────────────────────────────────────────────────────────────
 logging.basicConfig(
     level=logging.INFO,
@@ -51,6 +51,15 @@ async def lifespan(app: FastAPI):
         f"RiskAlert v{meta_risk.get('version', 'N/A')} chargé "
         f"(accuracy={meta_risk.get('accuracy', 'N/A')}, "
         f"f1_macro={meta_risk.get('f1_macro', 'N/A')})"
+    )
+    # Productivity model
+    logger.info("Chargement du modèle Productivity…")
+    load_productivity_model()
+    sbert_warmup()
+    meta_prod = load_metadata()
+    logger.info(
+        f"Productivity v{meta_prod.get('version', 'N/A')} chargé "
+        f"(accuracy={meta_prod.get('r2', 'N/A')})"
     )
 
     yield
