@@ -18,7 +18,7 @@ from app.schemas.productivity_schema import (
 from app.services.productivity_service import ProductivityService
 
 logger = logging.getLogger(__name__)
-router = APIRouter(prefix="/api/v1", tags=["Productivity"])
+router = APIRouter(prefix="/api/v1/Productivity", tags=["Productivity"])
 
 # Service instancié une fois au chargement du module (modèle déjà en cache)
 _service = ProductivityService()
