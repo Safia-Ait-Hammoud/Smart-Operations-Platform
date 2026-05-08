@@ -1,15 +1,17 @@
 package com.example.smart_ops_platform.LeaveManagement.service.impl;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.example.smart_ops_platform.LeaveManagement.bean.LeaveRequest;
 import com.example.smart_ops_platform.LeaveManagement.controller.converter.LeaveRequestConverter;
 import com.example.smart_ops_platform.LeaveManagement.controller.dto.LeaveRequestDto;
 import com.example.smart_ops_platform.LeaveManagement.repository.LeaveRequestRepository;
 import com.example.smart_ops_platform.LeaveManagement.service.facade.LeaveRequestService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class LeaveRequestServiceImpl implements LeaveRequestService {
@@ -23,12 +25,6 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
                 .collect(Collectors.toList());
     }
 
-    @Override
-    public LeaveRequestDto findById(Long id) {
-        return leaveRequestRepository.findById(id)
-                .map(LeaveRequestConverter::toDto)
-                .orElse(null);
-    }
 
     @Override
     public LeaveRequestDto create(LeaveRequestDto dto) {
@@ -73,4 +69,11 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
         leaveRequestRepository.deleteById(id);
         return 1;
     }
+    @Override
+    public List<LeaveRequestDto> findByEmployeeId(String employeeId) {
+    return leaveRequestRepository.findByEmployeeId(employeeId)
+            .stream()
+            .map(LeaveRequestConverter::toDto)
+            .toList();
+}
 }
