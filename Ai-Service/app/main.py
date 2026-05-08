@@ -1,6 +1,7 @@
 """
 Point d'entrée FastAPI — assemble les routes et configure l'application.
 Lancement : uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+http://localhost:8000/docs
 """
 
 import logging

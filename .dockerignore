@@ -1,0 +1,39 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+Ai-Service/saved_models/
+Ai-Service/notebooks/
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Git & IDE
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+
+# Docker (éviter récursion)
+docker-compose*.yml
+docker/
+
+# Env & secrets
+.env
+*.env.local
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
