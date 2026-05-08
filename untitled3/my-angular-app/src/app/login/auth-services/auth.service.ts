@@ -17,6 +17,7 @@ export interface CurrentUser {
   role: 'EMPLOYEE' | 'MANAGER' | 'RH';
   active: boolean;
   employeeId?: number;
+  managerId?: number;
 }
 
 @Injectable({

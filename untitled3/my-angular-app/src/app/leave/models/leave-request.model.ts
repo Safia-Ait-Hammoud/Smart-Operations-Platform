@@ -1,0 +1,19 @@
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms'; 
+export interface LeaveRequest {
+  id?: number;
+  employeeId?: number;
+  managerId?: number;
+
+  type: 'ANNUAL' | 'SICK' | 'UNPAID';
+  status?: 'PENDING' | 'APPROVED' | 'APPROVED_MANAGER' | 'REJECTED';
+
+  startDate: string;
+  endDate: string;
+  reason: string;
+
+  managerComment?: string;
+  hrComment?: string;
+  createdAt?: string;
+}

@@ -1,0 +1,9 @@
+<h2>Add Comment</h2>
+
+<textarea [value]="comment" name="comment" placeholder="Write your comment..."
+          (input)="comment = $any($event.target).value"></textarea>
+
+<div class="actions">
+  <button (click)="submit()">Submit</button>
+  <button (click)="close()">Cancel</button>
+</div>
