@@ -14,4 +14,8 @@ public interface LeaveRequestService {
 
     int deleteById(Long id);
     List<LeaveRequestDto> findByEmployeeId(String employeeId);
+    List<LeaveRequestDto> getLeavesByManager(String managerId);
+    void approveLeave(Long id);
+    void rejectLeave(Long id);
+    void addManagerComment(Long id, String comment);
 }

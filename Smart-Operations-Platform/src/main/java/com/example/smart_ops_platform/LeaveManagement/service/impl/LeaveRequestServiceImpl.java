@@ -12,6 +12,7 @@ import com.example.smart_ops_platform.LeaveManagement.controller.converter.Leave
 import com.example.smart_ops_platform.LeaveManagement.controller.dto.LeaveRequestDto;
 import com.example.smart_ops_platform.LeaveManagement.repository.LeaveRequestRepository;
 import com.example.smart_ops_platform.LeaveManagement.service.facade.LeaveRequestService;
+import com.example.smart_ops_platform.bean_enums.LeaveStatus;
 
 @Service
 public class LeaveRequestServiceImpl implements LeaveRequestService {
@@ -76,4 +77,31 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
             .map(LeaveRequestConverter::toDto)
             .toList();
 }
+    @Override
+    public List<LeaveRequestDto> getLeavesByManager(String managerId) {
+        return leaveRequestRepository.findByManagerId(managerId)
+                .stream()
+                .map(LeaveRequestConverter::toDto)
+                .collect(Collectors.toList());
+    }
+    @Override
+    public void approveLeave(Long id) {
+        LeaveStatus status = LeaveStatus.APPROVED_MANAGER;
+        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
+        leaveRequest.setStatus(status);
+        leaveRequestRepository.save(leaveRequest);  
+    }
+     @Override
+    public void rejectLeave(Long id) {
+        LeaveStatus status = LeaveStatus.REJECTED;
+        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
+        leaveRequest.setStatus(status);
+        leaveRequestRepository.save(leaveRequest);  
+    }
+        @Override
+    public void addManagerComment(Long id, String comment) {
+        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
+        leaveRequest.setManagerComment(comment);    
+        leaveRequestRepository.save(leaveRequest);
+    }
 }

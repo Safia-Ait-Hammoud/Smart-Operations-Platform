@@ -67,4 +67,26 @@ public class LeaveRequestController {
 
      return ResponseEntity.ok(dto);
     }
+     @GetMapping("/manager/{managerId}")
+    public ResponseEntity<List<LeaveRequestDto>> getByManager(@PathVariable String managerId) {
+        return ResponseEntity.ok(leaveRequestService.getLeavesByManager(managerId));
+    }
+    @PutMapping("/{id}/approve")
+    public ResponseEntity<Void> approve(@PathVariable Long id) {
+        leaveRequestService.approveLeave(id);
+        return ResponseEntity.ok().build();
+    }
+     @PutMapping("/{id}/reject")
+    public ResponseEntity<Void> reject(@PathVariable Long id) {
+        leaveRequestService.rejectLeave(id);
+        return ResponseEntity.ok().build();
+    }
+    @PutMapping("/{id}/comment")
+    public ResponseEntity<Void> addManagerComment(
+            @PathVariable Long id,
+            @RequestBody String comment) {
+
+        leaveRequestService.addManagerComment(id, comment);
+        return ResponseEntity.ok().build();
+    }
 }

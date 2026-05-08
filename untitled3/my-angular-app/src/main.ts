@@ -8,6 +8,7 @@ import {bootstrapApplication} from '@angular/platform-browser';
 bootstrapApplication(AppComponent, {
   providers: [
     provideRouter(routes),
-    provideHttpClient(withInterceptors([tokenInterceptor]))
+    provideHttpClient(withInterceptors([tokenInterceptor])),
+    provideHttpClient()
   ]
 });
