@@ -1,0 +1,33 @@
+<div class="hr-page">
+
+  <h2>HR Leave Management</h2>
+
+  <div class="filters">
+    <button (click)="filter('ALL')">All</button>
+    <button (click)="filter('APPROVED_MANAGER')">Manager Approved</button>
+  </div>
+
+  <table>
+    <tr>
+      <th>Employee</th>
+      <th>Manager</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+
+    @for (leave of filteredLeaves; track leave.id) {
+      <tr>
+        <td>{{ leave.employeeId }}</td>
+        <td>{{ leave.managerId }}</td>
+        <td>{{ leave.status }}</td>
+
+        <td>
+          <button (click)="approve(leave.id)">Approve</button>
+          <button (click)="reject(leave.id)">Reject</button>
+          <button (click)="openComment(leave.id)">Comment</button>
+        </td>
+      </tr>
+    }
+  </table>
+
+</div>

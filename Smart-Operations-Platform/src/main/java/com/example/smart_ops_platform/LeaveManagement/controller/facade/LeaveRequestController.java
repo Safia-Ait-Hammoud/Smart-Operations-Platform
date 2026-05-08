@@ -89,4 +89,25 @@ public class LeaveRequestController {
         leaveRequestService.addManagerComment(id, comment);
         return ResponseEntity.ok().build();
     }
+    @GetMapping("/hr/pending")
+    public ResponseEntity<List<LeaveRequestDto>> getForHR() {
+        return ResponseEntity.ok(leaveRequestService.getManagerApprovedLeaves());
+    }
+    @PutMapping("/{id}/approve-hr")
+    public ResponseEntity<Void> approveHR(@PathVariable Long id) {
+        leaveRequestService.approveHR(id);
+        return ResponseEntity.ok().build();
+    }
+    @PutMapping("/{id}/reject-hr")
+    public ResponseEntity<Void> rejectHR(@PathVariable Long id) {
+        leaveRequestService.rejectHR(id);
+        return ResponseEntity.ok().build();
+    }
+     @PutMapping("/{id}/commentHR")
+    public ResponseEntity<Void> comment(@PathVariable Long id,
+                                        @RequestBody String comment) {
+        leaveRequestService.addHRComment(id, comment);
+        return ResponseEntity.ok().build();
+    }
+
 }

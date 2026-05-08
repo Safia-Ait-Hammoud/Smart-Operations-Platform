@@ -1,0 +1,128 @@
+.hr-page {
+  padding: 30px;
+  background: #f6f8fc;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  margin-bottom: 25px;
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: #7b8190;
+  }
+}
+
+/* FILTERS */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+
+  button {
+    background: white;
+    border: 1px solid #e9ecef;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #495057;
+    transition: 0.2s;
+
+    &:hover {
+      background: #f1f3f5;
+    }
+  }
+}
+
+/* TABLE CONTAINER */
+.table-container {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-size: 13px;
+  color: #8b90a0;
+  padding: 14px 10px;
+  border-bottom: 1px solid #eef1f6;
+}
+
+td {
+  padding: 16px 10px;
+  border-bottom: 1px solid #f3f4f7;
+  font-weight: 500;
+}
+
+/* STATUS BADGES */
+.badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pending {
+  background: #fff3bf;
+  color: #e67700;
+}
+
+.approved {
+  background: #d3f9d8;
+  color: #2b8a3e;
+}
+
+.rejected {
+  background: #ffe3e3;
+  color: #c92a2a;
+}
+
+/* ACTION BUTTONS */
+button {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+/* Approve */
+button:nth-child(1) {
+  background: #2f9e44;
+  color: white;
+}
+
+/* Reject */
+button:nth-child(2) {
+  background: #fa5252;
+  color: white;
+}
+
+/* Comment */
+button:nth-child(3) {
+  background: #3b5bdb;
+  color: white;
+}
+
+/* Disabled state */
+button:disabled {
+  background: #adb5bd !important;
+  cursor: not-allowed;
+}

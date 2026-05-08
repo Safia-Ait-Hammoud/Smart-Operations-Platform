@@ -104,4 +104,28 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
         leaveRequest.setManagerComment(comment);    
         leaveRequestRepository.save(leaveRequest);
     }
+    @Override
+    public List<LeaveRequestDto> getManagerApprovedLeaves() {
+        return leaveRequestRepository.findAll().stream()
+                .filter(lr -> lr.getStatus() == LeaveStatus.APPROVED_MANAGER)
+                .map(LeaveRequestConverter::toDto)
+                .collect(Collectors.toList()); 
+    }
+    @Override
+    public void approveHR(Long id) {
+        LeaveStatus status = LeaveStatus.APPROVED_HR;
+        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
+        leaveRequest.setStatus(status);
+        leaveRequestRepository.save(leaveRequest);}
+        @Override
+    public void rejectHR(Long id) {
+        LeaveStatus status = LeaveStatus.REJECTED;
+        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
+        leaveRequest.setStatus(status);
+        leaveRequestRepository.save(leaveRequest);}
+        @Override
+    public void addHRComment(Long id, String comment) {
+        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
+        leaveRequest.setHrComment(comment);    
+        leaveRequestRepository.save(leaveRequest);}
 }

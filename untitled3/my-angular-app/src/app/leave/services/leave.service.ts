@@ -63,4 +63,30 @@ export class LeaveService {
       `${this.API}/leave-requests/${leaveId}/comment`, comment
     );
   }
+
+  getHRLeaves() {
+  return this.http.get<LeaveRequest[]>(
+    `${this.API}/leave-requests/hr/pending`
+  );
+}
+
+approveHR(id: number) {
+  return this.http.put(
+    `${this.API}/leave-requests/${id}/approve-hr`, {}
+  );
+}
+
+rejectHR(id: number) {
+  return this.http.put(
+    `${this.API}/leave-requests/${id}/reject-hr`, {}
+  );
+}
+
+addHRComment(id: number, comment: string) {
+  return this.http.put(
+    `${this.API}/leave-requests/${id}/commentHR`,
+    comment,
+    { responseType: 'text' }
+  );
+}
 }

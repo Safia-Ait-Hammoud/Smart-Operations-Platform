@@ -18,4 +18,8 @@ public interface LeaveRequestService {
     void approveLeave(Long id);
     void rejectLeave(Long id);
     void addManagerComment(Long id, String comment);
+    List<LeaveRequestDto> getManagerApprovedLeaves();
+    void approveHR(Long id);
+    void rejectHR(Long id);
+    void addHRComment(Long id, String comment);
 }
