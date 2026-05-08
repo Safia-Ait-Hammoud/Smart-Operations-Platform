@@ -109,5 +109,9 @@ public class LeaveRequestController {
         leaveRequestService.addHRComment(id, comment);
         return ResponseEntity.ok().build();
     }
+    @GetMapping("/hr/calendar")
+public ResponseEntity<List<LeaveRequestDto>> getCalendarLeaves() {
+    return ResponseEntity.ok(leaveRequestService.findByStatusIn(List.of("APPROVED_MANAGER","APPROVED_HR")));
+}
 
 }

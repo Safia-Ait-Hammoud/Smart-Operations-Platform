@@ -20,8 +20,9 @@ export class CommentDialogComponent {
     const user = JSON.parse(localStorage.getItem('user')!);
     return user?.role || '';
   }
+
   submit() {
-    if(this.role === 'Manager') {
+    if(this.role=== 'Manager') {
       this.leaveService.addManagerComment(this.data.leaveId, this.comment)
         .subscribe(() => {
           this.dialogRef.close(true);

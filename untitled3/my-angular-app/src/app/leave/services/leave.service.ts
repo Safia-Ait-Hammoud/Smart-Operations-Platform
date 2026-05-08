@@ -89,4 +89,11 @@ addHRComment(id: number, comment: string) {
     { responseType: 'text' }
   );
 }
+getCalendarLeaves() {
+  return this.http.get<LeaveRequest[]>(`${this.API}/leave-requests/hr/calendar`);
+}
+
+
+
+
 }

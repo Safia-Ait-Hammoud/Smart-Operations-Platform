@@ -22,4 +22,5 @@ public interface LeaveRequestService {
     void approveHR(Long id);
     void rejectHR(Long id);
     void addHRComment(Long id, String comment);
+    List<LeaveRequestDto> findByStatusIn(List<String> statuses);
 }

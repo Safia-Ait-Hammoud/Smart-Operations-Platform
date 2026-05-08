@@ -12,6 +12,8 @@ export interface LeaveRequest {
   startDate: string;
   endDate: string;
   reason: string;
+  firstname?: string;
+  lastname?: string;
 
   managerComment?: string;
   hrComment?: string;

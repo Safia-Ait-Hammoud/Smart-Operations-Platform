@@ -2,11 +2,16 @@ import { Component, OnInit } from '@angular/core';
 import { LeaveService } from '../../services/leave.service';
 import { MatDialog } from '@angular/material/dialog';
 import { CommentDialogComponent } from '../comment-dialog/comment-dialog.component';
+import { H } from '@angular/cdk/keycodes';
+import { HrAbsenceCalendarComponent } from '../hr/hr-absence-calendar/hr-absence-calendar.component';
 
 @Component({
   selector: 'app-hr-leaves',
   templateUrl: './hr-component.component.html',
-  styleUrls: ['./hr-component.component.scss']
+  styleUrls: ['./hr-component.component.scss'],
+  imports: [
+    HrAbsenceCalendarComponent
+  ]
 })
 export class HrLeavesComponent implements OnInit {
 

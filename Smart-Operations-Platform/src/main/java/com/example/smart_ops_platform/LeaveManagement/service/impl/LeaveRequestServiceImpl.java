@@ -128,4 +128,10 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
         LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
         leaveRequest.setHrComment(comment);    
         leaveRequestRepository.save(leaveRequest);}
+    @Override
+    public List<LeaveRequestDto> findByStatusIn(List<String> statuses) {
+        return leaveRequestRepository.findAll().stream()
+                .filter(lr -> statuses.contains(lr.getStatus().name()))
+                .map(LeaveRequestConverter::toDto)
+                .collect(Collectors.toList());}
 }
