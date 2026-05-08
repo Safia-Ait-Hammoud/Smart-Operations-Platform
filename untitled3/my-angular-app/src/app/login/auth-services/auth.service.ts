@@ -6,6 +6,7 @@ import { environment } from '../../../environments/environment';
 export interface UserDto {
   email: string;
   password: string;
+  employeeId?: number;
 }
 
 export interface CurrentUser {
@@ -15,6 +16,7 @@ export interface CurrentUser {
   email: string;
   role: 'EMPLOYEE' | 'MANAGER' | 'RH';
   active: boolean;
+  employeeId?: number;
 }
 
 @Injectable({

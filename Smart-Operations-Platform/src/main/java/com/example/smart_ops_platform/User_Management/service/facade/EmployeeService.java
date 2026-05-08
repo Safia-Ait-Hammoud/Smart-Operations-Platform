@@ -17,4 +17,5 @@ public interface EmployeeService {
     Employee findByJobTitle(String jobTitle);
     // In EmployeeService.java
     List<Employee> findByDepartmentId(Long departmentId) ;
+    List<Employee> findTeamByManagerId(Long managerId);
 }

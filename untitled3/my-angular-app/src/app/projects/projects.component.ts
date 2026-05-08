@@ -5,12 +5,15 @@ import { Modal } from 'bootstrap';
 import { ProjectService, ProjectDto, TaskDto } from './project-services/Project.Service';
 import { EmployeeService, EmployeeDto } from './project-services/employee.service';
 import { AuthService } from '../login/auth-services/auth.service';
+import { SkillService, SkillDto } from './project-services/skill.service';
+
 // ── Mirror your Java enums exactly ───────────────────────────────────────────
 export type ProjectStatus = 'NOT_STARTED' | 'IN_PROGRESS' | 'ON_HOLD' | 'COMPLETED';
 export type Priority      = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
 export type TaskStatus    = 'TODO' | 'IN_PROGRESS' | 'DONE';
 
-interface NewTaskForm {
+// Keep the original interface for edit modal (has assignedToId)
+interface EditTaskForm {
   title:          string;
   description:    string;
   status:         TaskStatus;
@@ -20,10 +23,21 @@ interface NewTaskForm {
   estimatedHours: number | null;
 }
 
+// New interface for add modal (has requiredSkillIds)
+interface NewTaskForm {
+  title:           string;
+  description:     string;
+  status:          TaskStatus;
+  priority:        Priority | '';
+  requiredSkillIds: number[];
+  dueDate:         string;
+  estimatedHours:  number | null;
+}
+
 @Component({
   selector:    'app-projects',
   standalone:  true,
-  imports:     [CommonModule, FormsModule],   // ← fixes ALL the errors at once
+  imports:     [CommonModule, FormsModule],
   templateUrl: './projects.component.html',
   styleUrls:   ['./projects.component.scss']
 })
@@ -40,13 +54,15 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
   @ViewChild('editProjectModalRef') editModalRef!: ElementRef;
   private bsEditModal!: Modal;
 
-
   employees: EmployeeDto[] = [];
+
+  // ADD: Skills array for add modal
+  skills: SkillDto[] = [];
 
   newProject = this.emptyProject();
   newTasks:   NewTaskForm[] = [];
   editingProject: ProjectDto | null = null;
-  editTasks: NewTaskForm[] = [];
+  editTasks: EditTaskForm[] = [];  // Keep using EditTaskForm for edit modal
   saving      = false;
   submitted   = false;
   saveSuccess = false;
@@ -56,13 +72,15 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
   constructor(
     private projectService:  ProjectService,
     private employeeService: EmployeeService,
-    private authService: AuthService
+    private authService: AuthService,
+    private skillService: SkillService
   ) {}
 
   // ── lifecycle ─────────────────────────────────────────────────────────────
   ngOnInit(): void {
     this.loadProjects();
     this.loadEmployees();
+    this.loadSkills();  // ADD THIS
   }
 
   ngAfterViewInit(): void {
@@ -77,11 +95,64 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
     return user?.role === 'MANAGER' || user?.role === 'RH';
   }
 
+  // ADD: Toggle skill selection for new tasks
+  toggleSkill(taskIndex: number, skillId: number): void {
+    const task = this.newTasks[taskIndex];
+    const index = task.requiredSkillIds.indexOf(skillId);
+    if (index > -1) {
+      task.requiredSkillIds.splice(index, 1);
+    } else {
+      task.requiredSkillIds.push(skillId);
+    }
+  }
+
+  // ADD: Load skills method
+  private loadSkills(): void {
+    const user = this.authService.getCurrentUser();
+
+    if (!user) {
+      this.loadAllSkills();
+      return;
+    }
+
+    // If user is a MANAGER or RH, get their team's skills
+    if (user.role === 'MANAGER' || user.role === 'RH') {
+      const managerId = (user as any).employeeId || user.id;
+
+      if (managerId) {
+        this.skillService.getTeamSkillsByManager(managerId).subscribe({
+          next: data => {
+            this.skills = data ?? [];
+            console.log('Team skills loaded:', this.skills);
+          },
+          error: (err) => {
+            console.error('Failed to load team skills:', err);
+            this.loadAllSkills();
+          }
+        });
+      } else {
+        this.loadAllSkills();
+      }
+    } else {
+      this.loadAllSkills();
+    }
+  }
+
+  private loadAllSkills(): void {
+    this.skillService.findAll().subscribe({
+      next: data => this.skills = data ?? [],
+      error: () => {
+        console.error('Failed to load all skills');
+        this.skills = [];
+      }
+    });
+  }
+
   // ── Edit functionality ───────────────────────────────────────────────────
   openEditModal(project: ProjectDto): void {
     this.editingProject = { ...project };
 
-    // Convert existing tasks to edit format
+    // Convert existing tasks to edit format (KEEP assignedToId)
     this.editTasks = (project.tasks || []).map(task => ({
       title: task.title || '',
       description: task.description || '',
@@ -96,7 +167,6 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
     this.saveError = '';
     this.submitted = false;
 
-    // Show edit modal - you'll need to add this to your HTML
     if (this.bsEditModal) {
       this.bsEditModal.show();
     }
@@ -138,7 +208,6 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
         this.saving = false;
         this.saveSuccess = true;
 
-        // Update the project in the list
         const index = this.projects.findIndex(p => p.id === updated.id);
         if (index !== -1) {
           this.projects[index] = updated;
@@ -190,12 +259,10 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
     this.projectService.delete(id).subscribe({
       next: () => {
         this.projects = this.projects.filter(p => p.id !== id);
-        // Show success message (you might want to add a toast/notification component)
         console.log('Project deleted successfully');
       },
       error: err => {
         console.error('Failed to delete project:', err);
-        // Show error message
         alert('Failed to delete project. Please try again.');
       }
     });
@@ -244,7 +311,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
   addTaskRow(): void {
     this.newTasks.push({
       title: '', description: '', status: 'TODO',
-      priority: '', assignedToId: null,
+      priority: '', requiredSkillIds: [],
       dueDate: '', estimatedHours: null
     });
   }
@@ -286,7 +353,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
       description:    t.description?.trim() || undefined,
       status:         t.status         as any,
       priority:       (t.priority || undefined) as any,
-      assignedToId:   t.assignedToId   ?? undefined,
+      requiredSkillIds: t.requiredSkillIds,
       dueDate:        t.dueDate        ? t.dueDate as any : undefined,
       estimatedHours: t.estimatedHours ?? undefined
     }));

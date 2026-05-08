@@ -51,4 +51,9 @@ public class EmployeeServiceImpl implements EmployeeService {
     public Employee findByJobTitle(String jobTitle) {
         return repository.findByJobTitle(jobTitle);
     }
+
+    @Override
+    public List<Employee> findTeamByManagerId(Long managerId) {
+        return repository.findTeamByManagerId(managerId);
+    }
 }

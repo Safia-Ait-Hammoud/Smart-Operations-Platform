@@ -14,6 +14,7 @@ export interface TaskDto {
   assignedToFirstName: string | null;
   assignedToLastName: string | null;
   estimatedHours: number;
+  requiredSkillIds?: number[];
 }
 
 export interface ProjectDto {

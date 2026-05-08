@@ -1,5 +1,7 @@
 package com.example.smart_ops_platform.User_Management.controller.facade;
 
+import com.example.smart_ops_platform.Project_Management.bean.Skill;
+import com.example.smart_ops_platform.Project_Management.controller.dto.SkillDto;
 import com.example.smart_ops_platform.User_Management.bean.Employee;
 import com.example.smart_ops_platform.User_Management.bean.User;
 import com.example.smart_ops_platform.User_Management.bean.Department;
@@ -13,6 +15,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.Set;
+import java.util.HashSet;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("api/employee/")
@@ -100,5 +106,31 @@ public class EmployeeController {
         if (result > 0)
             return ResponseEntity.ok(result);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
+    }
+    @GetMapping("manager/{managerId}/team-skills")
+    public ResponseEntity<List<SkillDto>> getTeamSkillsByManager(@PathVariable Long managerId) {
+        List<Employee> teamMembers = service.findTeamByManagerId(managerId);
+
+        // Extract unique skills from all team members
+        Set<Skill> uniqueSkills = new HashSet<>();
+        for (Employee emp : teamMembers) {
+            if (emp.getSkills() != null) {
+                uniqueSkills.addAll(emp.getSkills());
+            }
+        }
+
+        List<SkillDto> skillDtos = uniqueSkills.stream()
+                .map(skill -> {
+                    SkillDto dto = new SkillDto();
+                    dto.setId(skill.getId());
+                    dto.setName(skill.getName());
+                    dto.setCategory(skill.getCategory());
+                    return dto;
+                })
+                .collect(Collectors.toList());
+
+        if (skillDtos.isEmpty())
+            return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(skillDtos);
     }
 }

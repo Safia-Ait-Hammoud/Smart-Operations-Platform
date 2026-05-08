@@ -18,4 +18,11 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     // Count employees in projects managed by this manager
     @Query("SELECT COUNT(DISTINCT t.assignedTo) FROM Task t WHERE t.project.manager.id = :managerId")
     long countByManagerId(@Param("managerId") Long managerId);
+    // Find employees by manager ID through project tasks
+    @Query("SELECT DISTINCT e FROM Employee e " +
+            "JOIN e.tasks t " +
+            "JOIN t.project p " +
+            "WHERE p.manager.id = :managerId")
+    List<Employee> findTeamByManagerId(@Param("managerId") Long managerId);
 }
+
