@@ -15,4 +15,6 @@ public interface EmployeeService {
     int deleteById(Long id);
 
     Employee findByJobTitle(String jobTitle);
+    // In EmployeeService.java
+    List<Employee> findByDepartmentId(Long departmentId) ;
 }

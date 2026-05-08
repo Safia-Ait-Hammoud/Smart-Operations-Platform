@@ -57,4 +57,5 @@ public class DepartmentController {
             return ResponseEntity.ok(result);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
     }
+
 }

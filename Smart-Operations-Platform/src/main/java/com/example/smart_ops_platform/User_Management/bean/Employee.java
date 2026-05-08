@@ -3,9 +3,11 @@ package com.example.smart_ops_platform.User_Management.bean;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-
+import java.util.List;
+import java.util.stream.Collectors;
+import com.example.smart_ops_platform.bean_enums.TaskStatus;
 import com.example.smart_ops_platform.bean_enums.Role;
-
+import com.example.smart_ops_platform.Project_Management.bean.Task;
 import com.example.smart_ops_platform.Project_Management.bean.Skill;
 import com.example.smart_ops_platform.bean_enums.ExperienceLevel;
 import jakarta.persistence.*;
@@ -26,6 +28,10 @@ public class Employee {
 
     private LocalDate hireDate;
 
+
+    @OneToMany(mappedBy = "assignedTo")
+    private List<Task> tasks;
+
     @OneToOne
     @JoinColumn(name = "user_id")
     private User user;
@@ -39,23 +45,45 @@ public class Employee {
     private List<Skill> skills;
 
     public Integer getCurrentWorkload() {
-        return 2;
+        if (tasks == null || tasks.isEmpty()) return 0;
+        return (int) tasks.stream()
+                .filter(t -> t.getStatus() != TaskStatus.DONE)
+                .count();
     }
 
     public Double getOnTimeRate() {
-        return 2.2;
+        if (tasks == null || tasks.isEmpty()) return 0.0;
+        List<Task> completed = tasks.stream()
+                .filter(t -> t.getStatus() == TaskStatus.DONE
+                        && t.getCompletedAt() != null
+                        && t.getDueDate() != null)
+                .collect(Collectors.toList());
+        if (completed.isEmpty()) return 0.0;
+        long onTime = completed.stream()
+                .filter(t -> !t.getCompletedAt().toLocalDate().isAfter(t.getDueDate()))
+                .count();
+        return (double) onTime / completed.size() * 100;
     }
 
     public Integer getTasksCompleted() {
-        return 2;
+        if (tasks == null || tasks.isEmpty()) return 0;
+        return (int) tasks.stream()
+                .filter(t -> t.getStatus() == TaskStatus.DONE)
+                .count();
     }
 
     public Integer getConsecutiveOverdueWeeks() {
-        return 2;
+        if (tasks == null || tasks.isEmpty()) return 0;
+        LocalDate now = LocalDate.now();
+        return (int) tasks.stream()
+                .filter(t -> t.getDueDate() != null
+                        && t.getDueDate().isBefore(now)
+                        && t.getStatus() != TaskStatus.DONE)
+                .count();
     }
 
     public Boolean isAvailable() {
-        return true;
+        return getCurrentWorkload() < 5;
     }
 
     // getters & setters

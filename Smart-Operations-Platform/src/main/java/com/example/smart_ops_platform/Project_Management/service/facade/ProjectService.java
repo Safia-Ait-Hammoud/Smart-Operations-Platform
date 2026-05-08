@@ -6,6 +6,8 @@ import java.util.List;
 
 public interface ProjectService {
     List<Project> findAll();
+    List<Project> findByManagerId(Long managerId);
+    List<Project> findByEmployeeId(Long employeeId);
     Project findById(Long id);
     Project save(Project project);
     Project update(Project project);

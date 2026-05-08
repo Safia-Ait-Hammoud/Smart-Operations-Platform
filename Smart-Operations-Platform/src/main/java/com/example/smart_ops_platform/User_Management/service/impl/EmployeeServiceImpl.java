@@ -43,7 +43,10 @@ public class EmployeeServiceImpl implements EmployeeService {
         repository.deleteById(id);
         return 1;
     }
-
+    @Override
+    public List<Employee> findByDepartmentId(Long departmentId) {
+        return repository.findByDepartmentId(departmentId);
+    }
     @Override
     public Employee findByJobTitle(String jobTitle) {
         return repository.findByJobTitle(jobTitle);

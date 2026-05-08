@@ -12,6 +12,10 @@ public class EmployeeDto {
     private Long userId;
     private Long departmentId;
     private List<Long> skillIds;
+    private String firstName;
+    private String lastName;
+    private String email;
+    private String role;
 
     public Long getId() {
         return id;
@@ -68,4 +72,15 @@ public class EmployeeDto {
     public void setSkillIds(List<Long> skillIds) {
         this.skillIds = skillIds;
     }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
+
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
 }
