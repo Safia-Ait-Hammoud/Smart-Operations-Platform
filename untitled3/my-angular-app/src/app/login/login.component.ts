@@ -12,41 +12,40 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent {
+  email    = '';
+  password = '';
+  message  = '';
+  isError  = false;
+  isLoading = false;
 
-  email: string = '';
-  password: string = '';
-  message: string = '';
-  isError: boolean = false;
-  isLoading: boolean = false;
-
-  constructor(
-    private authService: AuthService,
-    private router: Router
-  ) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
   onLogin() {
-    this.message = '';
+    this.message  = '';
     this.isLoading = true;
 
     this.authService.login({ email: this.email, password: this.password }).subscribe({
       next: (res) => {
         this.isLoading = false;
-        this.isError = false;
-        this.message = 'Login successful';
-
-        // Store the full response — isLoggedIn() checks for this key
+        this.isError   = false;
         localStorage.setItem('user', JSON.stringify(res));
 
-        this.router.navigate(['/dashboard']);
+        // ← Redirection selon le rôle
+        const role = res.role as string;
+        if (role === 'MANAGER') {
+          this.router.navigate(['/manager/dashboard']);
+        } else {
+          // EMPLOYEE, RH, ADMIN → page vide (rien affiché)
+          this.router.navigate(['/unauthorized']);
+        }
       },
       error: (err) => {
         this.isLoading = false;
-        this.isError = true;
-
-        if (err.status === 404)      this.message = 'User not found';
+        this.isError   = true;
+        if      (err.status === 404) this.message = 'User not found';
         else if (err.status === 401) this.message = 'Invalid password';
         else if (err.status === 403) this.message = 'User inactive';
-        else                         this.message = 'Login failed';
+        else                          this.message = 'Login failed';
       }
     });
   }
