@@ -262,9 +262,8 @@ details[open] .tasks-summary::before { content: '▼ '; }
   border-radius: 50%; flex-shrink: 0;
   &.dot-todo        { background: $gray-400; }
   &.dot-in_progress { background: $blue; }
+  &.dot-in_review   { background: $purple; }
   &.dot-done        { background: $green; }
-  &.dot-on_hold     { background: $orange; }
-  &.dot-cancelled   { background: $red; }
 }
 
 /* ── Card Actions ── */
@@ -283,11 +282,11 @@ details[open] .tasks-summary::before { content: '▼ '; }
   transition: background $transition, opacity $transition;
 }
 .btn-detail { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe;
-              &:hover { background: #dbeafe; } }
+  &:hover { background: #dbeafe; } }
 .btn-edit   { background: #f0fdf4; color: #15803d; border-color: #bbf7d0;
-              &:hover { background: #dcfce7; } }
+  &:hover { background: #dcfce7; } }
 .btn-delete { background: #fff5f5; color: $red; border-color: #fecaca;
-              &:hover { background: #fee2e2; } }
+  &:hover { background: #fee2e2; } }
 
 /* ── Modal ── */
 .modal-header {
@@ -374,3 +373,8 @@ details[open] .tasks-summary::before { content: '▼ '; }
   &.alert-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
   &.alert-danger  { background: #fff5f5; color: $red; border: 1px solid #fecaca; }
 }
+
+// Après badge-active
+.badge-inprogress { background: #dbeafe; color: #1d4ed8; }
+
+.badge-review { background: #ede9fe; color: #7c3aed; }
