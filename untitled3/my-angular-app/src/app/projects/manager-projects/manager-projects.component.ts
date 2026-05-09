@@ -10,8 +10,8 @@ declare const bootstrap: any;
 
 @Component({
   selector: 'app-manager-projects',
-  standalone: true, 
-  imports: [CommonModule, FormsModule, RouterModule], 
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './manager-projects.component.html',
   styleUrls: ['./manager-projects.component.scss']
 })
@@ -52,7 +52,7 @@ export class ManagerProjectsComponent implements OnInit {
   /* ── Edit Form ── */
   editForm: Partial<ProjectDto> = this.emptyForm();
 
-  readonly statusOptions  = ['ON_HOLD', 'COMPLETED', 'CANCELLED', 'PLANNING'];
+  readonly statusOptions  = ['ON_HOLD', 'COMPLETED', 'CANCELLED', 'PLANNED','IN_PROGRESS'];
   readonly priorityOptions = ['HIGH', 'MEDIUM', 'LOW'];
 
   private managerId!: number;
@@ -97,11 +97,11 @@ export class ManagerProjectsComponent implements OnInit {
   }
 
   loadEmployees(): void {
-  this.employeeService.findAll().subscribe({
-    next: (data: EmployeeDto[]) => this.employees = data ?? [],
-    error: () => {}
-  });
-}
+    this.employeeService.findAll().subscribe({
+      next: (data: EmployeeDto[]) => this.employees = data ?? [],
+      error: () => {}
+    });
+  }
 
   /* ───────────── Filters ───────────── */
 
@@ -168,7 +168,7 @@ export class ManagerProjectsComponent implements OnInit {
       },
       error: err => {
         this.saving = false;
-        this.saveError = err?.error?.message || 'Erreur lors de la création du projet.';
+        this.saveError = err?.error?.message || 'Error creating project.';
       }
     });
   }
@@ -218,7 +218,7 @@ export class ManagerProjectsComponent implements OnInit {
       },
       error: err => {
         this.saving = false;
-        this.saveError = err?.error?.message || 'Erreur lors de la mise à jour.';
+        this.saveError = err?.error?.message || 'Error updating project.';
       }
     });
   }
@@ -233,14 +233,14 @@ export class ManagerProjectsComponent implements OnInit {
   /* ───────────── Delete ───────────── */
 
   confirmDelete(project: ProjectDto): void {
-    if (!confirm(`Supprimer le projet "${project.name}" ? Cette action est irréversible.`)) return;
+    if (!confirm(`Delete the project "${project.name}" ? This action is irreversible.`)) return;
 
     this.projectService.delete(project.id!).subscribe({
       next: () => {
         this.projects = this.projects.filter(p => p.id !== project.id);
         this.applyFilters();
       },
-      error: () => alert('Échec de la suppression du projet.')
+      error: () => alert('Failed to delete project.')
     });
   }
 
@@ -255,8 +255,11 @@ export class ManagerProjectsComponent implements OnInit {
 
   statusClass(status: string): string {
     const map: Record<string, string> = {
-      ACTIVE: 'badge-active', COMPLETED: 'badge-completed',
-      ON_HOLD: 'badge-hold',  CANCELLED: 'badge-cancelled', PLANNING: 'badge-planning'
+      IN_PROGRESS: 'badge-inprogress',
+      COMPLETED: 'badge-completed',
+      ON_HOLD: 'badge-hold',
+      CANCELLED: 'badge-cancelled',
+      PLANNED: 'badge-planning'
     };
     return map[status] ?? 'badge-default';
   }

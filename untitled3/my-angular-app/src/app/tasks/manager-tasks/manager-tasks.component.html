@@ -1,303 +1,306 @@
 <div class="page-shell">
 
-  <!-- HEADER -->
+  <!-- ══ HEADER ══ -->
   <div class="page-header">
     <div>
-      <h1 class="page-title">Tâches</h1>
-      <p class="page-sub">Gérez et suivez toutes les tâches de vos projets</p>
+      <h1 class="page-title">Tasks</h1>
+      <p class="page-sub">Manage and track all tasks across your projects</p>
     </div>
     <button class="btn-primary" (click)="openAdd()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
         <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
       </svg>
-      Nouvelle Tâche
+      New Task
     </button>
   </div>
 
-  <!-- STATS -->
+  <!-- ══ STATS ══ -->
   <div class="stats-strip">
     <div class="stat-chip">
       <span class="stat-val">{{ tasks.length }}</span>
       <span class="stat-lbl">Total</span>
     </div>
+    <div class="stat-chip chip-todo">
+      <span class="stat-val">{{ count('TODO') }}</span>
+      <span class="stat-lbl">To Do</span>
+    </div>
     <div class="stat-chip chip-inprogress">
       <span class="stat-val">{{ count('IN_PROGRESS') }}</span>
-      <span class="stat-lbl">En cours</span>
+      <span class="stat-lbl">In Progress</span>
+    </div>
+    <div class="stat-chip chip-review">
+      <span class="stat-val">{{ count('IN_REVIEW') }}</span>
+      <span class="stat-lbl">In Review</span>
     </div>
     <div class="stat-chip chip-done">
       <span class="stat-val">{{ count('DONE') }}</span>
-      <span class="stat-lbl">Terminées</span>
-    </div>
-    <div class="stat-chip chip-todo">
-      <span class="stat-val">{{ count('TODO') }}</span>
-      <span class="stat-lbl">À faire</span>
-    </div>
-    <div class="stat-chip chip-hold">
-      <span class="stat-val">{{ count('ON_HOLD') }}</span>
-      <span class="stat-lbl">En attente</span>
-    </div>
-    <div class="stat-chip chip-cancelled">
-      <span class="stat-val">{{ count('CANCELLED') }}</span>
-      <span class="stat-lbl">Annulées</span>
+      <span class="stat-lbl">Done</span>
     </div>
   </div>
 
-  <!-- FILTRES -->
+  <!-- ══ FILTERS ══ -->
   <div class="filters-bar">
     <div class="search-wrap">
       <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
            stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
-      <input class="search-input" type="text" placeholder="Rechercher une tâche…"
+      <input class="search-input" type="text" placeholder="Search tasks…"
              [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
     </div>
     <select class="filter-select" [(ngModel)]="filterStatus" (ngModelChange)="applyFilters()">
-      <option value="">Tous les statuts</option>
-      <option *ngFor="let s of statusOptions" [value]="s">{{ statusLabel(s) }}</option>
+      <option value="">All statuses</option>
+      <option *ngFor="let s of statusOptions" [value]="s">{{ s | titlecase }}</option>
     </select>
     <select class="filter-select" [(ngModel)]="filterPriority" (ngModelChange)="applyFilters()">
-      <option value="">Toutes priorités</option>
-      <option *ngFor="let p of priorityOptions" [value]="p">{{ p }}</option>
+      <option value="">All priorities</option>
+      <option *ngFor="let p of priorityOptions" [value]="p">{{ p | titlecase }}</option>
     </select>
     <select class="filter-select" [(ngModel)]="filterProject" (ngModelChange)="applyFilters()">
-      <option value="">Tous les projets</option>
+      <option value="">All projects</option>
       <option *ngFor="let p of projects" [value]="p.id">{{ p.name }}</option>
     </select>
     <button class="btn-clear"
             *ngIf="searchTerm || filterStatus || filterPriority || filterProject"
-            (click)="clearFilters()">Réinitialiser</button>
+            (click)="clearFilters()">
+      Reset
+    </button>
   </div>
 
-  <!-- ÉTATS -->
+  <!-- ══ STATES ══ -->
   <div class="state-panel" *ngIf="loading">
-    <div class="spinner"></div><p>Chargement…</p>
+    <div class="spinner"></div>
+    <p>Loading…</p>
   </div>
   <div class="state-panel error" *ngIf="error && !loading">
-    <p>Impossible de charger les tâches.</p>
-    <button class="retry-btn" (click)="loadAll()">Réessayer</button>
+    <p>Unable to load tasks.</p>
+    <button class="retry-btn" (click)="loadAll()">Retry</button>
   </div>
   <div class="state-panel" *ngIf="!loading && !error && filteredTasks.length === 0">
-    <p>Aucune tâche trouvée.</p>
+    <p>No tasks found.</p>
   </div>
 
-  <!-- TABLEAU -->
+  <!-- ══ TABLE ══ -->
   <div class="table-wrap" *ngIf="!loading && !error && filteredTasks.length > 0">
     <table class="tasks-table">
       <thead>
-        <tr>
-          <th>Tâche</th>
-          <th>Projet</th>
-          <th>Statut</th>
-          <th>Priorité</th>
-          <th>Assigné à</th>
-          <th>Compétences</th>
-          <th>Échéance</th>
-          <th>Heures</th>
-          <th class="th-actions">Actions</th>
-        </tr>
+      <tr>
+        <th>Task</th>
+        <th>Project</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Assigned To</th>
+        <th>Skills</th>
+        <th>Due Date</th>
+        <th>Hours</th>
+        <th class="th-actions">Actions</th>
+      </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let task of filteredTasks; trackBy: trackById">
+      <tr *ngFor="let task of filteredTasks; trackBy: trackById">
 
-          <!-- Titre -->
-          <td class="td-title">
-            <span class="task-dot" [ngClass]="'dot-' + task.status.toLowerCase()"></span>
-            <div class="td-title-info">
-              <span class="task-name">{{ task.title }}</span>
-              <span class="task-desc" *ngIf="task.description">{{ task.description }}</span>
-            </div>
-          </td>
+        <td class="td-title">
+          <span class="task-dot" [ngClass]="'dot-' + task.status.toLowerCase()"></span>
+          <div class="td-title-info">
+            <span class="task-name">{{ task.title }}</span>
+            <span class="task-desc" *ngIf="task.description">{{ task.description }}</span>
+          </div>
+        </td>
 
-          <!-- Projet -->
-          <td>
-            <span class="project-chip">{{ projectName(task.projectId) }}</span>
-          </td>
+        <td>
+          <span class="project-chip">{{ projectName(task.projectId) }}</span>
+        </td>
 
-          <!-- Statut (badge simple, pas de dropdown) -->
-          <td>
-            <span class="badge" [ngClass]="statusClass(task.status)">{{ statusLabel(task.status) }}</span>
-          </td>
+        <td>
+          <span class="badge" [ngClass]="statusClass(task.status)">{{ task.status | titlecase }}</span>
+        </td>
 
-          <!-- Priorité -->
-          <td>
-            <span class="badge" [ngClass]="priorityClass(task.priority)">{{ task.priority }}</span>
-          </td>
+        <td>
+          <span class="badge" [ngClass]="priorityClass(task.priority)">{{ task.priority | titlecase }}</span>
+        </td>
 
-          <!-- Assigné -->
-          <td class="td-assignee">{{ assigneeName(task) }}</td>
+        <td class="td-assignee">{{ assigneeName(task) }}</td>
 
-          <!-- Compétences -->
-          <td class="td-skills">
-            <span *ngIf="!task.requiredSkills || task.requiredSkills.length === 0" class="text-muted">—</span>
-            <div class="skills-inline" *ngIf="task.requiredSkills && task.requiredSkills.length > 0">
-              <span class="skill-chip" *ngFor="let s of task.requiredSkills">{{ s.name }}</span>
-            </div>
-          </td>
+        <td class="td-skills">
+          <span *ngIf="!task.requiredSkills || task.requiredSkills.length === 0" class="text-muted">—</span>
+          <div class="skills-inline" *ngIf="task.requiredSkills && task.requiredSkills.length > 0">
+            <span class="skill-chip" *ngFor="let s of task.requiredSkills">{{ s.name }}</span>
+          </div>
+        </td>
 
-          <!-- Échéance -->
-          <td class="td-date">
-            <span *ngIf="task.dueDate">{{ task.dueDate | date:'dd/MM/yy' }}</span>
-            <span *ngIf="!task.dueDate" class="text-muted">—</span>
-          </td>
+        <td class="td-date">
+          <span *ngIf="task.dueDate">{{ task.dueDate | date:'MM/dd/yy' }}</span>
+          <span *ngIf="!task.dueDate" class="text-muted">—</span>
+        </td>
 
-          <!-- Heures -->
-          <td class="td-hours">
-            <span *ngIf="task.estimatedHours">{{ task.estimatedHours }}h</span>
-            <span *ngIf="!task.estimatedHours" class="text-muted">—</span>
-          </td>
+        <td class="td-hours">
+          <span *ngIf="task.estimatedHours">{{ task.estimatedHours }}h</span>
+          <span *ngIf="!task.estimatedHours" class="text-muted">—</span>
+        </td>
 
-          <!-- Actions -->
-          <td class="td-actions">
-            <button class="icon-btn btn-detail" (click)="openDetail(task)" title="Détails">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
-            <button class="icon-btn btn-edit" (click)="openEdit(task)" title="Modifier">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-              </svg>
-            </button>
-            <button class="icon-btn btn-delete" (click)="confirmDelete(task)" title="Supprimer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="3 6 5 6 21 6"/>
-                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                <path d="M10 11v6"/><path d="M14 11v6"/>
-              </svg>
-            </button>
-          </td>
-        </tr>
+        <td class="td-actions">
+          <button class="icon-btn btn-detail" (click)="openDetail(task)" title="Details">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+          <button class="icon-btn btn-edit" (click)="openEdit(task)" title="Edit">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </button>
+          <button class="icon-btn btn-delete" (click)="confirmDelete(task)" title="Delete">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6"/><path d="M14 11v6"/>
+            </svg>
+          </button>
+        </td>
+
+      </tr>
       </tbody>
     </table>
   </div>
 </div>
 
-<!-- ══ MODAL DÉTAIL ══ -->
+
+<!-- ══════════════════════════════════════════════
+     DETAIL MODAL
+════════════════════════════════════════════════ -->
 <div class="modal fade" tabindex="-1" #detailModalRef>
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content" *ngIf="selectedTask">
+
       <div class="modal-header">
         <div>
           <h5 class="modal-title">{{ selectedTask.title }}</h5>
           <div class="mt-1 d-flex gap-2">
-            <span class="badge" [ngClass]="statusClass(selectedTask.status)">{{ statusLabel(selectedTask.status) }}</span>
-            <span class="badge" [ngClass]="priorityClass(selectedTask.priority)">{{ selectedTask.priority }}</span>
+            <span class="badge" [ngClass]="statusClass(selectedTask.status)">{{ selectedTask.status | titlecase }}</span>
+            <span class="badge" [ngClass]="priorityClass(selectedTask.priority)">{{ selectedTask.priority | titlecase }}</span>
           </div>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
-      <div class="modal-body">
 
+      <div class="modal-body">
         <section class="detail-section">
           <h6 class="detail-section-title">Description</h6>
-          <p class="detail-text">{{ selectedTask.description || 'Aucune description.' }}</p>
+          <p class="detail-text">{{ selectedTask.description || 'No description provided.' }}</p>
         </section>
 
         <section class="detail-section">
-          <h6 class="detail-section-title">Informations</h6>
+          <h6 class="detail-section-title">Information</h6>
           <div class="detail-grid">
             <div class="detail-item">
-              <span class="detail-label">Projet</span>
+              <span class="detail-label">Project</span>
               <span class="detail-value">{{ projectName(selectedTask.projectId) }}</span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">Assigné à</span>
+              <span class="detail-label">Assigned To</span>
               <span class="detail-value">{{ assigneeName(selectedTask) }}</span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">Date d'échéance</span>
+              <span class="detail-label">Due Date</span>
               <span class="detail-value">
-                {{ selectedTask.dueDate ? (selectedTask.dueDate | date:'dd/MM/yyyy') : '—' }}
+                {{ selectedTask.dueDate ? (selectedTask.dueDate | date:'MM/dd/yyyy') : '—' }}
               </span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">Heures estimées</span>
+              <span class="detail-label">Estimated Hours</span>
               <span class="detail-value">{{ selectedTask.estimatedHours ?? '—' }}</span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">Créé le</span>
+              <span class="detail-label">Created At</span>
               <span class="detail-value">
-                {{ selectedTask.createdAt ? (selectedTask.createdAt | date:'dd/MM/yyyy') : '—' }}
+                {{ selectedTask.createdAt ? (selectedTask.createdAt | date:'MM/dd/yyyy') : '—' }}
               </span>
             </div>
           </div>
         </section>
 
         <section class="detail-section">
-          <h6 class="detail-section-title">Compétences requises</h6>
+          <h6 class="detail-section-title">Required Skills</h6>
           <div *ngIf="selectedTask.requiredSkills?.length > 0" class="skills-wrap">
             <span class="skill-chip" *ngFor="let s of selectedTask.requiredSkills">{{ s.name }}</span>
           </div>
           <p *ngIf="!selectedTask.requiredSkills || selectedTask.requiredSkills.length === 0"
-             class="detail-text">Aucune compétence requise.</p>
+             class="detail-text">No required skills.</p>
         </section>
-
       </div>
+
       <div class="modal-footer">
-        <button class="btn-action btn-edit-action" (click)="openEdit(selectedTask)">Modifier</button>
-        <button class="btn-secondary" data-bs-dismiss="modal">Fermer</button>
+        <button class="btn-action btn-edit-action" (click)="openEdit(selectedTask)">Edit</button>
+        <button class="btn-secondary" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══ MODAL AJOUT ══ -->
+
+<!-- ══════════════════════════════════════════════
+     ADD MODAL
+════════════════════════════════════════════════ -->
 <div class="modal fade" tabindex="-1" #addModalRef>
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
+
       <div class="modal-header">
-        <h5 class="modal-title">Nouvelle Tâche</h5>
+        <h5 class="modal-title">New Task</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
+
       <div class="modal-body">
-        <div class="alert alert-success" *ngIf="saveSuccess">Tâche créée avec succès !</div>
+        <div class="alert alert-success" *ngIf="saveSuccess">Task created successfully!</div>
         <div class="alert alert-danger"  *ngIf="saveError">{{ saveError }}</div>
 
+        <!-- Title + Project -->
         <div class="form-row">
           <div class="form-group" style="flex:2">
-            <label>Titre <span class="req">*</span></label>
+            <label>Title <span class="req">*</span></label>
             <input class="form-control" [(ngModel)]="addForm.title"
-                   placeholder="Titre de la tâche"
+                   placeholder="Task title"
                    [class.is-invalid]="submitted && !addForm.title">
-            <div class="invalid-feedback">Champ obligatoire.</div>
+            <div class="invalid-feedback">This field is required.</div>
           </div>
           <div class="form-group" style="flex:1">
-            <label>Projet <span class="req">*</span></label>
+            <label>Project <span class="req">*</span></label>
             <select class="form-control" [(ngModel)]="addForm.projectId"
                     [class.is-invalid]="submitted && !addForm.projectId">
-              <option [ngValue]="undefined">-- Choisir --</option>
+              <option [ngValue]="undefined">-- Select --</option>
               <option *ngFor="let p of projects" [ngValue]="p.id">{{ p.name }}</option>
             </select>
-            <div class="invalid-feedback">Champ obligatoire.</div>
+            <div class="invalid-feedback">This field is required.</div>
           </div>
         </div>
 
+        <!-- Description -->
         <div class="form-group">
           <label>Description</label>
           <textarea class="form-control" rows="3" [(ngModel)]="addForm.description"
-                    placeholder="Détails de la tâche…"></textarea>
+                    placeholder="Task details…"></textarea>
         </div>
 
+        <!-- Status + Priority + Assigned To -->
         <div class="form-row">
           <div class="form-group">
-            <label>Statut</label>
+            <label>Status</label>
             <select class="form-control" [(ngModel)]="addForm.status">
-              <option *ngFor="let s of statusOptions" [value]="s">{{ statusLabel(s) }}</option>
+              <option *ngFor="let s of statusOptions" [value]="s">{{ s | titlecase }}</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Priorité</label>
+            <label>Priority</label>
             <select class="form-control" [(ngModel)]="addForm.priority">
-              <option *ngFor="let p of priorityOptions" [value]="p">{{ p }}</option>
+              <option *ngFor="let p of priorityOptions" [value]="p">{{ p | titlecase }}</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Assigné à</label>
+            <label>Assigned To</label>
             <select class="form-control" [(ngModel)]="addForm.assignedToId">
-              <option [ngValue]="null">-- Non assigné --</option>
+              <option [ngValue]="null">-- Unassigned --</option>
               <option *ngFor="let e of employees" [ngValue]="e.id">
                 {{ e.firstName }} {{ e.lastName }}
               </option>
@@ -305,98 +308,125 @@
           </div>
         </div>
 
+        <!-- Due Date + Hours -->
         <div class="form-row">
           <div class="form-group">
-            <label>Date d'échéance</label>
+            <label>Due Date</label>
             <input class="form-control" type="date" [(ngModel)]="addForm.dueDate">
           </div>
           <div class="form-group">
-            <label>Heures estimées</label>
+            <label>Estimated Hours</label>
             <input class="form-control" type="number" min="0"
-                   [(ngModel)]="addForm.estimatedHours" placeholder="Ex: 8">
+                   [(ngModel)]="addForm.estimatedHours" placeholder="e.g. 8">
           </div>
         </div>
 
+        <!-- Required Skills -->
         <div class="form-group">
-          <label>Compétences requises</label>
-          <div class="skills-tags" *ngIf="addForm.requiredSkills?.length > 0">
-            <span class="skill-tag" *ngFor="let skill of addForm.requiredSkills; let i = index">
-              {{ skill.name }}
+          <label>Required Skills</label>
+
+          <div class="skills-tags mb-2" *ngIf="addForm.requiredSkills?.length > 0">
+            <span class="skill-tag" *ngFor="let s of addForm.requiredSkills; let i = index">
+              {{ s.name }}
               <button type="button" class="skill-tag-remove" (click)="removeSkill(addForm, i)">×</button>
             </span>
           </div>
+          <p *ngIf="!addForm.requiredSkills || addForm.requiredSkills.length === 0"
+             class="text-muted small mb-2">No skills selected.</p>
+
           <div class="skill-input-row">
-            <input class="form-control" type="text" [(ngModel)]="newSkillName"
-                   placeholder="Ex: Java, Angular, SQL…"
-                   (keydown.enter)="addSkill(addForm); $event.preventDefault()">
-            <button type="button" class="btn-add-skill" (click)="addSkill(addForm)">+ Ajouter</button>
+            <select class="form-control" [(ngModel)]="selectedCategory"
+                    (change)="selectedSkillId = null" name="addSkillCategory">
+              <option value="">-- Category --</option>
+              <option *ngFor="let cat of availableCategories" [value]="cat">{{ cat }}</option>
+            </select>
+            <select class="form-control" [(ngModel)]="selectedSkillId"
+                    [disabled]="!selectedCategory" name="addSkillId">
+              <option [ngValue]="null">-- Skill --</option>
+              <option *ngFor="let s of skillsOfSelectedCategory" [ngValue]="s.id">{{ s.name }}</option>
+            </select>
+            <button type="button" class="btn-add-skill"
+                    [disabled]="!selectedSkillId"
+                    (click)="addSkill(addForm)">
+              + Add
+            </button>
           </div>
-          <span class="hint">Appuie sur Entrée ou clique Ajouter</span>
         </div>
 
       </div>
+
       <div class="modal-footer">
-        <button class="btn-secondary" data-bs-dismiss="modal" (click)="resetAddForm()">Annuler</button>
+        <button class="btn-secondary" data-bs-dismiss="modal" (click)="resetAddForm()">Cancel</button>
         <button class="btn-primary" (click)="createTask()" [disabled]="saving">
           <span *ngIf="saving" class="spinner-sm"></span>
-          {{ saving ? 'Enregistrement…' : 'Créer la tâche' }}
+          {{ saving ? 'Saving…' : 'Create Task' }}
         </button>
       </div>
+
     </div>
   </div>
 </div>
 
-<!-- ══ MODAL ÉDITION ══ -->
+
+<!-- ══════════════════════════════════════════════
+     EDIT MODAL
+════════════════════════════════════════════════ -->
 <div class="modal fade" tabindex="-1" #editModalRef>
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
+
       <div class="modal-header">
-        <h5 class="modal-title">Modifier la Tâche</h5>
+        <h5 class="modal-title">Edit Task</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
+
       <div class="modal-body">
-        <div class="alert alert-success" *ngIf="saveSuccess">Tâche mise à jour !</div>
+        <div class="alert alert-success" *ngIf="saveSuccess">Task updated successfully!</div>
         <div class="alert alert-danger"  *ngIf="saveError">{{ saveError }}</div>
 
+        <!-- Title + Project -->
         <div class="form-row">
           <div class="form-group" style="flex:2">
-            <label>Titre <span class="req">*</span></label>
+            <label>Title <span class="req">*</span></label>
             <input class="form-control" [(ngModel)]="editForm.title"
                    [class.is-invalid]="submitted && !editForm.title">
-            <div class="invalid-feedback">Champ obligatoire.</div>
+            <div class="invalid-feedback">This field is required.</div>
           </div>
           <div class="form-group" style="flex:1">
-            <label>Projet <span class="req">*</span></label>
+            <label>Project <span class="req">*</span></label>
             <select class="form-control" [(ngModel)]="editForm.projectId"
                     [class.is-invalid]="submitted && !editForm.projectId">
-              <option [ngValue]="undefined">-- Choisir --</option>
+              <option [ngValue]="undefined">-- Select --</option>
               <option *ngFor="let p of projects" [ngValue]="p.id">{{ p.name }}</option>
             </select>
+            <div class="invalid-feedback">This field is required.</div>
           </div>
         </div>
 
+        <!-- Description -->
         <div class="form-group">
           <label>Description</label>
           <textarea class="form-control" rows="3" [(ngModel)]="editForm.description"></textarea>
         </div>
 
+        <!-- Status + Priority + Assigned To -->
         <div class="form-row">
           <div class="form-group">
-            <label>Statut</label>
+            <label>Status</label>
             <select class="form-control" [(ngModel)]="editForm.status">
-              <option *ngFor="let s of statusOptions" [value]="s">{{ statusLabel(s) }}</option>
+              <option *ngFor="let s of statusOptions" [value]="s">{{ s | titlecase }}</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Priorité</label>
+            <label>Priority</label>
             <select class="form-control" [(ngModel)]="editForm.priority">
-              <option *ngFor="let p of priorityOptions" [value]="p">{{ p }}</option>
+              <option *ngFor="let p of priorityOptions" [value]="p">{{ p | titlecase }}</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Assigné à</label>
+            <label>Assigned To</label>
             <select class="form-control" [(ngModel)]="editForm.assignedToId">
-              <option [ngValue]="null">-- Non assigné --</option>
+              <option [ngValue]="null">-- Unassigned --</option>
               <option *ngFor="let e of employees" [ngValue]="e.id">
                 {{ e.firstName }} {{ e.lastName }}
               </option>
@@ -404,42 +434,60 @@
           </div>
         </div>
 
+        <!-- Due Date + Hours -->
         <div class="form-row">
           <div class="form-group">
-            <label>Date d'échéance</label>
+            <label>Due Date</label>
             <input class="form-control" type="date" [(ngModel)]="editForm.dueDate">
           </div>
           <div class="form-group">
-            <label>Heures estimées</label>
+            <label>Estimated Hours</label>
             <input class="form-control" type="number" min="0" [(ngModel)]="editForm.estimatedHours">
           </div>
         </div>
 
+        <!-- Required Skills -->
         <div class="form-group">
-          <label>Compétences requises</label>
-          <div class="skills-tags" *ngIf="editForm.requiredSkills?.length > 0">
-            <span class="skill-tag" *ngFor="let skill of editForm.requiredSkills; let i = index">
-              {{ skill.name }}
+          <label>Required Skills</label>
+
+          <div class="skills-tags mb-2" *ngIf="editForm.requiredSkills?.length > 0">
+            <span class="skill-tag" *ngFor="let s of editForm.requiredSkills; let i = index">
+              {{ s.name }}
               <button type="button" class="skill-tag-remove" (click)="removeSkill(editForm, i)">×</button>
             </span>
           </div>
+          <p *ngIf="!editForm.requiredSkills || editForm.requiredSkills.length === 0"
+             class="text-muted small mb-2">No skills selected.</p>
+
           <div class="skill-input-row">
-            <input class="form-control" type="text" [(ngModel)]="newSkillName"
-                   placeholder="Ex: Java, Angular, SQL…"
-                   (keydown.enter)="addSkill(editForm); $event.preventDefault()">
-            <button type="button" class="btn-add-skill" (click)="addSkill(editForm)">+ Ajouter</button>
+            <select class="form-control" [(ngModel)]="selectedCategory"
+                    (change)="selectedSkillId = null" name="editSkillCategory">
+              <option value="">-- Category --</option>
+              <option *ngFor="let cat of availableCategories" [value]="cat">{{ cat }}</option>
+            </select>
+            <select class="form-control" [(ngModel)]="selectedSkillId"
+                    [disabled]="!selectedCategory" name="editSkillId">
+              <option [ngValue]="null">-- Skill --</option>
+              <option *ngFor="let s of skillsOfSelectedCategory" [ngValue]="s.id">{{ s.name }}</option>
+            </select>
+            <button type="button" class="btn-add-skill"
+                    [disabled]="!selectedSkillId"
+                    (click)="addSkill(editForm)">
+              + Add
+            </button>
           </div>
-          <span class="hint">Appuie sur Entrée ou clique Ajouter</span>
         </div>
 
       </div>
+
       <div class="modal-footer">
-        <button class="btn-secondary" data-bs-dismiss="modal" (click)="resetEditForm()">Annuler</button>
+        <button class="btn-secondary" data-bs-dismiss="modal" (click)="resetEditForm()">Cancel</button>
         <button class="btn-primary" (click)="updateTask()" [disabled]="saving">
           <span *ngIf="saving" class="spinner-sm"></span>
-          {{ saving ? 'Enregistrement…' : 'Enregistrer' }}
+          {{ saving ? 'Saving…' : 'Save Changes' }}
         </button>
       </div>
+
     </div>
   </div>
 </div>

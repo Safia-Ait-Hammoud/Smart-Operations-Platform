@@ -212,11 +212,11 @@ $transition: 180ms ease;
   transition: background $transition;
 }
 .btn-detail { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe;
-              &:hover { background: #dbeafe; } }
+  &:hover { background: #dbeafe; } }
 .btn-edit   { background: #f0fdf4; color: #15803d; border-color: #bbf7d0;
-              &:hover { background: #dcfce7; } }
+  &:hover { background: #dcfce7; } }
 .btn-delete { background: #fff5f5; color: $red; border-color: #fecaca;
-              &:hover { background: #fee2e2; } }
+  &:hover { background: #fee2e2; } }
 
 /* Modal */
 .modal-header {
@@ -300,3 +300,7 @@ $transition: 180ms ease;
   &.alert-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
   &.alert-danger  { background: #fff5f5; color: $red;    border: 1px solid #fecaca; }
 }
+
+.badge-review   { background: #e0e7ff; color: #4338ca; }
+.chip-review    { border-color: #818cf8; .stat-val { color: #4338ca; } }
+.dot-in_review  { background: #818cf8; }
