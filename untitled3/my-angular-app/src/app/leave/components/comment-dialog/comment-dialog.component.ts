@@ -21,19 +21,20 @@ export class CommentDialogComponent {
     return user?.role || '';
   }
 
-  submit() {
-    if(this.role=== 'Manager') {
-      this.leaveService.addManagerComment(this.data.leaveId, this.comment)
-        .subscribe(() => {
-          this.dialogRef.close(true);
-        });
-    } else if(this.role === 'HR') {
-      this.leaveService.addHRComment(this.data.leaveId, this.comment)
-        .subscribe(() => {
-          this.dialogRef.close(true);
-        });
-      }
+ submit() {
+  const role = this.role.toUpperCase();
+
+  if (!this.comment.trim()) return;
+
+  if (role.includes('MANAGER')) {
+    this.leaveService.addManagerComment(this.data.leaveId, this.comment)
+      .subscribe(() => this.dialogRef.close(true));
+
+  } else if (role.includes('HR')) {
+    this.leaveService.addHRComment(this.data.leaveId, this.comment)
+      .subscribe(() => this.dialogRef.close(true));
   }
+}
 
 
 

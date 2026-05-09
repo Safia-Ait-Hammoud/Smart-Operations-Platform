@@ -7,7 +7,7 @@ export interface LeaveRequest {
   managerId?: number;
 
   type: 'ANNUAL' | 'SICK' | 'UNPAID';
-  status?: 'PENDING' | 'APPROVED' | 'APPROVED_MANAGER' | 'REJECTED';
+  status?: 'PENDING' | 'APPROVED_MANAGER' | 'APPROVED_HR' | 'REJECTED';
 
   startDate: string;
   endDate: string;

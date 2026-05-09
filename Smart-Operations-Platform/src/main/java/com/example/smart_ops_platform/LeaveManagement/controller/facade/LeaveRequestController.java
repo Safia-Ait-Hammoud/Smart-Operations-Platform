@@ -24,6 +24,7 @@ public class LeaveRequestController {
     @Autowired
     private LeaveRequestService leaveRequestService;
 
+
     @GetMapping
     public ResponseEntity<List<LeaveRequestDto>> getAll() {
         List<LeaveRequestDto> list = leaveRequestService.findAll();
@@ -113,5 +114,7 @@ public class LeaveRequestController {
 public ResponseEntity<List<LeaveRequestDto>> getCalendarLeaves() {
     return ResponseEntity.ok(leaveRequestService.findByStatusIn(List.of("APPROVED_MANAGER","APPROVED_HR")));
 }
+
+
 
 }

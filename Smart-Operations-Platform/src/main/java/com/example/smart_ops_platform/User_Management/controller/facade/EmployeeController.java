@@ -133,4 +133,13 @@ public class EmployeeController {
             return ResponseEntity.noContent().build();
         return ResponseEntity.ok(skillDtos);
     }
+    @GetMapping("/{employeeId}/manager")
+    public ResponseEntity<String> getManagerId(@PathVariable String employeeId) {
+        String managerId = service.getManagerId(employeeId);
+
+        if (managerId == null)
+            return ResponseEntity.notFound().build();
+
+        return ResponseEntity.ok(managerId);
+    }
 }

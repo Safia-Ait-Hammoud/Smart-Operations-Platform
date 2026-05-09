@@ -1,40 +1,35 @@
 <div class="popup-overlay">
+
   <div class="popup">
 
-    <button class="close-btn" (click)="closePopup()">✕</button>
+    <button class="close-btn" (click)="close.emit()">✕</button>
 
-    <h2>New Leave Request</h2>
+    <h2>Create Leave Request</h2>
 
-    <form (ngSubmit)="submitLeave()" #leaveForm="ngForm">
-
-      <label>Leave Type</label>
-      <select required [(ngModel)]="leave.type" name="type">
-        <option value="ANNUAL">Annual</option>
-        <option value="SICK">Sick</option>
-        <option value="UNPAID">Unpaid</option>
-      </select>
+    <form (ngSubmit)="submitLeave()">
 
       <label>Start Date</label>
-      <input type="date" required [(ngModel)]="leave.startDate" name="startDate">
+      <input type="date" [(ngModel)]="leave.startDate" name="startDate" required>
 
       <label>End Date</label>
-      <input type="date" required [(ngModel)]="leave.endDate" name="endDate">
+      <input type="date" [(ngModel)]="leave.endDate" name="endDate" required>
+
+      <label>Type</label>
+      <select [(ngModel)]="leave.type" name="type">
+        <option>ANNUAL</option>
+        <option>SICK</option>
+        <option>UNPAID</option>
+      </select>
 
       <label>Reason</label>
-      <textarea rows="3" required [(ngModel)]="leave.reason" name="reason"></textarea>
+      <textarea [(ngModel)]="leave.reason" name="reason"></textarea>
 
       <div class="actions">
-        <button type="submit" [disabled]="loading">
-          {{ loading ? 'Submitting...' : 'Submit Request' }}
-        </button>
-
-        <button type="button" class="cancel" (click)="closePopup()">Cancel</button>
-      </div>
-
-      <div *ngIf="message" class="alert" [ngClass]="{error:isError, success:!isError}">
-        {{message}}
+        <button type="button" class="cancel" (click)="close.emit()">Cancel</button>
+        <button type="submit">Submit</button>
       </div>
 
     </form>
+
   </div>
 </div>

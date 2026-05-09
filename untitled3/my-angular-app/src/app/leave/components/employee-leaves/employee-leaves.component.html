@@ -59,10 +59,13 @@
                 <span class="badge pending">Pending</span>
               }
               @if (leave.status=='APPROVED_MANAGER') {
-                <span class="badge approved">Approved</span>
+                <span class="badge approved">APPROVED_MANAGER</span>
+              }
+               @if (leave.status=='APPROVED_HR') {
+                <span class="badge approved">APPROVED_HR</span>
               }
               @if (leave.status=='REJECTED') {
-                <span class="badge rejected">Rejected</span>
+                <span class="badge rejected">REJECTED</span>
               }
             </td>
 
@@ -80,9 +83,12 @@
         }
       </tbody>
     </table>
-      @if (showForm) {
-    <app-leave-form (leaveCreated)="onLeaveCreated()"></app-leave-form>
-  }
+ @if (showForm) {
+  <app-leave-form 
+      (leaveCreated)="onLeaveCreated()" 
+      (close)="showForm=false">
+  </app-leave-form>
+}
   </div>
 
 
