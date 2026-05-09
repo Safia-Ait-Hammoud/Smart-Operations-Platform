@@ -8,7 +8,7 @@ import { ManagerTasksComponent } from './tasks/manager-tasks/manager-tasks.compo
 import { TasksComponent } from './tasks/employee-tasks/employee-tasks.component';
 import { UnauthorizedComponent } from './unauthorized/unauthorized.component';
 import { DashboardComponent } from './employee/employee-dashboard/employee-dashboard.component';
-//import { ManagerKanbanComponent } from './manager/manager-kanban/manager-kanban.component';
+import { ManagerKanbanComponent } from './manager/manager-kanban/manager-kanban.component';
 
 export const routes: Routes = [
   { path: 'login',        component: LoginComponent        },
@@ -22,7 +22,7 @@ export const routes: Routes = [
       { path: 'dashboard', component: ManagerDashboardComponent },
       { path: 'projects',  component: ManagerProjectsComponent  },
       { path: 'tasks',     component: ManagerTasksComponent     },
-      // { path: 'kanban', component: ManagerKanbanComponent    },
+      { path: 'kanban', component: ManagerKanbanComponent    },
       { path: '',          redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },

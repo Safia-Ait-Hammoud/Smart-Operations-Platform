@@ -7,6 +7,7 @@ import { AuthService } from '../../login/auth-services/auth.service';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { TaskStateService } from '../tasks-services/task-state.service';
 
 declare const bootstrap: any;
 
@@ -57,6 +58,7 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
     private projectService: ProjectService,
     private employeeService: EmployeeService,
     private authService: AuthService,
+    private taskState      : TaskStateService, 
     private router: Router
   ) {}
 
@@ -83,6 +85,7 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
     this.taskService.getAllTasks().subscribe({
       next: data => {
         this.tasks = data ?? [];
+        this.taskState.setTasks(this.tasks);
         this.applyFilters();
         this.loading = false;
       },
@@ -212,6 +215,7 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
         this.saving      = false;
         this.saveSuccess = true;
         this.tasks       = [created, ...this.tasks];
+        this.taskState.addTask(created);
         this.applyFilters();
         setTimeout(() => { this.bsAddModal.hide(); this.resetAddForm(); }, 1200);
       },
@@ -278,6 +282,7 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
         if (i !== -1) this.tasks[i] = { ...this.tasks[i], ...updated };
         this.tasks = [...this.tasks]; // trigger change detection
         this.applyFilters();
+        this.taskState.updateTask(updated);
         setTimeout(() => { this.bsEditModal.hide(); this.resetEditForm(); }, 1200);
       },
       error: err => {
@@ -302,6 +307,7 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
     this.taskService.deleteTask(task.id).subscribe({
       next: () => {
         this.tasks = this.tasks.filter(t => t.id !== task.id);
+        this.taskState.removeTask(task.id);
         this.applyFilters();
       },
       error: () => alert('Échec de la suppression.')
