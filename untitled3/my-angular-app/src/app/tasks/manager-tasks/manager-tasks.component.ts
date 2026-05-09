@@ -7,7 +7,7 @@ import { AuthService } from '../../login/auth-services/auth.service';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-
+import { SkillService } from '../../projects/project-services/skill.service';
 declare const bootstrap: any;
 
 @Component({
@@ -32,6 +32,11 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
   projects: ProjectDto[]   = [];
   employees: EmployeeDto[] = [];
   selectedTask: any        = null;
+  availableSkills: any[]        = [];
+  skillsByCategory: any         = {};
+  selectedCategory              = '';
+  selectedSkillId: number | null = null;
+  availableCategories: string[] = [];
 
   loading     = true;
   error       = false;
@@ -47,9 +52,9 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
 
   addForm:  any = this.emptyForm();
   editForm: any = this.emptyForm();
-  newSkillName  = '';
+ 
 
-  readonly statusOptions   = ['TODO', 'IN_PROGRESS', 'DONE', 'ON_HOLD', 'CANCELLED'];
+  readonly statusOptions   = ['TODO', 'IN_PROGRESS', 'DONE', 'IN_REVIEW'];
   readonly priorityOptions = ['HIGH', 'MEDIUM', 'LOW'];
 
   constructor(
@@ -57,6 +62,7 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
     private projectService: ProjectService,
     private employeeService: EmployeeService,
     private authService: AuthService,
+    private skillService: SkillService,
     private router: Router
   ) {}
 
@@ -96,6 +102,26 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
       next: (data: EmployeeDto[]) => this.employees = data ?? [],
       error: () => {}
     });
+    this.skillService.findAll().subscribe({  next: data => {
+      this.availableSkills = data ?? [];
+      // Grouper par catégorie
+      this.skillsByCategory = {};
+      this.availableSkills.forEach(s => {
+        if (!this.skillsByCategory[s.category]) {
+          this.skillsByCategory[s.category] = [];
+        }
+        this.skillsByCategory[s.category].push(s);
+      });
+      this.availableCategories = Object.keys(this.skillsByCategory);
+    },
+    error: () => {}
+    });
+  }
+
+  // Getter pour les skills filtrés par catégorie
+  get skillsOfSelectedCategory(): any[] {
+    if (!this.selectedCategory) return [];
+    return this.skillsByCategory[this.selectedCategory] ?? [];
   }
 
   /* ── Stats ── */
@@ -140,8 +166,10 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
 
   statusClass(status: string): string {
     const map: Record<string, string> = {
-      TODO: 'badge-todo', IN_PROGRESS: 'badge-inprogress',
-      DONE: 'badge-done', ON_HOLD: 'badge-hold', CANCELLED: 'badge-cancelled'
+      TODO: 'badge-todo', 
+      IN_PROGRESS: 'badge-inprogress',
+      DONE: 'badge-done',
+      IN_REVIEW:   'badge-review',
     };
     return map[status] ?? 'badge-default';
   }
@@ -150,24 +178,18 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
     return { HIGH: 'priority-high', MEDIUM: 'priority-medium', LOW: 'priority-low' }[p] ?? '';
   }
 
-  statusLabel(status: string): string {
-    const map: Record<string, string> = {
-      TODO: 'À faire', IN_PROGRESS: 'En cours',
-      DONE: 'Terminé', ON_HOLD: 'En attente', CANCELLED: 'Annulé'
-    };
-    return map[status] ?? status;
-  }
-
   trackById(_: number, t: any): any { return t.id; }
 
   /* ── Skills ── */
 
   addSkill(form: any): void {
-    const name = this.newSkillName.trim();
-    if (!name) return;
-    const exists = (form.requiredSkills ?? []).some((s: any) => s.name.toLowerCase() === name.toLowerCase());
-    if (!exists) form.requiredSkills = [...(form.requiredSkills ?? []), { id: 0, name, category: '' }];
-    this.newSkillName = '';
+    if (!this.selectedSkillId) return;
+    const skill = this.availableSkills.find(s => s.id === this.selectedSkillId);
+    if (!skill) return;
+    const exists = (form.requiredSkills ?? []).some((s: any) => s.id === skill.id);
+    if (!exists) form.requiredSkills = [...(form.requiredSkills ?? []), skill];
+    this.selectedSkillId   = null;
+    this.selectedCategory  = '';
   }
 
   removeSkill(form: any, i: number): void {
@@ -185,7 +207,7 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
 
   openAdd(): void {
     this.addForm      = this.emptyForm();
-    this.newSkillName = '';
+    
     this.submitted    = false;
     this.saveSuccess  = false;
     this.saveError    = '';
@@ -217,14 +239,13 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
       },
       error: err => {
         this.saving    = false;
-        this.saveError = err?.error?.message || err?.message || 'Erreur lors de la création.';
+        this.saveError = err?.error?.message || err?.message || 'Error creating task.';
       }
     });
   }
 
   resetAddForm(): void {
     this.addForm      = this.emptyForm();
-    this.newSkillName = '';
     this.submitted    = false;
     this.saveSuccess  = false;
     this.saveError    = '';
@@ -245,7 +266,6 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
       assignedToId:   task.assignedToId ?? null,
       requiredSkills: task.requiredSkills ? [...task.requiredSkills] : []
     };
-    this.newSkillName = '';
     this.submitted    = false;
     this.saveSuccess  = false;
     this.saveError    = '';
@@ -271,25 +291,26 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
 
     this.taskService.updateTask(payload).subscribe({
       next: updated => {
+        console.log('RÉPONSE COMPLÈTE:', JSON.stringify(updated));
         this.saving      = false;
         this.saveSuccess = true;
         // Mise à jour locale immédiate
         const i = this.tasks.findIndex(t => t.id === updated.id);
-        if (i !== -1) this.tasks[i] = { ...this.tasks[i], ...updated };
+        if (i !== -1) this.tasks[i] = updated
         this.tasks = [...this.tasks]; // trigger change detection
         this.applyFilters();
         setTimeout(() => { this.bsEditModal.hide(); this.resetEditForm(); }, 1200);
       },
       error: err => {
         this.saving    = false;
-        this.saveError = err?.error?.message || err?.message || 'Erreur lors de la mise à jour.';
+        this.saveError = err?.error?.message || err?.message || 'Error updating task.';
       }
     });
+    
   }
 
   resetEditForm(): void {
     this.editForm     = this.emptyForm();
-    this.newSkillName = '';
     this.submitted    = false;
     this.saveSuccess  = false;
     this.saveError    = '';
@@ -298,13 +319,13 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
   /* ── Delete ── */
 
   confirmDelete(task: any): void {
-    if (!confirm(`Supprimer la tâche "${task.title}" ?`)) return;
+    if (!confirm(`Delete the task "${task.title}" ?`)) return;
     this.taskService.deleteTask(task.id).subscribe({
       next: () => {
         this.tasks = this.tasks.filter(t => t.id !== task.id);
         this.applyFilters();
       },
-      error: () => alert('Échec de la suppression.')
+      error: () => alert('Failed to delete task.')
     });
   }
 

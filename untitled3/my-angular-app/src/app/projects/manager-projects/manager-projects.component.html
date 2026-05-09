@@ -1,138 +1,132 @@
 <div class="page-shell">
 
-  <!-- ══════════════════ HEADER ══════════════════ -->
+  <!-- ══ HEADER ══ -->
   <div class="page-header">
     <div>
-      <h1 class="page-title">Projets</h1>
-      <p class="page-sub">Gérez et suivez tous vos projets</p>
+      <h1 class="page-title">Projects</h1>
+      <p class="page-sub">Manage and track all your projects</p>
     </div>
     <button class="btn-primary" (click)="openAdd()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
         <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
       </svg>
-      Nouveau Projet
+      New Project
     </button>
   </div>
 
-  <!-- ══════════════════ FILTRES ══════════════════ -->
+  <!-- ══ FILTERS ══ -->
   <div class="filters-bar">
     <div class="search-wrap">
       <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
            stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
-      <input class="search-input" type="text" placeholder="Rechercher un projet…"
+      <input class="search-input" type="text" placeholder="Search projects…"
              [(ngModel)]="searchTerm" (input)="applyFilters()">
     </div>
     <select class="filter-select" [(ngModel)]="filterStatus" (change)="applyFilters()">
-      <option value="">Tous les statuts</option>
-      <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+      <option value="">All statuses</option>
+      <option *ngFor="let s of statusOptions" [value]="s">{{ s | titlecase }}</option>
     </select>
     <select class="filter-select" [(ngModel)]="filterPriority" (change)="applyFilters()">
-      <option value="">Toutes priorités</option>
-      <option *ngFor="let p of priorityOptions" [value]="p">{{ p }}</option>
+      <option value="">All priorities</option>
+      <option *ngFor="let p of priorityOptions" [value]="p">{{ p | titlecase }}</option>
     </select>
     <button class="btn-clear" *ngIf="searchTerm || filterStatus || filterPriority"
-            (click)="clearFilters()">Réinitialiser</button>
+            (click)="clearFilters()">Reset</button>
   </div>
 
-  <!-- ══════════════════ ÉTATS ══════════════════ -->
+  <!-- ══ STATES ══ -->
   <div class="state-panel" *ngIf="loading">
-    <div class="spinner"></div><p>Chargement des projets…</p>
+    <div class="spinner"></div>
+    <p>Loading projects…</p>
   </div>
 
   <div class="state-panel error" *ngIf="error && !loading">
-    <p>Impossible de charger les projets.</p>
-    <button class="retry-btn" (click)="loadProjects()">Réessayer</button>
+    <p>Unable to load projects.</p>
+    <button class="retry-btn" (click)="loadProjects()">Retry</button>
   </div>
 
   <div class="state-panel" *ngIf="!loading && !error && filteredProjects.length === 0">
-    <p>Aucun projet trouvé.</p>
+    <p>No projects found.</p>
   </div>
 
-  <!-- ══════════════════ GRILLE DE CARTES ══════════════════ -->
+  <!-- ══ CARDS GRID ══ -->
   <div class="cards-grid" *ngIf="!loading && !error && filteredProjects.length > 0">
     <div class="project-card" *ngFor="let project of filteredProjects; trackBy: trackById">
 
-      <!-- En-tête carte -->
+      <!-- Card Header -->
       <div class="card-header">
         <div class="card-title-row">
           <h3 class="card-title">{{ project.name }}</h3>
           <div class="card-badges">
-            <span class="badge" [ngClass]="statusClass(project.status)">{{ project.status }}</span>
-            <span class="badge" [ngClass]="priorityClass(project.priority)">{{ project.priority }}</span>
+            <span class="badge" [ngClass]="statusClass(project.status)">{{ project.status | titlecase }}</span>
+            <span class="badge" [ngClass]="priorityClass(project.priority)">{{ project.priority | titlecase }}</span>
           </div>
         </div>
-        <p class="card-description">{{ project.description || 'Aucune description.' }}</p>
+        <p class="card-description">{{ project.description || 'No description.' }}</p>
       </div>
 
-      <!-- Infos -->
+      <!-- Info -->
       <div class="card-info">
         <div class="info-row">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
             <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
           </svg>
-          <span>{{ project.startDate | date:'dd/MM/yyyy' }} → {{ project.endDate | date:'dd/MM/yyyy' }}</span>
-        </div>
-        <div class="info-row" *ngIf="project.managerFirstName">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-          <span>{{ project.managerFirstName }} {{ project.managerLastName }}</span>
+          <span>{{ project.startDate | date:'MM/dd/yyyy' }} → {{ project.endDate | date:'MM/dd/yyyy' }}</span>
         </div>
       </div>
 
-      <!-- Barre de progression -->
+      <!-- Progress Bar -->
       <div class="progress-wrap">
         <div class="progress-label">
-          <span>Progression</span>
-          <span>{{ tasksDone(project) }}/{{ tasksTotal(project) }} tâches · {{ progress(project) }}%</span>
+          <span>Progress</span>
+          <span>{{ tasksDone(project) }}/{{ tasksTotal(project) }} tasks · {{ progress(project) }}%</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" [style.width.%]="progress(project)"></div>
         </div>
       </div>
 
-      <!-- Liste tâches (collapsible) -->
+      <!-- Task List (collapsible) -->
       <details class="tasks-details" *ngIf="tasksTotal(project) > 0">
         <summary class="tasks-summary">
-          Tâches ({{ tasksTotal(project) }})
+          Tasks ({{ tasksTotal(project) }})
         </summary>
         <div class="task-list">
           <div class="task-item" *ngFor="let task of project.tasks">
             <span class="task-dot" [ngClass]="'dot-' + task.status.toLowerCase()"></span>
             <span class="task-title">{{ task.title }}</span>
-            <span class="task-badge" [ngClass]="priorityClass(task.priority)">{{ task.priority }}</span>
+            <span class="task-badge" [ngClass]="priorityClass(task.priority)">{{ task.priority | titlecase }}</span>
           </div>
         </div>
       </details>
 
       <!-- Actions -->
       <div class="card-actions">
-        <button class="btn-action btn-detail" (click)="openDetail(project)" title="Voir détails">
+        <button class="btn-action btn-detail" (click)="openDetail(project)" title="View details">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
             <circle cx="12" cy="12" r="3"/>
           </svg>
-          Détails
+          Details
         </button>
-        <button class="btn-action btn-edit" (click)="openEdit(project)" title="Modifier">
+        <button class="btn-action btn-edit" (click)="openEdit(project)" title="Edit">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
           </svg>
-          Modifier
+          Edit
         </button>
-        <button class="btn-action btn-delete" (click)="confirmDelete(project)" title="Supprimer">
+        <button class="btn-action btn-delete" (click)="confirmDelete(project)" title="Delete">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="3 6 5 6 21 6"/>
             <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
             <path d="M10 11v6"/><path d="M14 11v6"/>
             <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
           </svg>
-          Supprimer
+          Delete
         </button>
       </div>
 
@@ -141,37 +135,42 @@
 
 </div>
 
-<!-- ══════════════════ MODAL DÉTAIL ══════════════════ -->
+
+<!-- ══════════════════════════════════════════════
+     DETAIL MODAL
+════════════════════════════════════════════════ -->
 <div class="modal fade" tabindex="-1" #detailModalRef>
   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content" *ngIf="selectedProject">
+
       <div class="modal-header">
         <div>
           <h5 class="modal-title">{{ selectedProject.name }}</h5>
           <div class="mt-1">
-            <span class="badge me-1" [ngClass]="statusClass(selectedProject.status)">{{ selectedProject.status }}</span>
-            <span class="badge" [ngClass]="priorityClass(selectedProject.priority)">{{ selectedProject.priority }}</span>
+            <span class="badge me-1" [ngClass]="statusClass(selectedProject.status)">{{ selectedProject.status | titlecase }}</span>
+            <span class="badge" [ngClass]="priorityClass(selectedProject.priority)">{{ selectedProject.priority | titlecase }}</span>
           </div>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
+
       <div class="modal-body">
-        <!-- Description -->
+
         <section class="detail-section">
           <h6 class="detail-section-title">Description</h6>
-          <p class="detail-text">{{ selectedProject.description || 'Aucune description.' }}</p>
+          <p class="detail-text">{{ selectedProject.description || 'No description provided.' }}</p>
         </section>
-        <!-- Informations -->
+
         <section class="detail-section">
-          <h6 class="detail-section-title">Informations</h6>
+          <h6 class="detail-section-title">Information</h6>
           <div class="detail-grid">
             <div class="detail-item">
-              <span class="detail-label">Date de début</span>
-              <span class="detail-value">{{ selectedProject.startDate | date:'dd MMMM yyyy' }}</span>
+              <span class="detail-label">Start Date</span>
+              <span class="detail-value">{{ selectedProject.startDate | date:'MM/dd/yyyy' }}</span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">Date de fin</span>
-              <span class="detail-value">{{ selectedProject.endDate | date:'dd MMMM yyyy' }}</span>
+              <span class="detail-label">End Date</span>
+              <span class="detail-value">{{ selectedProject.endDate | date:'MM/dd/yyyy' }}</span>
             </div>
             <div class="detail-item">
               <span class="detail-label">Manager</span>
@@ -180,14 +179,14 @@
               </span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">Progression</span>
+              <span class="detail-label">Progress</span>
               <span class="detail-value">{{ progress(selectedProject) }}%</span>
             </div>
           </div>
         </section>
-        <!-- Tâches -->
+
         <section class="detail-section" *ngIf="(selectedProject.tasks || []).length > 0">
-          <h6 class="detail-section-title">Tâches ({{ (selectedProject.tasks || []).length }})</h6>
+          <h6 class="detail-section-title">Tasks ({{ (selectedProject.tasks || []).length }})</h6>
           <div class="detail-task-list">
             <div class="detail-task-row" *ngFor="let task of selectedProject.tasks">
               <span class="task-dot" [ngClass]="'dot-' + task.status.toLowerCase()"></span>
@@ -196,50 +195,58 @@
                 <span class="detail-task-desc">{{ task.description }}</span>
               </div>
               <div class="detail-task-meta">
-                <span class="badge" [ngClass]="priorityClass(task.priority)">{{ task.priority }}</span>
-                <span class="task-status-badge">{{ task.status }}</span>
+                <span class="badge" [ngClass]="priorityClass(task.priority)">{{ task.priority | titlecase }}</span>
+                <span class="task-status-badge">{{ task.status | titlecase }}</span>
                 <span *ngIf="task.assignedToFirstName" class="task-assignee">
                   {{ task.assignedToFirstName }} {{ task.assignedToLastName }}
                 </span>
                 <span *ngIf="task.dueDate" class="task-due">
-                  {{ task.dueDate | date:'dd/MM/yyyy' }}
+                  {{ task.dueDate | date:'MM/dd/yyyy' }}
                 </span>
               </div>
             </div>
           </div>
         </section>
+
       </div>
+
       <div class="modal-footer">
-        <button class="btn-action btn-edit" (click)="openEdit(selectedProject!)">Modifier</button>
-        <button class="btn-secondary" data-bs-dismiss="modal">Fermer</button>
+        <button class="btn-action btn-edit" (click)="openEdit(selectedProject!)">Edit</button>
+        <button class="btn-secondary" data-bs-dismiss="modal">Close</button>
       </div>
+
     </div>
   </div>
 </div>
 
-<!-- ══════════════════ MODAL AJOUT ══════════════════ -->
+
+<!-- ══════════════════════════════════════════════
+     ADD MODAL
+════════════════════════════════════════════════ -->
 <div class="modal fade" tabindex="-1" #addModalRef>
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
+
       <div class="modal-header">
-        <h5 class="modal-title">Nouveau Projet</h5>
+        <h5 class="modal-title">New Project</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
+
       <div class="modal-body">
-        <div class="alert alert-success" *ngIf="saveSuccess">Projet créé avec succès !</div>
+        <div class="alert alert-success" *ngIf="saveSuccess">Project created successfully!</div>
         <div class="alert alert-danger"  *ngIf="saveError">{{ saveError }}</div>
 
         <div class="form-row">
           <div class="form-group">
-            <label>Nom du projet <span class="req">*</span></label>
-            <input class="form-control" [(ngModel)]="addForm.name" placeholder="Ex: Refonte SI"
+            <label>Project Name <span class="req">*</span></label>
+            <input class="form-control" [(ngModel)]="addForm.name" placeholder="e.g. Cloud Migration"
                    [class.is-invalid]="submitted && !addForm.name">
-            <div class="invalid-feedback">Champ obligatoire.</div>
+            <div class="invalid-feedback">This field is required.</div>
           </div>
           <div class="form-group">
-            <label>Statut</label>
+            <label>Status</label>
             <select class="form-control" [(ngModel)]="addForm.status">
-              <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+              <option *ngFor="let s of statusOptions" [value]="s">{{ s | titlecase }}</option>
             </select>
           </div>
         </div>
@@ -247,62 +254,71 @@
         <div class="form-group">
           <label>Description</label>
           <textarea class="form-control" rows="3" [(ngModel)]="addForm.description"
-                    placeholder="Décrivez le projet…"></textarea>
+                    placeholder="Describe the project…"></textarea>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label>Priorité</label>
+            <label>Priority</label>
             <select class="form-control" [(ngModel)]="addForm.priority">
-              <option *ngFor="let p of priorityOptions" [value]="p">{{ p }}</option>
+              <option *ngFor="let p of priorityOptions" [value]="p">{{ p | titlecase }}</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Date de début <span class="req">*</span></label>
+            <label>Start Date <span class="req">*</span></label>
             <input class="form-control" type="date" [(ngModel)]="addForm.startDate"
                    [class.is-invalid]="submitted && !addForm.startDate">
+            <div class="invalid-feedback">This field is required.</div>
           </div>
           <div class="form-group">
-            <label>Date de fin <span class="req">*</span></label>
+            <label>End Date <span class="req">*</span></label>
             <input class="form-control" type="date" [(ngModel)]="addForm.endDate"
                    [class.is-invalid]="submitted && !addForm.endDate">
+            <div class="invalid-feedback">This field is required.</div>
           </div>
         </div>
       </div>
+
       <div class="modal-footer">
-        <button class="btn-secondary" data-bs-dismiss="modal" (click)="resetAddForm()">Annuler</button>
+        <button class="btn-secondary" data-bs-dismiss="modal" (click)="resetAddForm()">Cancel</button>
         <button class="btn-primary" (click)="createProject()" [disabled]="saving">
           <span *ngIf="saving" class="spinner-sm"></span>
-          {{ saving ? 'Enregistrement…' : 'Créer le projet' }}
+          {{ saving ? 'Saving…' : 'Create Project' }}
         </button>
       </div>
+
     </div>
   </div>
 </div>
 
-<!-- ══════════════════ MODAL ÉDITION ══════════════════ -->
+
+<!-- ══════════════════════════════════════════════
+     EDIT MODAL
+════════════════════════════════════════════════ -->
 <div class="modal fade" tabindex="-1" #editModalRef>
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
+
       <div class="modal-header">
-        <h5 class="modal-title">Modifier le Projet</h5>
+        <h5 class="modal-title">Edit Project</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
+
       <div class="modal-body">
-        <div class="alert alert-success" *ngIf="saveSuccess">Projet mis à jour avec succès !</div>
+        <div class="alert alert-success" *ngIf="saveSuccess">Project updated successfully!</div>
         <div class="alert alert-danger"  *ngIf="saveError">{{ saveError }}</div>
 
         <div class="form-row">
           <div class="form-group">
-            <label>Nom du projet <span class="req">*</span></label>
+            <label>Project Name <span class="req">*</span></label>
             <input class="form-control" [(ngModel)]="editForm.name"
                    [class.is-invalid]="submitted && !editForm.name">
-            <div class="invalid-feedback">Champ obligatoire.</div>
+            <div class="invalid-feedback">This field is required.</div>
           </div>
           <div class="form-group">
-            <label>Statut</label>
+            <label>Status</label>
             <select class="form-control" [(ngModel)]="editForm.status">
-              <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+              <option *ngFor="let s of statusOptions" [value]="s">{{ s | titlecase }}</option>
             </select>
           </div>
         </div>
@@ -314,30 +330,34 @@
 
         <div class="form-row">
           <div class="form-group">
-            <label>Priorité</label>
+            <label>Priority</label>
             <select class="form-control" [(ngModel)]="editForm.priority">
-              <option *ngFor="let p of priorityOptions" [value]="p">{{ p }}</option>
+              <option *ngFor="let p of priorityOptions" [value]="p">{{ p | titlecase }}</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Date de début <span class="req">*</span></label>
+            <label>Start Date <span class="req">*</span></label>
             <input class="form-control" type="date" [(ngModel)]="editForm.startDate"
                    [class.is-invalid]="submitted && !editForm.startDate">
+            <div class="invalid-feedback">This field is required.</div>
           </div>
           <div class="form-group">
-            <label>Date de fin <span class="req">*</span></label>
+            <label>End Date <span class="req">*</span></label>
             <input class="form-control" type="date" [(ngModel)]="editForm.endDate"
                    [class.is-invalid]="submitted && !editForm.endDate">
+            <div class="invalid-feedback">This field is required.</div>
           </div>
         </div>
       </div>
+
       <div class="modal-footer">
-        <button class="btn-secondary" data-bs-dismiss="modal" (click)="resetEditForm()">Annuler</button>
+        <button class="btn-secondary" data-bs-dismiss="modal" (click)="resetEditForm()">Cancel</button>
         <button class="btn-primary" (click)="updateProject()" [disabled]="saving">
           <span *ngIf="saving" class="spinner-sm"></span>
-          {{ saving ? 'Enregistrement…' : 'Enregistrer' }}
+          {{ saving ? 'Saving…' : 'Save Changes' }}
         </button>
       </div>
+
     </div>
   </div>
 </div>
