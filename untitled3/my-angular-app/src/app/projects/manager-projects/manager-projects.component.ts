@@ -248,7 +248,7 @@ export class ManagerProjectsComponent implements OnInit {
 
   private emptyForm(): Partial<ProjectDto> {
     return {
-      name: '', description: '', status: 'PLANNING',
+      name: '', description: '', status: 'PLANNNED',
       priority: 'MEDIUM', startDate: '', endDate: ''
     };
   }
