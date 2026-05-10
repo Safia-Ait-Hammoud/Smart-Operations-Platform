@@ -1,5 +1,6 @@
 package com.example.smart_ops_platform.LeaveManagement.service.impl;
 
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -7,9 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.smart_ops_platform.LeaveManagement.bean.LeaveBalance;
 import com.example.smart_ops_platform.LeaveManagement.bean.LeaveRequest;
 import com.example.smart_ops_platform.LeaveManagement.controller.converter.LeaveRequestConverter;
 import com.example.smart_ops_platform.LeaveManagement.controller.dto.LeaveRequestDto;
+import com.example.smart_ops_platform.LeaveManagement.repository.LeaveBalanceRepository;
 import com.example.smart_ops_platform.LeaveManagement.repository.LeaveRequestRepository;
 import com.example.smart_ops_platform.LeaveManagement.service.facade.LeaveRequestService;
 import com.example.smart_ops_platform.bean_enums.LeaveStatus;
@@ -18,6 +21,8 @@ import com.example.smart_ops_platform.bean_enums.LeaveStatus;
 public class LeaveRequestServiceImpl implements LeaveRequestService {
     @Autowired
     private LeaveRequestRepository leaveRequestRepository;
+    @Autowired
+    private  LeaveBalanceRepository balanceRepo;
 
     @Override
     public List<LeaveRequestDto> findAll() {
@@ -70,9 +75,10 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
         leaveRequestRepository.deleteById(id);
         return 1;
     }
-    @Override
-    public List<LeaveRequestDto> findByEmployeeId(String employeeId) {
-    return leaveRequestRepository.findByEmployeeId(employeeId)
+@Override
+public List<LeaveRequestDto> findByEmployeeId(String employeeId) {
+    return leaveRequestRepository
+            .findByEmployee_Id(employeeId)  
             .stream()
             .map(LeaveRequestConverter::toDto)
             .toList();
@@ -112,11 +118,49 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
                 .collect(Collectors.toList()); 
     }
     @Override
-    public void approveHR(Long id) {
-        LeaveStatus status = LeaveStatus.APPROVED_HR;
-        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
-        leaveRequest.setStatus(status);
-        leaveRequestRepository.save(leaveRequest);}
+    @Transactional
+public void approveHR(Long leaveId) {
+
+    LeaveRequest leave = leaveRequestRepository.findById(leaveId)
+            .orElseThrow(() -> new RuntimeException("Leave not found"));
+    leave.setStatus(LeaveStatus.APPROVED_HR);
+
+    LeaveBalance balance = balanceRepo
+            .findByEmployeeId(leave.getEmployeeId())
+            .orElseThrow(() -> new RuntimeException("Leave balance not found"));
+
+    long days = ChronoUnit.DAYS.between(
+            leave.getStartDate(),
+            leave.getEndDate()
+    ) + 1;
+    switch (leave.getType()) {
+
+        case ANNUAL:
+            if (balance.getTotalAnnualDays() < days) {
+                throw new RuntimeException("Not enough annual leave days");
+            }
+
+            balance.setTotalAnnualDays(
+                    balance.getTotalAnnualDays() - (int) days
+            );
+            balance.setUsedDays(
+                    balance.getUsedDays() + (int) days
+            );
+            break;
+
+        case SICK:
+            balance.setUsedSickDays(
+                    balance.getUsedSickDays() + (int) days
+            );
+            break;
+
+        case UNPAID:
+            // no balance change
+            break;
+    }
+    leaveRequestRepository.save(leave);
+    balanceRepo.save(balance);
+}
         @Override
     public void rejectHR(Long id) {
         LeaveStatus status = LeaveStatus.REJECTED;

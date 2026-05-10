@@ -1,6 +1,5 @@
 package com.example.smart_ops_platform.LeaveManagement.controller.facade;
 
-import java.util.Collections;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,15 +57,13 @@ public class LeaveRequestController {
             return ResponseEntity.ok(result);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
     }
-    @GetMapping("/{employeeId}")
-        public ResponseEntity<List<LeaveRequestDto>> findByEmployeeId(@PathVariable String employeeId) {
-        List<LeaveRequestDto> dto = leaveRequestService.findByEmployeeId(employeeId);
+   @GetMapping("/{employeeId}")
+    public ResponseEntity<List<LeaveRequestDto>> findByEmployeeId(
+            @PathVariable String employeeId) {
 
-        if (dto.isEmpty()) {
-          return ResponseEntity.ok(Collections.emptyList());
-        }
-
-     return ResponseEntity.ok(dto);
+        return ResponseEntity.ok(
+                leaveRequestService.findByEmployeeId(employeeId)
+        );
     }
      @GetMapping("/manager/{managerId}")
     public ResponseEntity<List<LeaveRequestDto>> getByManager(@PathVariable String managerId) {

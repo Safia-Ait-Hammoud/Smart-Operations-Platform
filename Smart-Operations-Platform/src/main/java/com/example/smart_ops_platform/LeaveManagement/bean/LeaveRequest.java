@@ -1,13 +1,25 @@
 package com.example.smart_ops_platform.LeaveManagement.bean;
 
-import com.example.smart_ops_platform.bean_enums.LeaveStatus;
-import com.example.smart_ops_platform.bean_enums.LeaveType;
-import jakarta.persistence.*;
-import com.example.smart_ops_platform.User_Management.bean.User;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+
+import com.example.smart_ops_platform.User_Management.bean.User;
+import com.example.smart_ops_platform.bean_enums.LeaveStatus;
+import com.example.smart_ops_platform.bean_enums.LeaveType;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "leave_requests")
@@ -145,5 +157,8 @@ public class LeaveRequest {
 
     public void setManager(User manager) {
         this.manager = manager;
+    }
+    public String getEmployeeId() {
+        return employee != null ? employee.getId().toString() : null;
     }
 }
