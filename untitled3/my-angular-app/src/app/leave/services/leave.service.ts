@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { LeaveRequest } from '../models/leave-request.model';
 import { LeaveBalance } from '../models/leave-balance.model';
 import { environment } from '../../../environments/environment';
-import { Observable } from 'rxjs';
+import { Observable, switchMap } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class LeaveService {
@@ -30,12 +30,18 @@ export class LeaveService {
       `${this.API}/leave-balances/${this.getEmployeeId()}`
     );
   }
+  getManagerId()
+  {
+    const empId = this.getEmployeeId();
+    return this.http.get<number>(`${this.API}/employee/${empId}/manager-id`);
+  }
 
   // POST new leave
-  createLeave(leave: LeaveRequest) {
-    leave.employeeId = this.getEmployeeId();
-    return this.http.post(`${this.API}/leave-requests`, leave);
-  }
+ createLeave(leave: LeaveRequest) {
+  leave.employeeId = this.getEmployeeId();
+
+  return this.http.post(`${this.API}/leave-requests`, leave);
+}
 
   deleteLeave(id:number){
     return this.http.delete(`${this.API}/leave-requests/${id}`);

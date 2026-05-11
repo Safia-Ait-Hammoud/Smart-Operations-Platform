@@ -13,8 +13,8 @@ public interface LeaveRequestService {
     LeaveRequestDto update(LeaveRequestDto dto);
 
     int deleteById(Long id);
-    List<LeaveRequestDto> findByEmployeeId(String employeeId);
-    List<LeaveRequestDto> getLeavesByManager(String managerId);
+    List<LeaveRequestDto> findByEmployeeId(Long employeeId);
+    List<LeaveRequestDto> getLeavesByManager(Long managerId);
     void approveLeave(Long id);
     void rejectLeave(Long id);
     void addManagerComment(Long id, String comment);

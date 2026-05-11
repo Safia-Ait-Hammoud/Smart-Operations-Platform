@@ -25,10 +25,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
             "JOIN t.project p " +
             "WHERE p.manager.id = :managerId")
     List<Employee> findTeamByManagerId(@Param("managerId") Long managerId);
-    @Query("SELECT p.manager.id FROM Employee e " +
-            "JOIN e.tasks t " +
-            "JOIN t.project p " +
-            "WHERE e.id = :employeeId")
-    String getManagerId(@Param("employeeId") String employeeId);
+    @Query("SELECT e.manager.id FROM Employee e WHERE e.id = :employeeId")
+    Long findManagerIdByEmployeeId(@Param("employeeId") Long employeeId);
 }
 

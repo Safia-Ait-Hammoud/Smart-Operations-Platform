@@ -15,6 +15,8 @@ import com.example.smart_ops_platform.LeaveManagement.controller.dto.LeaveReques
 import com.example.smart_ops_platform.LeaveManagement.repository.LeaveBalanceRepository;
 import com.example.smart_ops_platform.LeaveManagement.repository.LeaveRequestRepository;
 import com.example.smart_ops_platform.LeaveManagement.service.facade.LeaveRequestService;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
+import com.example.smart_ops_platform.User_Management.repository.EmployeeRepository;
 import com.example.smart_ops_platform.bean_enums.LeaveStatus;
 
 @Service
@@ -22,7 +24,9 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
     @Autowired
     private LeaveRequestRepository leaveRequestRepository;
     @Autowired
-    private  LeaveBalanceRepository balanceRepo;
+    private LeaveBalanceRepository balanceRepo;
+    @Autowired
+    private EmployeeRepository employeeRepository;
 
     @Override
     public List<LeaveRequestDto> findAll() {
@@ -31,16 +35,30 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
                 .collect(Collectors.toList());
     }
 
-
     @Override
     public LeaveRequestDto create(LeaveRequestDto dto) {
+
+        // 1. Get employee
+        Employee employee = employeeRepository.findById(dto.getEmployeeId())
+                .orElseThrow(() -> new RuntimeException("Employee not found"));
+
+        // 2. Get manager (best approach: from employee relationship)
+        Employee manager = employee.getManager();
+
+        // 3. Create entity
         LeaveRequest entity = new LeaveRequest();
         entity.setType(dto.getType());
-        entity.setStatus(dto.getStatus());
+        entity.setStatus(LeaveStatus.PENDING);
         entity.setStartDate(dto.getStartDate());
         entity.setEndDate(dto.getEndDate());
         entity.setReason(dto.getReason());
+        entity.setEmployee(employee);
+        entity.setManager(manager);
+
+        // 4. Save
         LeaveRequest saved = leaveRequestRepository.save(entity);
+
+        // 5. Convert to DTO
         return LeaveRequestConverter.toDto(saved);
     }
 
@@ -75,107 +93,121 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
         leaveRequestRepository.deleteById(id);
         return 1;
     }
-@Override
-public List<LeaveRequestDto> findByEmployeeId(String employeeId) {
-    return leaveRequestRepository
-            .findByEmployee_Id(employeeId)  
-            .stream()
-            .map(LeaveRequestConverter::toDto)
-            .toList();
-}
+
     @Override
-    public List<LeaveRequestDto> getLeavesByManager(String managerId) {
+    public List<LeaveRequestDto> findByEmployeeId(Long employeeId) {
+        return leaveRequestRepository
+                .findByEmployee_Id(employeeId)
+                .stream()
+                .map(LeaveRequestConverter::toDto)
+                .toList();
+    }
+
+    @Override
+    public List<LeaveRequestDto> getLeavesByManager(Long managerId) {
         return leaveRequestRepository.findByManagerId(managerId)
                 .stream()
                 .map(LeaveRequestConverter::toDto)
                 .collect(Collectors.toList());
     }
+
     @Override
     public void approveLeave(Long id) {
         LeaveStatus status = LeaveStatus.APPROVED_MANAGER;
-        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
+        LeaveRequest leaveRequest = leaveRequestRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Leave request not found"));
         leaveRequest.setStatus(status);
-        leaveRequestRepository.save(leaveRequest);  
-    }
-     @Override
-    public void rejectLeave(Long id) {
-        LeaveStatus status = LeaveStatus.REJECTED;
-        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
-        leaveRequest.setStatus(status);
-        leaveRequestRepository.save(leaveRequest);  
-    }
-        @Override
-    public void addManagerComment(Long id, String comment) {
-        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
-        leaveRequest.setManagerComment(comment);    
         leaveRequestRepository.save(leaveRequest);
     }
+
+    @Override
+    public void rejectLeave(Long id) {
+        LeaveStatus status = LeaveStatus.REJECTED;
+        LeaveRequest leaveRequest = leaveRequestRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Leave request not found"));
+        leaveRequest.setStatus(status);
+        leaveRequestRepository.save(leaveRequest);
+    }
+
+    @Override
+    public void addManagerComment(Long id, String comment) {
+        LeaveRequest leaveRequest = leaveRequestRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Leave request not found"));
+        leaveRequest.setManagerComment(comment);
+        leaveRequestRepository.save(leaveRequest);
+    }
+
     @Override
     public List<LeaveRequestDto> getManagerApprovedLeaves() {
         return leaveRequestRepository.findAll().stream()
                 .filter(lr -> lr.getStatus() == LeaveStatus.APPROVED_MANAGER)
                 .map(LeaveRequestConverter::toDto)
-                .collect(Collectors.toList()); 
+                .collect(Collectors.toList());
     }
+
     @Override
     @Transactional
-public void approveHR(Long leaveId) {
+    public void approveHR(Long leaveId) {
 
-    LeaveRequest leave = leaveRequestRepository.findById(leaveId)
-            .orElseThrow(() -> new RuntimeException("Leave not found"));
-    leave.setStatus(LeaveStatus.APPROVED_HR);
+        LeaveRequest leave = leaveRequestRepository.findById(leaveId)
+                .orElseThrow(() -> new RuntimeException("Leave not found"));
+        leave.setStatus(LeaveStatus.APPROVED_HR);
 
-    LeaveBalance balance = balanceRepo
-            .findByEmployeeId(leave.getEmployeeId())
-            .orElseThrow(() -> new RuntimeException("Leave balance not found"));
+        LeaveBalance balance = balanceRepo
+                .findByEmployeeId(leave.getEmployeeId())
+                .orElseThrow(() -> new RuntimeException("Leave balance not found"));
 
-    long days = ChronoUnit.DAYS.between(
-            leave.getStartDate(),
-            leave.getEndDate()
-    ) + 1;
-    switch (leave.getType()) {
+        long days = ChronoUnit.DAYS.between(
+                leave.getStartDate(),
+                leave.getEndDate()) + 1;
+        switch (leave.getType()) {
 
-        case ANNUAL:
-            if (balance.getTotalAnnualDays() < days) {
-                throw new RuntimeException("Not enough annual leave days");
-            }
+            case ANNUAL:
+                if (balance.getTotalAnnualDays() < days) {
+                    throw new RuntimeException("Not enough annual leave days");
+                }
 
-            balance.setTotalAnnualDays(
-                    balance.getTotalAnnualDays() - (int) days
-            );
-            balance.setUsedDays(
-                    balance.getUsedDays() + (int) days
-            );
-            break;
+                balance.setTotalAnnualDays(
+                        balance.getTotalAnnualDays() - (int) days);
+                balance.setUsedDays(
+                        balance.getUsedDays() + (int) days);
+                break;
 
-        case SICK:
-            balance.setUsedSickDays(
-                    balance.getUsedSickDays() + (int) days
-            );
-            break;
+            case SICK:
+                balance.setUsedSickDays(
+                        balance.getUsedSickDays() + (int) days);
+                break;
 
-        case UNPAID:
-            // no balance change
-            break;
+            case UNPAID:
+                // no balance change
+                break;
+        }
+        leaveRequestRepository.save(leave);
+        balanceRepo.save(balance);
     }
-    leaveRequestRepository.save(leave);
-    balanceRepo.save(balance);
-}
-        @Override
+
+    @Override
     public void rejectHR(Long id) {
         LeaveStatus status = LeaveStatus.REJECTED;
-        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
+        LeaveRequest leaveRequest = leaveRequestRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Leave request not found"));
         leaveRequest.setStatus(status);
-        leaveRequestRepository.save(leaveRequest);}
-        @Override
+        leaveRequestRepository.save(leaveRequest);
+    }
+
+    @Override
     public void addHRComment(Long id, String comment) {
-        LeaveRequest leaveRequest = leaveRequestRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave request not found"));
-        leaveRequest.setHrComment(comment);    
-        leaveRequestRepository.save(leaveRequest);}
+        LeaveRequest leaveRequest = leaveRequestRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Leave request not found"));
+        leaveRequest.setHrComment(comment);
+        leaveRequestRepository.save(leaveRequest);
+    }
+
     @Override
     public List<LeaveRequestDto> findByStatusIn(List<String> statuses) {
         return leaveRequestRepository.findAll().stream()
                 .filter(lr -> statuses.contains(lr.getStatus().name()))
                 .map(LeaveRequestConverter::toDto)
-                .collect(Collectors.toList());}
+                .collect(Collectors.toList());
+    }
 }

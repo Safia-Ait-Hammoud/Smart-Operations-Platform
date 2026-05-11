@@ -59,14 +59,14 @@ public class LeaveRequestController {
     }
    @GetMapping("/{employeeId}")
     public ResponseEntity<List<LeaveRequestDto>> findByEmployeeId(
-            @PathVariable String employeeId) {
+            @PathVariable Long employeeId) {
 
         return ResponseEntity.ok(
                 leaveRequestService.findByEmployeeId(employeeId)
         );
     }
      @GetMapping("/manager/{managerId}")
-    public ResponseEntity<List<LeaveRequestDto>> getByManager(@PathVariable String managerId) {
+    public ResponseEntity<List<LeaveRequestDto>> getByManager(@PathVariable Long managerId) {
         return ResponseEntity.ok(leaveRequestService.getLeavesByManager(managerId));
     }
     @PutMapping("/{id}/approve")

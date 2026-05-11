@@ -1,10 +1,19 @@
 package com.example.smart_ops_platform.User_Management.bean;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import com.example.smart_ops_platform.bean_enums.Role;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "users")
@@ -29,10 +38,12 @@ public class User {
     public String getFullName() {
         return firstName + " " + lastName;
     }
+
     @PrePersist
     public void prePersist() {
         this.createdAt = LocalDateTime.now();
     }
+
     public User(long id, String firstName, String lastName, String email, String password, Role role, Boolean active) {
         this.id = id;
         this.firstName = firstName;
@@ -110,4 +121,5 @@ public class User {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
+
 }

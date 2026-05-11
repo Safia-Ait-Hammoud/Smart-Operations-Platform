@@ -7,6 +7,7 @@ import java.time.temporal.ChronoUnit;
 import com.example.smart_ops_platform.User_Management.bean.User;
 import com.example.smart_ops_platform.bean_enums.LeaveStatus;
 import com.example.smart_ops_platform.bean_enums.LeaveType;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -47,12 +48,12 @@ public class LeaveRequest {
     // Many leave requests can be submitted by one employee
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "employee_id", nullable = false)
-    private User employee;
+    private Employee employee;
 
     // Only a manager can approve/reject
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "manager_id")
-    private User manager;
+    private Employee manager;
 
     @PrePersist
     protected void onCreate() {
@@ -143,22 +144,23 @@ public class LeaveRequest {
         this.createdAt = createdAt;
     }
 
-    public User getEmployee() {
+    public Employee getEmployee() {
         return employee;
     }
 
-    public void setEmployee(User employee) {
+    public void setEmployee(Employee employee) {
         this.employee = employee;
     }
 
-    public User getManager() {
+    public Employee getManager() {
         return manager;
     }
 
-    public void setManager(User manager) {
+    public void setManager(Employee manager) {
         this.manager = manager;
     }
     public String getEmployeeId() {
         return employee != null ? employee.getId().toString() : null;
     }
+    
 }

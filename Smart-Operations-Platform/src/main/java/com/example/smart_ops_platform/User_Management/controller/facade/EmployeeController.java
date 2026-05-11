@@ -1,24 +1,32 @@
 package com.example.smart_ops_platform.User_Management.controller.facade;
 
-import com.example.smart_ops_platform.Project_Management.bean.Skill;
-import com.example.smart_ops_platform.Project_Management.controller.dto.SkillDto;
-import com.example.smart_ops_platform.User_Management.bean.Employee;
-import com.example.smart_ops_platform.User_Management.bean.User;
-import com.example.smart_ops_platform.User_Management.bean.Department;
-import com.example.smart_ops_platform.User_Management.controller.converter.EmployeeConverter;
-import com.example.smart_ops_platform.User_Management.controller.dto.EmployeeDto;
-import com.example.smart_ops_platform.User_Management.service.facade.EmployeeService;
-import com.example.smart_ops_platform.User_Management.service.facade.UserService;
-import com.example.smart_ops_platform.User_Management.service.facade.DepartmentService;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
-import java.util.stream.Collectors;
-import java.util.Set;
-import java.util.HashSet;
-import java.util.stream.Collectors;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.smart_ops_platform.Project_Management.bean.Skill;
+import com.example.smart_ops_platform.Project_Management.controller.dto.SkillDto;
+import com.example.smart_ops_platform.User_Management.bean.Department;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
+import com.example.smart_ops_platform.User_Management.bean.User;
+import com.example.smart_ops_platform.User_Management.controller.converter.EmployeeConverter;
+import com.example.smart_ops_platform.User_Management.controller.dto.EmployeeDto;
+import com.example.smart_ops_platform.User_Management.service.facade.DepartmentService;
+import com.example.smart_ops_platform.User_Management.service.facade.EmployeeService;
+import com.example.smart_ops_platform.User_Management.service.facade.UserService;
 
 @RestController
 @RequestMapping("api/employee/")
@@ -133,13 +141,9 @@ public class EmployeeController {
             return ResponseEntity.noContent().build();
         return ResponseEntity.ok(skillDtos);
     }
-    @GetMapping("/{employeeId}/manager")
-    public ResponseEntity<String> getManagerId(@PathVariable String employeeId) {
-        String managerId = service.getManagerId(employeeId);
-
-        if (managerId == null)
-            return ResponseEntity.notFound().build();
-
+    @GetMapping("/{id}/manager-id")
+    public ResponseEntity<Long> getEmployeeManagerId(@PathVariable Long id) {
+        Long managerId = service.getManagerId(id);
         return ResponseEntity.ok(managerId);
     }
 }
