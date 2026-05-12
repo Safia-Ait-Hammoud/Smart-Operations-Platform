@@ -1,0 +1,40 @@
+<div class="card risk-card">
+
+  <div class="card-header">
+    <h3>🚨 High Risk Employees (AI Detection)</h3>
+    <span class="badge">{{ alerts.length }} active alerts</span>
+  </div>
+
+  <table class="risk-table">
+    <tr>
+      <th>Employee</th>
+      <th>Risk Level</th>
+      <th>Type</th>
+      <th>Date</th>
+      <th></th>
+    </tr>
+
+    @for (alert of alerts; track alert.id) {
+      <tr>
+        <td class="employee">{{ alert.employeeId }}</td>
+
+        <td>
+          <span class="risk-badge risk-{{alert.riskLevel.toLowerCase()}}">
+            {{ alert.riskLevel }}
+          </span>
+        </td>
+
+        <td>{{ alert.riskType }}</td>
+        <td>{{ alert.createdAt | date:'medium' }}</td>
+
+        <td>
+          <button class="resolve-btn" (click)="resolve(alert.id)">
+            ✔ Resolve
+          </button>
+        </td>
+      </tr>
+    }
+
+  </table>
+
+</div>

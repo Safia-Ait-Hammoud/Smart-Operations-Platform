@@ -4,13 +4,15 @@ import { MatDialog } from '@angular/material/dialog';
 import { CommentDialogComponent } from '../comment-dialog/comment-dialog.component';
 import { H } from '@angular/cdk/keycodes';
 import { HrAbsenceCalendarComponent } from '../hr/hr-absence-calendar/hr-absence-calendar.component';
+import { HrRiskAlertsComponent } from '../hr/hr-risk-alerts/hr-risk-alerts.component';
 
 @Component({
   selector: 'app-hr-leaves',
   templateUrl: './hr-component.component.html',
   styleUrls: ['./hr-component.component.scss'],
   imports: [
-    HrAbsenceCalendarComponent
+    HrAbsenceCalendarComponent,
+    HrRiskAlertsComponent
   ]
 })
 export class HrLeavesComponent implements OnInit {

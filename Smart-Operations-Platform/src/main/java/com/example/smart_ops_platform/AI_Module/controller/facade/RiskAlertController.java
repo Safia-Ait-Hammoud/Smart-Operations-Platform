@@ -1,7 +1,9 @@
 package com.example.smart_ops_platform.AI_Module.controller.facade;
 
+import com.example.smart_ops_platform.AI_Module.bean.RiskAlert;
 import com.example.smart_ops_platform.AI_Module.controller.converter.RiskAlertConverter;
 import com.example.smart_ops_platform.AI_Module.controller.dto.RiskAlertDTO;
+import com.example.smart_ops_platform.AI_Module.repository.RiskAlertRepository;
 import com.example.smart_ops_platform.AI_Module.service.facade.RiskAlertService;
 import com.example.smart_ops_platform.User_Management.bean.Employee;
 import com.example.smart_ops_platform.User_Management.repository.EmployeeRepository;
@@ -9,23 +11,26 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/risk-alerts")
 public class RiskAlertController {
-
     private final RiskAlertService service;
     private final RiskAlertConverter converter;
     private final EmployeeRepository employeeRepository;
+    private final RiskAlertRepository RiskAlertRepository;
 
     public RiskAlertController(
             RiskAlertService service,
             RiskAlertConverter converter,
-            EmployeeRepository employeeRepository) {
+            EmployeeRepository employeeRepository,
+            RiskAlertRepository RiskAlertRepository) {
         this.service = service;
         this.converter = converter;
         this.employeeRepository = employeeRepository;
+        this.RiskAlertRepository = RiskAlertRepository;
     }
 
     @GetMapping
@@ -82,5 +87,20 @@ public class RiskAlertController {
     public ResponseEntity<RiskAlertDTO> resolve(@PathVariable Long id) {
         return ResponseEntity.ok(
                 converter.toDto(service.resolve(id)));
+    }
+
+    @PostMapping("/predict")
+    public RiskAlert create(@RequestBody RiskAlertDTO dto) {
+
+        RiskAlertDTO result = service.predictRisk(dto);
+
+        RiskAlert alert = new RiskAlert();
+        alert.setEmployee(employeeRepository.findById(dto.getEmployeeId()).orElseThrow());
+        alert.setRiskLevel(result.getRiskLevel());
+        alert.setRiskType(result.getRiskType());
+        alert.setDescription(result.getDescription());
+        alert.setCreatedAt(LocalDateTime.now());
+
+        return RiskAlertRepository.save(alert);
     }
 }
