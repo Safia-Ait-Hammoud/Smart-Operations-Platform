@@ -1,0 +1,169 @@
+<!-- tasks.component.html -->
+<div class="page-shell">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Tasks</h1>
+      <p class="page-sub">
+        <span *ngIf="!loading">{{ doneTasks }} of {{ totalTasks }} tasks completed</span>
+        <span *ngIf="loading">Loading…</span>
+      </p>
+    </div>
+    <button class="btn-primary" *ngIf="currentUser?.role === 'MANAGER' || currentUser?.role === 'RH'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      Add Task
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-toast" *ngIf="statusUpdateError">
+    {{ statusUpdateError }}
+  </div>
+
+  <!-- Loading -->
+  <div class="state-panel" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading tasks…</p>
+  </div>
+
+  <!-- Error -->
+  <div class="state-panel error" *ngIf="error && !loading">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <p>Could not load tasks.</p>
+    <button class="retry-btn" (click)="loadTasks()">Try again</button>
+  </div>
+
+  <!-- Task List -->
+  <div class="task-list" *ngIf="!loading && !error">
+
+    <div class="project-group" *ngFor="let item of grouped">
+
+      <!-- Project Group Header -->
+      <div class="group-header" (click)="toggle(item)">
+        <div class="group-header-left">
+          <svg class="chevron" [class.open]="item.expanded"
+               width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+          <div class="group-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <span class="group-name">{{ item.project.name }}</span>
+          <span class="group-status" [ngClass]="getStatusClass(item.project.status)">
+            {{ getStatusLabel(item.project.status) }}
+          </span>
+        </div>
+        <div class="group-header-right">
+          <span class="task-tally">
+            {{ getDoneCount(item.project) }}/{{ (item.project.tasks || []).length }}
+          </span>
+          <div class="mini-progress">
+            <div class="mini-fill" [style.width.%]="getProgressPct(item.project)">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task Rows -->
+      <div class="task-rows" *ngIf="item.expanded">
+
+        <!-- Empty state -->
+        <div class="empty-tasks" *ngIf="!item.project.tasks || item.project.tasks.length === 0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 11l3 3L22 4"/>
+          </svg>
+          No tasks for this project yet
+        </div>
+
+        <!-- Task Row -->
+        <div class="task-row" *ngFor="let task of item.project.tasks">
+
+          <!-- Status indicator with dropdown -->
+          <div class="task-status-dropdown" *ngIf="canChangeTaskStatus(task) && getAvailableStatuses(task.status).length > 0; else statusDisplay">
+            <select
+              [ngModel]="task.status"
+              (ngModelChange)="changeTaskStatus(task, $event)"
+              [disabled]="updatingTaskId === task.id"
+              class="status-select"
+              [ngClass]="getStatusClass(task.status)">
+              <option [value]="task.status" disabled>{{ getStatusLabel(task.status) }}</option>
+              <option *ngFor="let status of getAvailableStatuses(task.status)" [value]="status">
+                {{ getStatusLabel(status) }}
+              </option>
+            </select>
+            <div class="status-updating" *ngIf="updatingTaskId === task.id">
+              <div class="spinner-small"></div>
+            </div>
+          </div>
+          <ng-template #statusDisplay>
+            <div class="task-status-icon" [ngClass]="getStatusClass(task.status)" title="{{ getStatusLabel(task.status) }}">
+              <svg *ngIf="task.status === 'DONE'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <svg *ngIf="task.status === 'IN_PROGRESS'" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <circle cx="12" cy="12" r="8"/>
+              </svg>
+              <span *ngIf="task.status === 'TODO'"></span>
+            </div>
+          </ng-template>
+
+          <!-- Task info -->
+          <div class="task-info">
+            <span class="task-name" [class.done]="task.status === 'DONE'">{{ task.title }}</span>
+            <span class="task-desc" *ngIf="task.description">{{ task.description }}</span>
+          </div>
+
+          <!-- Priority -->
+          <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
+            {{ task.priority }}
+          </span>
+
+          <!-- Due date -->
+          <div class="task-due" *ngIf="task.dueDate">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            {{ task.dueDate | date:'MMM d' }}
+          </div>
+
+          <!-- Assignee -->
+          <div class="task-assignee" *ngIf="task.assignedToId">
+            <div class="avatar avatar-xs" title="{{ task.assignedToFirstName }} {{ task.assignedToLastName }}">
+              {{ getInitials(task.assignedToFirstName!, task.assignedToLastName!) }}
+            </div>
+            <span class="assignee-name">{{ task.assignedToFirstName }} {{ task.assignedToLastName }}</span>
+          </div>
+          <span class="unassigned" *ngIf="!task.assignedToId">Unassigned</span>
+
+          <!-- Status badge -->
+          <span class="status-pill" [ngClass]="getStatusClass(task.status)">
+            {{ getStatusLabel(task.status) }}
+          </span>
+
+          <!-- Permission indicator -->
+          <div class="permission-badge" *ngIf="!canChangeTaskStatus(task) && task.assignedToId !== currentUser?.id" title="You don't have permission to change this task status">
+            🔒
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Global empty -->
+    <div class="state-panel" *ngIf="grouped.length === 0">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+      </svg>
+      <p>No projects or tasks found.</p>
+    </div>
+
+  </div>
+</div>

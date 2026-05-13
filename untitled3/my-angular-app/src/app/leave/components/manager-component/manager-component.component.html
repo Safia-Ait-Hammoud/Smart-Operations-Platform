@@ -1,0 +1,72 @@
+<div class="manager-page">
+
+  <div class="header">
+    <div>
+      <h1>Manager Dashboard</h1>
+      <p>Manage employee leave requests</p>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button (click)="filterByStatus('ALL')">All</button>
+    <button (click)="filterByStatus('PENDING')">Pending</button>
+    <button (click)="filterByStatus('APPROVED_MANAGER')">APPROVED_MANAGER</button>
+    <button (click)="filterByStatus('APPROVED_HR')">APPROVED_HR</button>
+    <button (click)="filterByStatus('REJECTED')">Rejected</button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Type</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (leave of filteredLeaves; track leave.id) {
+        <tr>
+          <td>{{ leave.employeeId }}</td>
+          <td>{{ leave.type }}</td>
+          <td>{{ leave.startDate }}</td>
+          <td>{{ leave.endDate }}</td>
+
+          <td>
+            <span class="badge"
+              [class.pending]="leave.status === 'PENDING'"
+              [class.approved]="leave.status === 'APPROVED_MANAGER'"
+              [class.rejected]="leave.status === 'REJECTED'"
+              [class.approved-hr]="leave.status === 'APPROVED_HR'">
+              {{ leave.status }}
+            </span>
+          </td>
+
+          <td>
+            <button class="btn-approve"
+              (click)="approve(leave.id!)"
+              [disabled]="leave.status !== 'PENDING'">
+              Approve
+            </button>
+
+            <button class="btn-reject"
+              (click)="reject(leave.id!)"
+              [disabled]="leave.status !== 'PENDING'">
+              Reject
+            </button>
+          </td>
+          <td>
+                <button class="btn-comment" (click)="openCommentModal(leave.id!)">Comment</button>
+          </td>
+        </tr>
+        }
+      </tbody>
+
+    </table>
+  </div>
+
+</div>

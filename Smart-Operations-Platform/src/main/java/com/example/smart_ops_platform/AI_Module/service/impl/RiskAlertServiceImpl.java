@@ -7,8 +7,10 @@ import com.example.smart_ops_platform.User_Management.bean.Employee;
 import com.example.smart_ops_platform.AI_Module.repository.RiskAlertRepository;
 import com.example.smart_ops_platform.AI_Module.service.facade.RiskAlertService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -17,6 +19,7 @@ import java.util.stream.Collectors;
 public class RiskAlertServiceImpl implements RiskAlertService {
 
     private final RiskAlertRepository repository;
+    private final RestTemplate restTemplate = new RestTemplate();
 
     @Autowired
     private RiskAlertConverter converter;
@@ -93,4 +96,12 @@ public class RiskAlertServiceImpl implements RiskAlertService {
         repository.deleteById(id);
         return 1;
     }
+
+    @Override
+    public RiskAlertDTO predictRisk(RiskAlertDTO dto) {
+        String url = "http://localhost:8000/api/v1/risk-alert/predict";
+        ResponseEntity<RiskAlertDTO> response = restTemplate.postForEntity(url, dto, RiskAlertDTO.class);
+        return response.getBody();
+    }
+
 }

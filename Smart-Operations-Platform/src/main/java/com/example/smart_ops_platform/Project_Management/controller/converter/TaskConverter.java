@@ -17,10 +17,16 @@ public class TaskConverter {
     public TaskDto toDto(Task entity) {
         if (entity == null) return null;
         TaskDto dto = new TaskDto();
-        BeanUtils.copyProperties(entity, dto);
-        // relations : on extrait juste les IDs pour éviter les boucles infinies
+        BeanUtils.copyProperties(entity, dto, "assignedTo", "project", "requiredSkills");
         if (entity.getProject() != null) dto.setProjectId(entity.getProject().getId());
-        if (entity.getAssignedTo() != null) dto.setAssignedToId(entity.getAssignedTo().getId());
+        // Employee has @OneToOne with User — names are on getUser()
+        if (entity.getAssignedTo() != null) {
+            dto.setAssignedToId(entity.getAssignedTo().getId());
+            if (entity.getAssignedTo().getUser() != null) {
+                dto.setAssignedToFirstName(entity.getAssignedTo().getUser().getFirstName());
+                dto.setAssignedToLastName(entity.getAssignedTo().getUser().getLastName());
+            }
+        }
         dto.setRequiredSkills(skillConverter.toDtos(entity.getRequiredSkills()));
         return dto;
     }
@@ -28,7 +34,7 @@ public class TaskConverter {
     public Task toEntity(TaskDto dto) {
         if (dto == null) return null;
         Task entity = new Task();
-        BeanUtils.copyProperties(dto, entity);
+        BeanUtils.copyProperties(dto, entity, "assignedToId", "assignedToFirstName", "assignedToLastName", "projectId", "requiredSkills");
         return entity;
     }
 

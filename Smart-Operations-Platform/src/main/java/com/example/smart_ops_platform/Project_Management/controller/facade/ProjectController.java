@@ -26,6 +26,22 @@ public class ProjectController {
         return ResponseEntity.ok(converter.toDtos(list));
     }
 
+    // MANAGER — only their projects
+    @GetMapping("manager/{managerId}")
+    public ResponseEntity<List<ProjectDto>> findByManager(@PathVariable Long managerId) {
+        List<Project> list = service.findByManagerId(managerId);
+        if (list == null || list.isEmpty()) return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(converter.toDtos(list));
+    }
+
+    // EMPLOYEE — projects they have tasks in
+    @GetMapping("employee/{employeeId}")
+    public ResponseEntity<List<ProjectDto>> findByEmployee(@PathVariable Long employeeId) {
+        List<Project> list = service.findByEmployeeId(employeeId);
+        if (list == null || list.isEmpty()) return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(converter.toDtos(list));
+    }
+
     @GetMapping("id/{id}")
     public ResponseEntity<ProjectDto> findById(@PathVariable Long id) {
         Project p = service.findById(id);

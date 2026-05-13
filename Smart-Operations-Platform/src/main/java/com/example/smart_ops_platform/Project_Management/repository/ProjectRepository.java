@@ -16,6 +16,12 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     List<Project> findByStartDateBetween(LocalDate start, LocalDate end);
     int deleteByName(String name);
     long countByManagerId(Long managerId);
+    // Projects managed by a specific manager
+    List<Project> findByManagerId(Long managerId);
+
+    // Projects where a specific employee has at least one task
+    @Query("SELECT DISTINCT t.project FROM Task t WHERE t.assignedTo.id = :employeeId")
+    List<Project> findByEmployeeId(@Param("employeeId") Long employeeId);
 
     @Query("SELECT COUNT(DISTINCT t.project) FROM Task t WHERE t.assignedTo.id = :employeeId")
     long countByEmployeeId(@Param("employeeId") Long employeeId);

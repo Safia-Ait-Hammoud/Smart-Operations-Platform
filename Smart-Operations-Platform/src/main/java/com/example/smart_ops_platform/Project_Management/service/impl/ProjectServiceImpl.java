@@ -23,6 +23,16 @@ public class ProjectServiceImpl implements ProjectService {
     public List<Project> findAll() {
         return repository.findAll();
     }
+    @Override
+    public List<Project> findByManagerId(Long managerId) {
+        return repository.findByManagerId(managerId);
+    }
+
+    @Override
+    public List<Project> findByEmployeeId(Long employeeId) {
+        return repository.findByEmployeeId(employeeId);
+    }
+
 
     @Override
     public Project findById(Long id) {
