@@ -15,8 +15,8 @@ public class LeaveRequestDto {
     private String managerComment;
     private String hrComment;
     private LocalDateTime createdAt;
-    private String employeeId;
-    private String managerId;
+    private Long employeeId;
+    private Long managerId;
 
     // Getters and setters
     public Long getId() {
@@ -91,19 +91,19 @@ public class LeaveRequestDto {
         this.createdAt = createdAt;
     }
 
-    public String getEmployeeId() {
+    public Long getEmployeeId() {
         return employeeId;
     }
 
-    public void setEmployeeId(String employeeId) {
+    public void setEmployeeId(Long employeeId) {
         this.employeeId = employeeId;
     }
 
-    public String getManagerId() {
+    public Long getManagerId() {
         return managerId;
     }
 
-    public void setManagerId(String managerId) {
+    public void setManagerId(Long managerId) {
         this.managerId = managerId;
     }
 }

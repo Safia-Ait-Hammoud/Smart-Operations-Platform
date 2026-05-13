@@ -87,4 +87,5 @@ public class RiskAlert {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
+
 }

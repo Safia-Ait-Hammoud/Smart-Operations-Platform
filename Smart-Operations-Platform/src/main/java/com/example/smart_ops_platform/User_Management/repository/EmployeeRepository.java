@@ -1,12 +1,13 @@
 package com.example.smart_ops_platform.User_Management.repository;
 
-import com.example.smart_ops_platform.User_Management.bean.Employee;
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 
 
 @Repository
@@ -24,5 +25,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
             "JOIN t.project p " +
             "WHERE p.manager.id = :managerId")
     List<Employee> findTeamByManagerId(@Param("managerId") Long managerId);
+    @Query("SELECT e.manager.id FROM Employee e WHERE e.id = :employeeId")
+    Long findManagerIdByEmployeeId(@Param("employeeId") Long employeeId);
 }
 

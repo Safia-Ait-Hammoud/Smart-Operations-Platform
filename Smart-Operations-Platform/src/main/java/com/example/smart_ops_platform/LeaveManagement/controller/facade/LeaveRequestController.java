@@ -1,18 +1,28 @@
 package com.example.smart_ops_platform.LeaveManagement.controller.facade;
 
-import com.example.smart_ops_platform.LeaveManagement.controller.dto.LeaveRequestDto;
-import com.example.smart_ops_platform.LeaveManagement.service.facade.LeaveRequestService;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.smart_ops_platform.LeaveManagement.controller.dto.LeaveRequestDto;
+import com.example.smart_ops_platform.LeaveManagement.service.facade.LeaveRequestService;
 
 @RestController
 @RequestMapping("/api/leave-requests")
 public class LeaveRequestController {
     @Autowired
     private LeaveRequestService leaveRequestService;
+
 
     @GetMapping
     public ResponseEntity<List<LeaveRequestDto>> getAll() {
@@ -22,13 +32,6 @@ public class LeaveRequestController {
         return ResponseEntity.ok(list);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<LeaveRequestDto> findById(@PathVariable Long id) {
-        LeaveRequestDto dto = leaveRequestService.findById(id);
-        if (dto == null)
-            return ResponseEntity.notFound().build();
-        return ResponseEntity.ok(dto);
-    }
 
     @PostMapping
     public ResponseEntity<LeaveRequestDto> create(@RequestBody LeaveRequestDto dto) {
@@ -54,4 +57,61 @@ public class LeaveRequestController {
             return ResponseEntity.ok(result);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
     }
+   @GetMapping("/{employeeId}")
+    public ResponseEntity<List<LeaveRequestDto>> findByEmployeeId(
+            @PathVariable Long employeeId) {
+
+        return ResponseEntity.ok(
+                leaveRequestService.findByEmployeeId(employeeId)
+        );
+    }
+     @GetMapping("/manager/{managerId}")
+    public ResponseEntity<List<LeaveRequestDto>> getByManager(@PathVariable Long managerId) {
+        return ResponseEntity.ok(leaveRequestService.getLeavesByManager(managerId));
+    }
+    @PutMapping("/{id}/approve")
+    public ResponseEntity<Void> approve(@PathVariable Long id) {
+        leaveRequestService.approveLeave(id);
+        return ResponseEntity.ok().build();
+    }
+     @PutMapping("/{id}/reject")
+    public ResponseEntity<Void> reject(@PathVariable Long id) {
+        leaveRequestService.rejectLeave(id);
+        return ResponseEntity.ok().build();
+    }
+    @PutMapping("/{id}/comment")
+    public ResponseEntity<Void> addManagerComment(
+            @PathVariable Long id,
+            @RequestBody String comment) {
+
+        leaveRequestService.addManagerComment(id, comment);
+        return ResponseEntity.ok().build();
+    }
+    @GetMapping("/hr/pending")
+    public ResponseEntity<List<LeaveRequestDto>> getForHR() {
+        return ResponseEntity.ok(leaveRequestService.getManagerApprovedLeaves());
+    }
+    @PutMapping("/{id}/approve-hr")
+    public ResponseEntity<Void> approveHR(@PathVariable Long id) {
+        leaveRequestService.approveHR(id);
+        return ResponseEntity.ok().build();
+    }
+    @PutMapping("/{id}/reject-hr")
+    public ResponseEntity<Void> rejectHR(@PathVariable Long id) {
+        leaveRequestService.rejectHR(id);
+        return ResponseEntity.ok().build();
+    }
+     @PutMapping("/{id}/commentHR")
+    public ResponseEntity<Void> comment(@PathVariable Long id,
+                                        @RequestBody String comment) {
+        leaveRequestService.addHRComment(id, comment);
+        return ResponseEntity.ok().build();
+    }
+    @GetMapping("/hr/calendar")
+public ResponseEntity<List<LeaveRequestDto>> getCalendarLeaves() {
+    return ResponseEntity.ok(leaveRequestService.findByStatusIn(List.of("APPROVED_MANAGER","APPROVED_HR")));
+}
+
+
+
 }

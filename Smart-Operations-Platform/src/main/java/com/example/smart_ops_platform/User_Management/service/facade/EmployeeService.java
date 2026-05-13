@@ -1,7 +1,8 @@
 package com.example.smart_ops_platform.User_Management.service.facade;
 
-import com.example.smart_ops_platform.User_Management.bean.Employee;
 import java.util.List;
+
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 
 public interface EmployeeService {
     List<Employee> findAll();
@@ -18,4 +19,5 @@ public interface EmployeeService {
     // In EmployeeService.java
     List<Employee> findByDepartmentId(Long departmentId) ;
     List<Employee> findTeamByManagerId(Long managerId);
+    Long getManagerId(Long employeeId);
 }

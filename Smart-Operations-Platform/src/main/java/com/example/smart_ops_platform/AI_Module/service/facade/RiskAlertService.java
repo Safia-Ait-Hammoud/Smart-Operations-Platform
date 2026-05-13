@@ -25,4 +25,7 @@ public interface RiskAlertService {
     RiskAlertDTO update(RiskAlertDTO dto);
 
     int deleteById(Long id);
+
+    RiskAlertDTO predictRisk(RiskAlertDTO dto);
+
 }

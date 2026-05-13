@@ -10,6 +10,8 @@ public class RiskAlertDTO {
 
     private RiskLevel riskLevel;
     private String riskType;
+    private String confidence;
+    private Boolean notifyHr;
     private String description;
 
     private Boolean isResolved;
@@ -69,5 +71,21 @@ public class RiskAlertDTO {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getConfidence() {
+        return confidence;
+    }
+
+    public void setConfidence(String confidence) {
+        this.confidence = confidence;
+    }
+
+    public Boolean getNotifyHr() {
+        return notifyHr;
+    }
+
+    public void setNotifyHr(Boolean notifyHr) {
+        this.notifyHr = notifyHr;
     }
 }
