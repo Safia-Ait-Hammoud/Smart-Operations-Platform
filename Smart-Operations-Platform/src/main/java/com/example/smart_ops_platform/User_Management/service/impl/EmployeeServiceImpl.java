@@ -1,12 +1,14 @@
 package com.example.smart_ops_platform.User_Management.service.impl;
 
-import com.example.smart_ops_platform.User_Management.bean.Employee;
-import com.example.smart_ops_platform.User_Management.repository.EmployeeRepository;
-import com.example.smart_ops_platform.User_Management.service.facade.EmployeeService;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.List;
+
+import com.example.smart_ops_platform.User_Management.bean.Employee;
+import com.example.smart_ops_platform.User_Management.repository.EmployeeRepository;
+import com.example.smart_ops_platform.User_Management.service.facade.EmployeeService;
 
 @Service
 public class EmployeeServiceImpl implements EmployeeService {
@@ -55,5 +57,16 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public List<Employee> findTeamByManagerId(Long managerId) {
         return repository.findTeamByManagerId(managerId);
+    }
+
+    @Override
+    public Long getManagerId(Long employeeId) {
+     Employee employee = repository.findById(employeeId)
+               .orElseThrow(() -> new RuntimeException("Employee not found"));
+
+        if (employee.getManager() == null) {
+           return null; 
+        }
+        return employee.getManager().getId();
     }
 }
