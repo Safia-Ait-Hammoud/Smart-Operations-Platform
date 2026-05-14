@@ -1,0 +1,95 @@
+<div class="leave-page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1>My Leave Requests</h1>
+      <p>Manage your vacations and time off</p>
+    </div>
+
+    <button class="btn-primary" (click)="toggleForm()">
+      + New Leave Request
+    </button>
+  </div>
+
+  <!-- BALANCE CARDS -->
+  @if (balance) {
+    <div class="balance-grid">
+      <div class="balance-card annual">
+        <h3>{{balance.totalAnnualDays}}</h3>
+        <span>Annual Days Left</span>
+      </div>
+
+      <div class="balance-card sick">
+        <h3>{{balance.usedSickDays}}</h3>
+        <span>Sick Days Used</span>
+      </div>
+
+      <div class="balance-card unpaid">
+        <h3>{{balance.usedDays}}</h3>
+        <span>Used Days</span>
+      </div>
+    </div>
+  }
+
+  <!-- TABLE -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Status</th>
+          <th>Manager Comment</th>
+          <th>HR Comment</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (leave of leaves; track leave.id) {
+          <tr>
+            <td>{{leave.type}}</td>
+            <td>{{leave.startDate}}</td>
+            <td>{{leave.endDate}}</td>
+
+            <td>
+              @if (leave.status=='PENDING') {
+                <span class="badge pending">Pending</span>
+              }
+              @if (leave.status=='APPROVED_MANAGER') {
+                <span class="badge approved">APPROVED_MANAGER</span>
+              }
+               @if (leave.status=='APPROVED_HR') {
+                <span class="badge approved">APPROVED_HR</span>
+              }
+              @if (leave.status=='REJECTED') {
+                <span class="badge rejected">REJECTED</span>
+              }
+            </td>
+
+            <td>{{leave.managerComment || '-'}}</td>
+            <td>{{leave.hrComment || '-'}}</td>
+
+            <td>
+              @if (leave.status=='PENDING') {
+                <button class="delete-btn" (click)="deleteLeave(leave.id!)">
+                  Delete
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+ @if (showForm) {
+  <app-leave-form 
+      (leaveCreated)="onLeaveCreated()" 
+      (close)="showForm=false">
+  </app-leave-form>
+}
+  </div>
+
+
+</div>
