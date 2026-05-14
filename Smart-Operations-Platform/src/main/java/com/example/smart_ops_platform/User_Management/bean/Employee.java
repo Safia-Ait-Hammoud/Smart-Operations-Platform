@@ -1,17 +1,27 @@
 package com.example.smart_ops_platform.User_Management.bean;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 import java.util.List;
 import java.util.stream.Collectors;
-import com.example.smart_ops_platform.bean_enums.TaskStatus;
-import com.example.smart_ops_platform.bean_enums.Role;
-import com.example.smart_ops_platform.Project_Management.bean.Task;
+
 import com.example.smart_ops_platform.Project_Management.bean.Skill;
+import com.example.smart_ops_platform.Project_Management.bean.Task;
 import com.example.smart_ops_platform.bean_enums.ExperienceLevel;
-import jakarta.persistence.*;
-import com.example.smart_ops_platform.User_Management.bean.User;
+import com.example.smart_ops_platform.bean_enums.TaskStatus;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "employees")
@@ -43,6 +53,10 @@ public class Employee {
     @ManyToMany
     @JoinTable(name = "employee_skills", joinColumns = @JoinColumn(name = "employee_id"), inverseJoinColumns = @JoinColumn(name = "skill_id"))
     private List<Skill> skills;
+
+    @ManyToOne
+    @JoinColumn(name = "manager_id")
+    private Employee manager;
 
     public Integer getCurrentWorkload() {
         if (tasks == null || tasks.isEmpty()) return 0;
@@ -133,7 +147,7 @@ public class Employee {
 
     public void setDepartment(Department department) {
         this.department = department;
-    }
+    }  
 
     public List<Skill> getSkills() {
         return skills;
@@ -141,5 +155,11 @@ public class Employee {
 
     public void setSkills(List<Skill> skills) {
         this.skills = skills;
+    }
+    public Employee getManager() {
+        return manager;
+    }
+    public void setManager(Employee manager) {
+        this.manager = manager;
     }
 }
