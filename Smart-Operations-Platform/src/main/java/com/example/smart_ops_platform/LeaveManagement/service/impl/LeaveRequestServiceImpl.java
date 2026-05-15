@@ -5,6 +5,8 @@ import com.example.smart_ops_platform.LeaveManagement.controller.converter.Leave
 import com.example.smart_ops_platform.LeaveManagement.controller.dto.LeaveRequestDto;
 import com.example.smart_ops_platform.LeaveManagement.repository.LeaveRequestRepository;
 import com.example.smart_ops_platform.LeaveManagement.service.facade.LeaveRequestService;
+import com.example.smart_ops_platform.User_Management.bean.User;
+import com.example.smart_ops_platform.User_Management.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,6 +17,9 @@ import java.util.stream.Collectors;
 public class LeaveRequestServiceImpl implements LeaveRequestService {
     @Autowired
     private LeaveRequestRepository leaveRequestRepository;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @Override
     public List<LeaveRequestDto> findAll() {
@@ -72,5 +77,15 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
             return -1;
         leaveRequestRepository.deleteById(id);
         return 1;
+    }
+
+    @Override
+    @Transactional
+    public void deleteByUser(Long userId) {
+        User user = userRepository.findById(userId).orElse(null);
+        if (user != null) {
+            leaveRequestRepository.deleteByEmployee(user);
+            leaveRequestRepository.deleteByManager(user);
+        }
     }
 }

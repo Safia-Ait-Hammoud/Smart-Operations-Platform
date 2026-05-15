@@ -9,13 +9,9 @@ public class EmployeeDto {
     private String jobTitle;
     private ExperienceLevel experienceLevel;
     private LocalDate hireDate;
-    private Long userId;
     private Long departmentId;
     private List<Long> skillIds;
-    private String firstName;
-    private String lastName;
-    private String email;
-    private String role;
+    private UserDto userDto;
 
     public Long getId() {
         return id;
@@ -49,14 +45,6 @@ public class EmployeeDto {
         this.hireDate = hireDate;
     }
 
-    public Long getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Long userId) {
-        this.userId = userId;
-    }
-
     public Long getDepartmentId() {
         return departmentId;
     }
@@ -72,15 +60,12 @@ public class EmployeeDto {
     public void setSkillIds(List<Long> skillIds) {
         this.skillIds = skillIds;
     }
-    public String getFirstName() { return firstName; }
-    public void setFirstName(String firstName) { this.firstName = firstName; }
 
-    public String getLastName() { return lastName; }
-    public void setLastName(String lastName) { this.lastName = lastName; }
+    public UserDto getUserDto() {
+        return userDto;
+    }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
-
-    public String getRole() { return role; }
-    public void setRole(String role) { this.role = role; }
+    public void setUserDto(UserDto userDto) {
+        this.userDto = userDto;
+    }
 }

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './login/login.component';
-import { managerGuard, employeeGuard } from './login/auth-services/auth.guard';
+import {managerGuard, employeeGuard, adminGuard} from './login/auth-services/auth.guard';
 import { ManagerDashboardComponent } from './manager/manager-dashboard/manager-dashboard.component';
 import { ManagerProjectsComponent } from './projects/manager-projects/manager-projects.component';
 import { ProjectsComponent } from './projects/employee-projects/employee-projects.component';
@@ -9,6 +9,12 @@ import { TasksComponent } from './tasks/employee-tasks/employee-tasks.component'
 import { UnauthorizedComponent } from './unauthorized/unauthorized.component';
 import { DashboardComponent } from './employee/employee-dashboard/employee-dashboard.component';
 import { ManagerKanbanComponent } from './manager/manager-kanban/manager-kanban.component';
+import {AdminComponent} from './admin/admin.component';
+import {EmployeePagesComponent} from './admin/adminPages/employeePages/employeePages.component';
+import {DepartmentPagesComponent} from './admin/adminPages/departmentPages/departmentPages.component'
+import {SkillPagesComponent} from './admin/adminPages/skillPages/skillPages.component';
+import {DashboardPagesComponent} from './admin/adminPages/dashboardPages/dashboardPages.component';
+import {UserPagesComponent} from './admin/adminPages/userPages/userPages.component';
 
 export const routes: Routes = [
   { path: 'login',        component: LoginComponent        },
@@ -36,6 +42,20 @@ export const routes: Routes = [
       { path: 'projects',  component: ProjectsComponent  },
       { path: 'tasks',     component: TasksComponent     },
       { path: '',          redirectTo: 'dashboard', pathMatch: 'full' }
+    ]
+  },
+  {
+    path: 'admin',
+    component: AdminComponent,
+    canActivate: [adminGuard],
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      {path: 'dashboard', component: DashboardPagesComponent},
+      { path: 'employees',   component: EmployeePagesComponent },
+      { path: 'departments', component: DepartmentPagesComponent },
+      { path: 'skills',    component: SkillPagesComponent },
+      { path: 'users',    component: UserPagesComponent }
+
     ]
   },
 

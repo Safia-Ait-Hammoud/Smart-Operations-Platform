@@ -46,3 +46,19 @@ export const employeeGuard: CanActivateFn = (route, state) => {
   }
   return true;
 };
+
+export const adminGuard: CanActivateFn = (route, state) => {
+  const auth   = inject(AuthService);
+  const router = inject(Router);
+
+  if (!auth.isLoggedIn()) {
+    router.navigate(['/login']);
+    return false;
+  }
+  const user = auth.getCurrentUser();
+  if (user?.role !== 'ADMIN') {
+    router.navigate(['/unauthorized']);
+    return false;
+  }
+  return true;
+};

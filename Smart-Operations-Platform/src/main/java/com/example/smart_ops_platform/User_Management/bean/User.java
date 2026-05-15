@@ -9,22 +9,22 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "users")
 
-public class User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    public class User {
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private Long id;
 
-    private String firstName;
-    private String lastName;
-    private String email;
-    private String password;
+        private String firstName;
+        private String lastName;
+        private String email;
+        private String password;
 
-    @Enumerated(EnumType.STRING)
-    private Role role;
+        @Enumerated(EnumType.STRING)
+        private Role role;
 
-    private Boolean active;
+        private Boolean active;
 
-    private LocalDateTime createdAt;
+        private LocalDateTime createdAt;
 
     public String getFullName() {
         return firstName + " " + lastName;
@@ -95,11 +95,11 @@ public class User {
         this.role = role;
     }
 
-    public Boolean getactive() {
+    public Boolean getActive() {
         return active;
     }
 
-    public void setactive(Boolean active) {
+    public void setActive(Boolean active) {
         this.active = active;
     }
 

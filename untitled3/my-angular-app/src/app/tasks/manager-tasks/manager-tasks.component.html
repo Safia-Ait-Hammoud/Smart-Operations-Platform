@@ -302,7 +302,7 @@
             <select class="form-control" [(ngModel)]="addForm.assignedToId">
               <option [ngValue]="null">-- Unassigned --</option>
               <option *ngFor="let e of employees" [ngValue]="e.id">
-                {{ e.firstName }} {{ e.lastName }}
+                {{ e.userDto.firstName }} {{ e.userDto.lastName }}
               </option>
             </select>
           </div>
@@ -428,7 +428,7 @@
             <select class="form-control" [(ngModel)]="editForm.assignedToId">
               <option [ngValue]="null">-- Unassigned --</option>
               <option *ngFor="let e of employees" [ngValue]="e.id">
-                {{ e.firstName }} {{ e.lastName }}
+                {{ e.userDto.firstName }} {{ e.userDto.lastName }}
               </option>
             </select>
           </div>

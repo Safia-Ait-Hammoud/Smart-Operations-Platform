@@ -13,4 +13,6 @@ public interface LeaveRequestService {
     LeaveRequestDto update(LeaveRequestDto dto);
 
     int deleteById(Long id);
+
+    void deleteByUser(Long userId);
 }

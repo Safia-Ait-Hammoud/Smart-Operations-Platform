@@ -14,6 +14,7 @@ public class UserConverter {
             return null;
         UserDto dto = new UserDto();
         BeanUtils.copyProperties(entity, dto);
+        dto.setIsActive(entity.getActive());
         return dto;
     }
 
@@ -22,6 +23,7 @@ public class UserConverter {
             return null;
         User entity = new User();
         BeanUtils.copyProperties(dto, entity);
+        entity.setActive(dto.getIsActive());
         return entity;
     }
 

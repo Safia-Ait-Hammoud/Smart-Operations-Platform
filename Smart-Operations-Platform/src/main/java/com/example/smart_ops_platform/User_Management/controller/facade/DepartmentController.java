@@ -53,9 +53,10 @@ public class DepartmentController {
     @DeleteMapping("id/{id}")
     public ResponseEntity<Integer> deleteById(@PathVariable Long id) {
         int result = service.deleteById(id);
+        if (result == -2)
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(result);
         if (result > 0)
             return ResponseEntity.ok(result);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
     }
-
 }

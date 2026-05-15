@@ -2,6 +2,7 @@ package com.example.smart_ops_platform.User_Management.controller.dto;
 
 import java.time.LocalDateTime;
 import com.example.smart_ops_platform.bean_enums.Role;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class UserDto {
     private Long id;
@@ -10,7 +11,8 @@ public class UserDto {
     private String email;
     private String password;
     private Role role;
-    private Boolean active;
+    @JsonProperty("isActive")
+    private Boolean isActive;
     private LocalDateTime createdAt;
 
     public Long getId() {
@@ -61,12 +63,12 @@ public class UserDto {
         this.role = role;
     }
 
-    public Boolean getActive() {
-        return active;
+    public Boolean getIsActive() {
+        return isActive;
     }
 
-    public void setActive(Boolean active) {
-        this.active = active;
+    public void setIsActive(Boolean isActive) {
+        this.isActive = isActive;
     }
 
     public LocalDateTime getCreatedAt() {

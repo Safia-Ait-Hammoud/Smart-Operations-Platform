@@ -27,18 +27,19 @@ export class LoginComponent {
     this.authService.login({ email: this.email, password: this.password }).subscribe({
       next: (res) => {
         this.isLoading = false;
-        this.isError   = false;
+        this.isError = false;
+        localStorage.setItem('token', res.token);
         localStorage.setItem('user', JSON.stringify(res));
 
         // ← Redirection selon le rôle
         const role = res.role as string;
         if (role === 'MANAGER') {
           this.router.navigate(['/manager/dashboard']);
-        }  else if (role === 'EMPLOYEE') {
+        } else if (role === 'EMPLOYEE') {
           this.router.navigate(['/employee/dashboard']);
-        }
-        else {
-          // EMPLOYEE, RH, ADMIN → page vide (rien affiché)
+        } else if (role === 'ADMIN') {
+          this.router.navigate(['/admin/dashboard']);
+        } else {
           this.router.navigate(['/unauthorized']);
         }
       },

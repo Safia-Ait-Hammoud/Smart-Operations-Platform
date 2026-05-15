@@ -5,6 +5,7 @@ import com.example.smart_ops_platform.LeaveManagement.controller.converter.Leave
 import com.example.smart_ops_platform.LeaveManagement.controller.dto.LeaveBalanceDto;
 import com.example.smart_ops_platform.LeaveManagement.repository.LeaveBalanceRepository;
 import com.example.smart_ops_platform.LeaveManagement.service.facade.LeaveBalanceService;
+import com.example.smart_ops_platform.User_Management.bean.User;
 import com.example.smart_ops_platform.User_Management.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,11 +15,15 @@ import java.util.stream.Collectors;
 
 @Service
 public class LeaveBalanceServiceImpl implements LeaveBalanceService {
-    @Autowired
-    private LeaveBalanceRepository leaveBalanceRepository;
 
-    @Autowired
-    private UserRepository userRepository;
+    private final LeaveBalanceRepository leaveBalanceRepository;
+    private final UserRepository userRepository;
+
+    public LeaveBalanceServiceImpl(LeaveBalanceRepository leaveBalanceRepository,
+                                   UserRepository userRepository) {
+        this.leaveBalanceRepository = leaveBalanceRepository;
+        this.userRepository = userRepository;
+    }
 
     @Override
     public List<LeaveBalanceDto> findAll() {
@@ -75,5 +80,14 @@ public class LeaveBalanceServiceImpl implements LeaveBalanceService {
             return -1;
         leaveBalanceRepository.deleteById(id);
         return 1;
+    }
+
+    @Override
+    @Transactional
+    public  void deleteByUser(Long userId){
+        User user = userRepository.findById(userId).orElse(null);
+        if (user != null) {
+            leaveBalanceRepository.deleteByEmployee(user);
+        }
     }
 }

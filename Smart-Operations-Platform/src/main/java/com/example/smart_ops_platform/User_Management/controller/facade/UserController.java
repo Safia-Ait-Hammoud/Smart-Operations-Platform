@@ -36,7 +36,7 @@ public class UserController {
                     .body("Invalid password");
         }
 
-        if (!user.getactive()) {
+        if (!user.getActive()) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body("User is inactive");
         }

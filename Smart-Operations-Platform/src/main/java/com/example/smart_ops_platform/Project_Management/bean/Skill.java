@@ -18,11 +18,11 @@ public class Skill {
     private String category;
 
     // Côté inverse du ManyToMany avec Task
-    @ManyToMany(mappedBy = "requiredSkills")
+    @ManyToMany(mappedBy = "requiredSkills",fetch = FetchType.EAGER)
     private List<Task> tasks;
 
     // Côté inverse du ManyToMany avec Employee (défini dans Employee)
-    @ManyToMany(mappedBy = "skills")
+    @ManyToMany(mappedBy = "skills", fetch = FetchType.EAGER)
     private List<Employee> employees;
 
     // getters / setters

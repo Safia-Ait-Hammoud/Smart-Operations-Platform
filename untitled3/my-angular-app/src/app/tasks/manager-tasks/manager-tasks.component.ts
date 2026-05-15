@@ -2,14 +2,15 @@ import { Component, OnInit, AfterViewInit, ViewChild, ElementRef } from '@angula
 import { Router } from '@angular/router';
 import { TaskService, TaskDto } from '../tasks-services/task.service';
 import { ProjectService, ProjectDto } from '../../projects/project-services/Project.Service';
-import { EmployeeService, EmployeeDto } from '../../projects/project-services/employee.service';
+import { EmployeeService } from '../../shared/service/employee.service';
 import { AuthService } from '../../login/auth-services/auth.service';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { TaskStateService } from '../tasks-services/task-state.service';
 
-import { SkillService } from '../../projects/project-services/skill.service';
+import { SkillService } from '../../shared/service/skill.service';
+import {EmployeeDto} from '../../shared/model/EmployeeDto';
 declare const bootstrap: any;
 
 @Component({
@@ -64,7 +65,7 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
     private projectService: ProjectService,
     private employeeService: EmployeeService,
     private authService: AuthService,
-    private taskState      : TaskStateService, 
+    private taskState      : TaskStateService,
     private skillService: SkillService,
     private router: Router
   ) {}

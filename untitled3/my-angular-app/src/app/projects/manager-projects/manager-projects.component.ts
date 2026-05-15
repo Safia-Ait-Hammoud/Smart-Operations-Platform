@@ -3,8 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { ProjectService, ProjectDto, TaskDto } from '../project-services/Project.Service';
-import { EmployeeService, EmployeeDto } from '../project-services/employee.service';
+import { EmployeeService } from '../../shared/service/employee.service';
 import { AuthService } from '../../login/auth-services/auth.service';
+import {EmployeeDto} from '../../shared/model/EmployeeDto';
 
 declare const bootstrap: any;
 

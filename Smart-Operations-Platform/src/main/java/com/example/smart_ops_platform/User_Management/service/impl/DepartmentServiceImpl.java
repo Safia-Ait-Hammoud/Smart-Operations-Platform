@@ -42,8 +42,15 @@ public class DepartmentServiceImpl implements DepartmentService {
     @Override
     @Transactional
     public int deleteById(Long id) {
-        if (repository.findById(id).orElse(null) == null)
+        Department department = repository.findById(id).orElse(null);
+        if (department == null)
             return -1;
+
+        // Vérifier s'il y a des employés
+        if (department.getEmployees() != null && !department.getEmployees().isEmpty()) {
+            return -2; // Code d'erreur spécifique pour "a des employés"
+        }
+
         repository.deleteById(id);
         return 1;
     }

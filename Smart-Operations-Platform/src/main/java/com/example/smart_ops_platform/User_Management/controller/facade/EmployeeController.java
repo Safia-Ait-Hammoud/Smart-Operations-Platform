@@ -6,6 +6,7 @@ import com.example.smart_ops_platform.User_Management.bean.Employee;
 import com.example.smart_ops_platform.User_Management.bean.User;
 import com.example.smart_ops_platform.User_Management.bean.Department;
 import com.example.smart_ops_platform.User_Management.controller.converter.EmployeeConverter;
+import com.example.smart_ops_platform.User_Management.controller.converter.UserConverter;
 import com.example.smart_ops_platform.User_Management.controller.dto.EmployeeDto;
 import com.example.smart_ops_platform.User_Management.service.facade.EmployeeService;
 import com.example.smart_ops_platform.User_Management.service.facade.UserService;
@@ -59,13 +60,6 @@ public class EmployeeController {
     @PostMapping("add")
     public ResponseEntity<EmployeeDto> save(@RequestBody EmployeeDto dto) {
         Employee entity = converter.toEntity(dto);
-
-        // Fetch and set the User entity
-        if (dto.getUserId() != null) {
-            User user = userService.findById(dto.getUserId());
-            entity.setUser(user);
-        }
-
         // Fetch and set the Department entity
         if (dto.getDepartmentId() != null) {
             Department department = departmentService.findById(dto.getDepartmentId());
@@ -81,12 +75,6 @@ public class EmployeeController {
     @PutMapping("update")
     public ResponseEntity<EmployeeDto> update(@RequestBody EmployeeDto dto) {
         Employee entity = converter.toEntity(dto);
-
-        // Fetch and set the User entity
-        if (dto.getUserId() != null) {
-            User user = userService.findById(dto.getUserId());
-            entity.setUser(user);
-        }
 
         // Fetch and set the Department entity
         if (dto.getDepartmentId() != null) {

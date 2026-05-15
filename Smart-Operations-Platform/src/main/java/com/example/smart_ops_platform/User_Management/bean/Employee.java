@@ -142,4 +142,12 @@ public class Employee {
     public void setSkills(List<Skill> skills) {
         this.skills = skills;
     }
+
+    public List<Task> getTasks() {
+        return tasks;
+    }
+
+    public void setTasks(List<Task> tasks) {
+        this.tasks = tasks;
+    }
 }
