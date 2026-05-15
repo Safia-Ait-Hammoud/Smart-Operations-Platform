@@ -8,6 +8,7 @@ import { DatePipe } from '@angular/common';
 @Component({
   selector: 'app-hr-risk-alerts',
   templateUrl: './hr-risk-alerts.component.html',
+  styleUrls: ['./hr-risk-alerts.component.scss'],
   imports: [DatePipe]
 })
 export class HrRiskAlertsComponent implements OnInit {

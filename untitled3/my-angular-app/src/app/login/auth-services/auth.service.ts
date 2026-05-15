@@ -14,7 +14,7 @@ export interface CurrentUser {
   firstName: string;
   lastName: string;
   email: string;
-  role: 'EMPLOYEE' | 'MANAGER' | 'RH';
+  role: 'EMPLOYEE' | 'MANAGER' | 'HR' | 'ADMIN';
   active: boolean;
   employeeId?: number;
 }

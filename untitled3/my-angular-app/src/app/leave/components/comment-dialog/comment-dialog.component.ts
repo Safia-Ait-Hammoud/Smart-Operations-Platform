@@ -4,7 +4,8 @@ import { LeaveService } from '../../services/leave.service';
 
 @Component({
   selector: 'app-comment-dialog',
-  templateUrl: './comment-dialog.component.html'
+  templateUrl: './comment-dialog.component.html',
+  styleUrls: ['./comment-dialog.component.scss']
 })
 export class CommentDialogComponent {
 

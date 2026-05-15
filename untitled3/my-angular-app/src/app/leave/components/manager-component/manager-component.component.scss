@@ -1,156 +1,241 @@
-.manager-page {
-  padding: 30px;
-  background: #f6f8fc;
+:host {
+  display: block;
   min-height: 100vh;
+  background: #f4f7fb;
+  padding: 2rem;
+  font-family: Inter, sans-serif;
+  color: #111827;
 }
 
-/* HEADER */
-.header {
+// ─────────────────────────────
+// PAGE WRAPPER
+// ─────────────────────────────
+.manager-page {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// ─────────────────────────────
+// HEADER
+// ─────────────────────────────
+.header {
+  background: #2845c8;
+  color: white;
+  border-radius: 20px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
 
   h1 {
     margin: 0;
-    font-size: 26px;
-    font-weight: 700;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    position: relative;
+    z-index: 1;
   }
 
   p {
-    margin: 4px 0 0;
-    color: #7b8190;
+    margin-top: .4rem;
+    font-size: .9rem;
+    opacity: .8;
+    position: relative;
+    z-index: 1;
   }
 }
 
-/* FILTER BUTTONS */
+// ─────────────────────────────
+// FILTERS
+// ─────────────────────────────
 .filters {
   display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: .8rem;
 
   button {
+    height: 40px;
+    padding: 0 1rem;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
     background: white;
-    border: 1px solid #e9ecef;
-    padding: 8px 14px;
-    border-radius: 8px;
-    cursor: pointer;
+    font-size: .85rem;
     font-weight: 600;
-    color: #495057;
-    transition: 0.2s;
+    color: #374151;
+    cursor: pointer;
+    transition: .2s ease;
 
     &:hover {
-      background: #f1f3f5;
+      background: #2845c8;
+      color: white;
+      border-color: #2845c8;
+      transform: translateY(-1px);
     }
   }
 }
 
-/* TABLE CONTAINER */
+// ─────────────────────────────
+// TABLE CONTAINER
+// ─────────────────────────────
 .table-container {
   background: white;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,.04);
 }
 
-/* TABLE */
+// ─────────────────────────────
+// TABLE
+// ─────────────────────────────
 table {
   width: 100%;
   border-collapse: collapse;
+
+  thead {
+    background: #f8fafc;
+
+    th {
+      text-align: left;
+      padding: 1rem 1.2rem;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: #6b7280;
+      border-bottom: 1px solid #e5e7eb;
+    }
+  }
+
+  tbody {
+    tr {
+      transition: background .15s;
+
+      &:hover {
+        background: #f9fbff;
+      }
+    }
+
+    td {
+      padding: 1rem 1.2rem;
+      font-size: .88rem;
+      border-bottom: 1px solid #eef2f7;
+      color: #111827;
+      vertical-align: middle;
+    }
+  }
 }
 
-th {
-  text-align: left;
-  font-size: 13px;
-  color: #8b90a0;
-  padding: 14px 10px;
-  border-bottom: 1px solid #eef1f6;
-}
-
-td {
-  padding: 16px 10px;
-  border-bottom: 1px solid #f3f4f7;
-  font-weight: 500;
-}
-
-/* STATUS BADGES */
+// ─────────────────────────────
+// BADGES
+// ─────────────────────────────
 .badge {
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-  display: inline-block;
+  display: inline-flex;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .03em;
 }
 
+// status colors
 .pending {
-  background: #fff3bf;
-  color: #e67700;
+  background: #fef3c7;
+  color: #92400e;
 }
 
 .approved {
-  background: #d3f9d8;
-  color: #2b8a3e;
+  background: #dcfce7;
+  color: #166534;
 }
+
 .approved-hr {
-  background: #d3f9d8;
-  color: #2b8a3e;
+  background: #dbeafe;
+  color: #1d4ed8;
 }
 
 .rejected {
-  background: #ffe3e3;
-  color: #c92a2a;
+  background: #fee2e2;
+  color: #991b1b;
 }
 
-/* ACTION BUTTONS */
-.btn-approve {
-  background: #2f9e44;
-  color: white;
+// ─────────────────────────────
+// ACTION BUTTONS
+// ─────────────────────────────
+button {
   border: none;
-  padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: 8px;
+  padding: .5rem .85rem;
+  font-size: .75rem;
+  font-weight: 700;
   cursor: pointer;
-  font-weight: 600;
-  margin-right: 6px;
+  margin-right: .4rem;
+  transition: .15s ease;
 
   &:hover {
-    background: #2b8a3e;
+    transform: translateY(-1px);
+  }
+}
+
+.btn-approve {
+  background: #dcfce7;
+  color: #166534;
+
+  &:hover {
+    background: #bbf7d0;
   }
 
   &:disabled {
-    background: #adb5bd;
+    opacity: .5;
     cursor: not-allowed;
+    transform: none;
   }
 }
 
 .btn-reject {
-  background: #fa5252;
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
+  background: #fee2e2;
+  color: #991b1b;
 
   &:hover {
-    background: #e03131;
+    background: #fecaca;
   }
 
   &:disabled {
-    background: #adb5bd;
+    opacity: .5;
     cursor: not-allowed;
+    transform: none;
   }
 }
+
 .btn-comment {
-  background: #228be6;
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
+  background: #dbeafe;
+  color: #1d4ed8;
 
   &:hover {
-    background: #1cd64e;
+    background: #bfdbfe;
+  }
+}
+
+// ─────────────────────────────
+// RESPONSIVE
+// ─────────────────────────────
+@media (max-width: 900px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
   }
 
+  .header {
+    text-align: left;
+  }
 }

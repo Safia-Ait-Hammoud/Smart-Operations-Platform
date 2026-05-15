@@ -37,6 +37,9 @@ export class LoginComponent {
         }  else if (role === 'EMPLOYEE') {
           this.router.navigate(['/employee/dashboard']);
         }
+          else if (role === 'HR') {
+          this.router.navigate(['/hr/leaves']);
+        }
         else {
           // EMPLOYEE, RH, ADMIN → page vide (rien affiché)
           this.router.navigate(['/unauthorized']);
