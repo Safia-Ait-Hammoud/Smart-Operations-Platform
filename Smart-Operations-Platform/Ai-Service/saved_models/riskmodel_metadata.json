@@ -1,0 +1,58 @@
+{
+  "model_name": "riskalert_model",
+  "version": "1.0",
+  "trained_at": "2026-04-22T23:06:20.464324",
+  "features": [
+    "experience_level",
+    "productivity_score",
+    "productivity_trend",
+    "tasks_overdue",
+    "hours_ratio",
+    "consecutive_overdue_weeks",
+    "workload_percent",
+    "leave_days_3months",
+    "sick_leave_days_3months"
+  ],
+  "label": "risk_level",
+  "classes": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "hyperparameters": {
+    "objective": "multi:softmax",
+    "colsample_bytree": 0.8,
+    "enable_categorical": false,
+    "eval_metric": "mlogloss",
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "missing": NaN,
+    "n_estimators": 300,
+    "n_jobs": -1,
+    "random_state": 42,
+    "subsample": 0.8,
+    "num_class": 4
+  },
+  "accuracy": 0.984,
+  "f1_macro": 0.986,
+  "precision_macro": 0.9864,
+  "recall_macro": 0.9857,
+  "f1_per_class": {
+    "LOW": 1.0,
+    "MEDIUM": 0.9747,
+    "HIGH": 0.9745,
+    "CRITICAL": 0.995
+  },
+  "feature_importances": {
+    "experience_level": 0.009,
+    "productivity_score": 0.1697,
+    "productivity_trend": 0.0424,
+    "tasks_overdue": 0.1466,
+    "hours_ratio": 0.089,
+    "consecutive_overdue_weeks": 0.0753,
+    "workload_percent": 0.0554,
+    "leave_days_3months": 0.1477,
+    "sick_leave_days_3months": 0.2649
+  }
+}

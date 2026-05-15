@@ -1,0 +1,160 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f4f7fb;
+  padding: 2rem;
+  font-family: Inter, sans-serif;
+  color: #111827;
+}
+
+// ─────────────────────────────
+// PAGE WRAPPER
+// ─────────────────────────────
+.hr-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// ─────────────────────────────
+// TITLE
+// ─────────────────────────────
+h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+// ─────────────────────────────
+// FILTERS
+// ─────────────────────────────
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+
+  button {
+    height: 40px;
+    padding: 0 1rem;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: white;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    transition: .2s ease;
+
+    &:hover {
+      background: #2845c8;
+      color: white;
+      border-color: #2845c8;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// ─────────────────────────────
+// TABLE WRAPPER
+// ─────────────────────────────
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 30px rgba(0,0,0,.04);
+
+  tr {
+    transition: background .15s;
+
+    &:hover td {
+      background: #f9fbff;
+    }
+  }
+
+  th {
+    text-align: left;
+    padding: 1rem 1.2rem;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #6b7280;
+    background: #f8fafc;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  td {
+    padding: 1rem 1.2rem;
+    font-size: .88rem;
+    border-bottom: 1px solid #eef2f7;
+    color: #111827;
+    vertical-align: middle;
+  }
+}
+
+// ─────────────────────────────
+// ACTION BUTTONS
+// ─────────────────────────────
+td button {
+  border: none;
+  border-radius: 8px;
+  padding: .45rem .75rem;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: .4rem;
+  transition: .15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+td button:nth-child(1) {
+  background: #dcfce7;
+  color: #166534;
+
+  &:hover { background: #bbf7d0; }
+}
+
+td button:nth-child(2) {
+  background: #fee2e2;
+  color: #991b1b;
+
+  &:hover { background: #fecaca; }
+}
+
+td button:nth-child(3) {
+  background: #dbeafe;
+  color: #1d4ed8;
+
+  &:hover { background: #bfdbfe; }
+}
+
+// ─────────────────────────────
+// COMPONENT SECTIONS (CALENDAR + ALERTS)
+// ─────────────────────────────
+app-hr-absence-calendar,
+app-hr-risk-alerts {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+// ─────────────────────────────
+// RESPONSIVE
+// ─────────────────────────────
+@media (max-width: 900px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+}

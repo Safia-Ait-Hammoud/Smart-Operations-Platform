@@ -1,0 +1,241 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f4f7fb;
+  padding: 2rem;
+  font-family: Inter, sans-serif;
+  color: #111827;
+}
+
+// ─────────────────────────────
+// PAGE WRAPPER
+// ─────────────────────────────
+.manager-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// ─────────────────────────────
+// HEADER
+// ─────────────────────────────
+.header {
+  background: #2845c8;
+  color: white;
+  border-radius: 20px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    position: relative;
+    z-index: 1;
+  }
+
+  p {
+    margin-top: .4rem;
+    font-size: .9rem;
+    opacity: .8;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ─────────────────────────────
+// FILTERS
+// ─────────────────────────────
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+
+  button {
+    height: 40px;
+    padding: 0 1rem;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: white;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    transition: .2s ease;
+
+    &:hover {
+      background: #2845c8;
+      color: white;
+      border-color: #2845c8;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// ─────────────────────────────
+// TABLE CONTAINER
+// ─────────────────────────────
+.table-container {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,.04);
+}
+
+// ─────────────────────────────
+// TABLE
+// ─────────────────────────────
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead {
+    background: #f8fafc;
+
+    th {
+      text-align: left;
+      padding: 1rem 1.2rem;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: #6b7280;
+      border-bottom: 1px solid #e5e7eb;
+    }
+  }
+
+  tbody {
+    tr {
+      transition: background .15s;
+
+      &:hover {
+        background: #f9fbff;
+      }
+    }
+
+    td {
+      padding: 1rem 1.2rem;
+      font-size: .88rem;
+      border-bottom: 1px solid #eef2f7;
+      color: #111827;
+      vertical-align: middle;
+    }
+  }
+}
+
+// ─────────────────────────────
+// BADGES
+// ─────────────────────────────
+.badge {
+  display: inline-flex;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+// status colors
+.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.approved-hr {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+// ─────────────────────────────
+// ACTION BUTTONS
+// ─────────────────────────────
+button {
+  border: none;
+  border-radius: 8px;
+  padding: .5rem .85rem;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: .4rem;
+  transition: .15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-approve {
+  background: #dcfce7;
+  color: #166534;
+
+  &:hover {
+    background: #bbf7d0;
+  }
+
+  &:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.btn-reject {
+  background: #fee2e2;
+  color: #991b1b;
+
+  &:hover {
+    background: #fecaca;
+  }
+
+  &:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.btn-comment {
+  background: #dbeafe;
+  color: #1d4ed8;
+
+  &:hover {
+    background: #bfdbfe;
+  }
+}
+
+// ─────────────────────────────
+// RESPONSIVE
+// ─────────────────────────────
+@media (max-width: 900px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .header {
+    text-align: left;
+  }
+}

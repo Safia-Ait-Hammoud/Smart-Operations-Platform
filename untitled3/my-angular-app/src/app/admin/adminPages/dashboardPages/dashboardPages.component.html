@@ -1,0 +1,109 @@
+<div class="dashboard-body" *ngIf="!loading">
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <i class="ti ti-users stat-icon color-gray"></i>
+      <span class="stat-num color-gray">{{ stats.totalUsers }}</span>
+      <span class="stat-lbl">Total</span>
+    </div>
+    <div class="stat-card">
+      <i class="ti ti-user-check stat-icon color-green"></i>
+      <span class="stat-num color-green">{{ stats.employees }}</span>
+      <span class="stat-lbl">Employees</span>
+    </div>
+    <div class="stat-card">
+      <i class="ti ti-briefcase stat-icon color-blue"></i>
+      <span class="stat-num color-blue">{{ stats.managers }}</span>
+      <span class="stat-lbl">Managers</span>
+    </div>
+    <div class="stat-card">
+      <i class="ti ti-heart-handshake stat-icon color-teal"></i>
+      <span class="stat-num color-teal">{{ stats.hrUsers }}</span>
+      <span class="stat-lbl">HR</span>
+    </div>
+    <div class="stat-card">
+      <i class="ti ti-shield-check stat-icon color-purple"></i>
+      <span class="stat-num color-purple">{{ stats.admins }}</span>
+      <span class="stat-lbl">Admins</span>
+    </div>
+    <div class="stat-card">
+      <i class="ti ti-building stat-icon color-orange"></i>
+      <span class="stat-num color-orange">{{ stats.departments }}</span>
+      <span class="stat-lbl">Departments</span>
+    </div>
+    <div class="stat-card">
+      <i class="ti ti-star stat-icon color-gray"></i>
+      <span class="stat-num color-gray">{{ stats.skills }}</span>
+      <span class="stat-lbl">Skills</span>
+    </div>
+  </div>
+
+  <!-- Graphiques -->
+  <div class="charts-row">
+
+    <!-- Départements -->
+    <div class="card">
+      <div class="card-title">
+        <i class="ti ti-building"></i> Headcount by department
+      </div>
+
+      <div class="dept-list">
+        <div class="dept-row" *ngFor="let dept of departments">
+          <div class="dept-meta">
+            <span class="dept-name">{{ dept.name }}</span>
+            <div class="dept-right">
+              <span class="dept-count">{{ dept.count }}</span>
+              <span class="dept-pct">{{ deptPct(dept.count) }}</span>
+            </div>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill"
+                 [style.width]="deptBarWidth(dept.count)"
+                 [style.background]="dept.color">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas #deptChart></canvas>
+      </div>
+
+      <div class="legend-row">
+        <span class="legend-item" *ngFor="let dept of departments">
+          <span class="legend-dot" [style.background]="dept.color"></span>
+          {{ dept.name }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="card">
+      <div class="card-title">
+        <i class="ti ti-award"></i> Top skills — {{ stats.skills }} skills
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-pill" *ngFor="let skill of topSkills; let i = index">
+          <span class="skill-name">{{ skill.name }}</span>
+          <span class="skill-badge" [class.top3]="isTopThree(i)" [class.normal]="!isTopThree(i)">
+            {{ skill.count }}
+          </span>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas #skillChart></canvas>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Loading -->
+<div class="state-panel" *ngIf="loading">
+  <div class="spinner"></div>
+  <span>Loading...</span>
+</div>
+é

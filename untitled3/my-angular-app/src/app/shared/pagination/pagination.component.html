@@ -1,0 +1,35 @@
+<div class="pagination" *ngIf="totalPages > 1">
+
+  <button class="pg-btn pg-arrow"
+          [disabled]="currentPage === 1"
+          (click)="prev()">
+    <svg width="16" height="16" fill="none" stroke="currentColor"
+         stroke-width="2" viewBox="0 0 24 24">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </button>
+
+  <ng-container *ngFor="let p of pages">
+    <button *ngIf="isNumber(p)"
+            class="pg-btn"
+            [class.pg-active]="p === currentPage"
+            (click)="goTo(p)">
+      {{ p }}
+    </button>
+    <span *ngIf="!isNumber(p)" class="pg-dots">…</span>
+  </ng-container>
+
+  <button class="pg-btn pg-arrow"
+          [disabled]="currentPage === totalPages"
+          (click)="next()">
+    <svg width="16" height="16" fill="none" stroke="currentColor"
+         stroke-width="2" viewBox="0 0 24 24">
+      <polyline points="9 18 15 12 9 6"/>
+    </svg>
+  </button>
+
+  <span class="pg-info">
+  {{ (currentPage - 1) * pageSize + 1 }}–{{ currentPage * pageSize > totalItems ? totalItems : currentPage * pageSize }} of {{ totalItems }}
+</span>
+
+</div>
