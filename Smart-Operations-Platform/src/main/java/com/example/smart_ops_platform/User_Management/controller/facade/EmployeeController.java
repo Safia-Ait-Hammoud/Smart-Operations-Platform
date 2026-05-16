@@ -115,6 +115,8 @@ public class EmployeeController {
             return ResponseEntity.ok(result);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
     }
+
+
     @GetMapping("manager/{managerId}/team-skills")
     public ResponseEntity<List<SkillDto>> getTeamSkillsByManager(@PathVariable Long managerId) {
         List<Employee> teamMembers = service.findTeamByManagerId(managerId);
@@ -146,4 +148,14 @@ public class EmployeeController {
         Long managerId = service.getManagerId(id);
         return ResponseEntity.ok(managerId);
     }
+    @GetMapping("/manager/{managerId}")
+    public ResponseEntity<List<EmployeeDto>> getManagedEmployees(
+            @PathVariable Long managerId) {
+
+        return ResponseEntity.ok(service.getManagedEmployees(managerId));
+    }
+
+
+
+
 }

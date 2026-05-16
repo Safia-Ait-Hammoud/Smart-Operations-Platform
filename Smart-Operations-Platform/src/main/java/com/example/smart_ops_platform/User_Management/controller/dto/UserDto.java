@@ -15,6 +15,16 @@ public class UserDto {
     private Boolean isActive;
     private LocalDateTime createdAt;
 
+    public Long getEmployeeId() {
+        return employeeId;
+    }
+
+    public void setEmployeeId(Long employeeId) {
+        this.employeeId = employeeId;
+    }
+
+    private Long employeeId;
+
     public Long getId() {
         return id;
     }

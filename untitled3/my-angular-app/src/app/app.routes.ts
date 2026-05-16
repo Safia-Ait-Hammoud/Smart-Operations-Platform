@@ -16,6 +16,7 @@ import {SkillPagesComponent} from './admin/adminPages/skillPages/skillPages.comp
 import {DashboardPagesComponent} from './admin/adminPages/dashboardPages/dashboardPages.component';
 import {UserPagesComponent} from './admin/adminPages/userPages/userPages.component';
 import { LeaveShellComponent } from './leave/pages/leave-shell/leave-shell.component';
+import {ManagerEmployeesComponent} from './manager-employees/manager-employees.component';
 
 export const routes: Routes = [
   { path: 'login',        component: LoginComponent        },
@@ -31,6 +32,7 @@ export const routes: Routes = [
       { path: 'tasks',     component: ManagerTasksComponent     },
       { path: 'kanban', component: ManagerKanbanComponent    },
       { path: 'leaves',  component: LeaveShellComponent},
+      { path: 'employees', component: ManagerEmployeesComponent},
       { path: '',          redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },

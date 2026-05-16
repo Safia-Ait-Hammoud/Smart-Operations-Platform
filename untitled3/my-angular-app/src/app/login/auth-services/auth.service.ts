@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { Employee } from '../../shared/model/employee.model';
 
 export interface UserDto {
   email: string;
@@ -48,6 +49,17 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     return !!localStorage.getItem('user');
+  }
+  getManagedEmployees(): Observable<Employee[]> {
+    const currentUser = this.getCurrentUser();
+
+    if (!currentUser?.employeeId) {
+      throw new Error('Missing employeeId for manager');
+    }
+
+    return this.http.get<Employee[]>(
+      `${environment.apiUrl}/employee/manager/${currentUser.employeeId}`
+    );
   }
 
   logout(): void {

@@ -1,6 +1,7 @@
 package com.example.smart_ops_platform.User_Management.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -27,4 +28,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     List<Employee> findTeamByManagerId(@Param("managerId") Long managerId);
     @Query("SELECT e.manager.id FROM Employee e WHERE e.id = :employeeId")
     Long findManagerIdByEmployeeId(@Param("employeeId") Long employeeId);
+    List<Employee> findByManagerId(Long managerId);
+    Optional<Employee> findByUser_Email(String email);
+    Optional<Employee> findByUserId(Long userId);
 }
