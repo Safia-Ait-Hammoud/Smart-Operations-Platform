@@ -22,4 +22,13 @@ public interface ProductivityScoreService {
     ProductivityScoreDTO update(ProductivityScoreDTO dto);
 
     int deleteById(Long id);
+    ProductivityScoreDTO computeAndSave(Long employeeId,
+                                        LocalDate periodStart,
+                                        LocalDate periodEnd) throws Exception;
+
+    List<ProductivityScoreDTO> getAllByEmployee(Long employeeId);
+
+    ProductivityScoreDTO getLatestByEmployee(Long employeeId);
+
+    List<ProductivityScoreDTO> getAll();
 }

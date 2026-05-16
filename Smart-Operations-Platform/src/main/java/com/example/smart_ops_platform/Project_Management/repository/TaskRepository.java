@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Repository
@@ -36,5 +37,7 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
             @Param("managerId") Long managerId,
             @Param("status") TaskStatus status
     );
+    List<Task> findByAssignedToIdAndDueDateBetween(
+            Long employeeId, LocalDate start, LocalDate end);
 
 }

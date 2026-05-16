@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface ProductivityScoreRepository extends JpaRepository<ProductivityScore, Long> {
@@ -17,5 +18,11 @@ public interface ProductivityScoreRepository extends JpaRepository<ProductivityS
             Employee employee,
             LocalDate start,
             LocalDate end);
+    List<ProductivityScore> findByEmployeeId(Long employeeId);
+
+    Optional<ProductivityScore> findTopByEmployeeIdOrderByPeriodEndDesc(Long employeeId);
+
+    Optional<ProductivityScore> findByEmployeeIdAndPeriodStartAndPeriodEnd(
+            Long employeeId, LocalDate periodStart, LocalDate periodEnd);
 
 }
