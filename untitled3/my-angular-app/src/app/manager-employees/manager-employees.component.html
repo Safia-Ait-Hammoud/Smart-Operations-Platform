@@ -1,0 +1,57 @@
+<div class="employee-container">
+
+  <h2>My Employees</h2>
+
+  <div
+    class="employee-card"
+    *ngFor="let employee of employees">
+
+    <h3>
+      {{ employee.userDto.firstName }}
+      {{ employee.userDto.lastName }}
+    </h3>
+    <span>{{ employee.jobTitle }}</span>
+
+    <div class="score-section">
+
+      <h4>
+        Productivity Score:
+        <span [ngClass]="getPerformanceClass(getScore(employee.id))">
+          {{ getScore(employee.id) ?? 'N/A' }}
+        </span>
+      </h4>
+
+      <p [ngClass]="getPerformanceClass(getScore(employee.id))">
+        {{ getPerformanceLabel(getScore(employee.id)) }}
+      </p>
+
+    </div>
+
+    <!-- DATE RANGE -->
+
+    <div class="date-range">
+
+      <label>Start Date</label>
+
+      <input
+        type="date"
+        [(ngModel)]="dateRanges[employee.id].start">
+
+      <label>End Date</label>
+
+      <input
+        type="date"
+        [(ngModel)]="dateRanges[employee.id].end">
+
+    </div>
+
+    <button
+      (click)="computeEmployeeScore(employee.id)">
+
+      Compute AI Score
+
+    </button>
+
+  </div>
+
+</div>
