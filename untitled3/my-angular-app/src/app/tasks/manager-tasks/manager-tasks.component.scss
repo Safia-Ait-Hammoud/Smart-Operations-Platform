@@ -304,3 +304,176 @@ $transition: 180ms ease;
 .badge-review   { background: #e0e7ff; color: #4338ca; }
 .chip-review    { border-color: #818cf8; .stat-val { color: #4338ca; } }
 .dot-in_review  { background: #818cf8; }
+
+// AI Recommendation
+.recommendation-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  .form-control { flex: 1; }
+}
+
+.btn-ai {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+  &:hover:not(:disabled) { opacity: 0.85; }
+}
+
+.recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rec-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6366f1;
+  margin-bottom: 4px;
+}
+
+.rec-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #fafafa;
+  transition: border-color 0.2s;
+
+  &:hover { border-color: #6366f1; }
+  &.rec-top {
+    border-color: #6366f1;
+    background: #f5f3ff;
+  }
+}
+
+.rec-info {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.rec-rank {
+  font-size: 18px;
+  font-weight: 700;
+  color: #6366f1;
+  min-width: 28px;
+}
+
+.rec-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rec-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111827;
+}
+
+.rec-job {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.rec-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.rec-score {
+  font-size: 11px;
+  background: #ede9fe;
+  color: #5b21b6;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+
+.rec-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.btn-select-rec {
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+
+  &:hover { background: #4f46e5; }
+}
+
+// ADD MODAL sizing
+#addModalRef,
+[tabindex="-1"].modal {
+  .modal-dialog.modal-xl {
+    max-width: 860px;
+  }
+
+  .modal-content {
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-body {
+    overflow-y: auto;
+    flex: 1;
+    padding: 20px 24px;
+  }
+
+  .modal-footer {
+    flex-shrink: 0;  // ← empêche le footer de disparaître
+    border-top: 1px solid #e5e7eb;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: white;
+  }
+}
+
+// Recommendation layout dans le form-row
+.recommendation-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  .form-control { flex: 1; }
+}
+
+// form-row avec 3 éléments — donner plus d'espace
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  .form-group {
+    flex: 1;
+    min-width: 160px;
+  }
+}

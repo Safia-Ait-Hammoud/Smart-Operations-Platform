@@ -244,7 +244,7 @@
      ADD MODAL
 ════════════════════════════════════════════════ -->
 <div class="modal fade" tabindex="-1" #addModalRef>
-  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
 
       <div class="modal-header">
@@ -263,7 +263,7 @@
             <input class="form-control" [(ngModel)]="addForm.title"
                    placeholder="Task title"
                    [class.is-invalid]="submitted && !addForm.title">
-            <div class="invalid-feedback">This field is required.</div>
+            <div class="invalid-feedback">Title is required.</div>
           </div>
           <div class="form-group" style="flex:1">
             <label>Project <span class="req">*</span></label>
@@ -272,68 +272,134 @@
               <option [ngValue]="undefined">-- Select --</option>
               <option *ngFor="let p of projects" [ngValue]="p.id">{{ p.name }}</option>
             </select>
-            <div class="invalid-feedback">This field is required.</div>
+            <div class="invalid-feedback">Project is required.</div>
           </div>
         </div>
 
         <!-- Description -->
         <div class="form-group">
-          <label>Description</label>
+          <label>Description <span class="req">*</span></label>
           <textarea class="form-control" rows="3" [(ngModel)]="addForm.description"
-                    placeholder="Task details…"></textarea>
+                    placeholder="Task details…"
+                    [class.is-invalid]="submitted && !addForm.description"></textarea>
+          <div class="invalid-feedback">Description is required.</div>
         </div>
 
         <!-- Status + Priority + Assigned To -->
         <div class="form-row">
           <div class="form-group">
-            <label>Status</label>
-            <select class="form-control" [(ngModel)]="addForm.status">
+            <label>Status <span class="req">*</span></label>
+            <select class="form-control" [(ngModel)]="addForm.status"
+                    [class.is-invalid]="submitted && !addForm.status">
+              <option value="">-- Select --</option>
               <option *ngFor="let s of statusOptions" [value]="s">{{ s | titlecase }}</option>
             </select>
+            <div class="invalid-feedback">Status is required.</div>
           </div>
+
           <div class="form-group">
-            <label>Priority</label>
-            <select class="form-control" [(ngModel)]="addForm.priority">
+            <label>Priority <span class="req">*</span></label>
+            <select class="form-control" [(ngModel)]="addForm.priority"
+                    [class.is-invalid]="submitted && !addForm.priority">
+              <option value="">-- Select --</option>
               <option *ngFor="let p of priorityOptions" [value]="p">{{ p | titlecase }}</option>
             </select>
+            <div class="invalid-feedback">Priority is required.</div>
           </div>
+
           <div class="form-group">
-            <label>Assigned To</label>
-            <select class="form-control" [(ngModel)]="addForm.assignedToId">
-              <option [ngValue]="null">-- Unassigned --</option>
-              <option *ngFor="let e of employees" [ngValue]="e.id">
-                {{ e.userDto.firstName }} {{ e.userDto.lastName }}
-              </option>
-            </select>
+            <label>Assigned To <span class="req">*</span></label>
+            <div class="recommendation-bar">
+              <select class="form-control" [(ngModel)]="addForm.assignedToId"
+                      [class.is-invalid]="submitted && !addForm.assignedToId">
+                <option [ngValue]="null">-- Unassigned --</option>
+                <option *ngFor="let e of employees" [ngValue]="e.id">
+                  {{ e.userDto.firstName }} {{ e.userDto.lastName }}
+                </option>
+              </select>
+              <button type="button" class="btn-ai"
+                      (click)="getAIRecommendations()"
+                      [disabled]="loadingRecommendations">
+                <span *ngIf="!loadingRecommendations">AI Suggest</span>
+                <span *ngIf="loadingRecommendations">Loading…</span>
+              </button>
+            </div>
+            <div class="invalid-feedback" *ngIf="submitted && !addForm.assignedToId">
+              Please assign this task to an employee.
+            </div>
+            <div class="alert alert-warning mt-2" *ngIf="recommendationError">
+              {{ recommendationError }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendations en dehors du form-row -->
+        <div class="recommendations-list mt-2"
+             *ngIf="showRecommendations && recommendations.length > 0">
+          <p class="rec-title">Top {{ recommendations.length }} AI Recommendations :</p>
+          <div class="rec-card"
+               *ngFor="let rec of recommendations; let i = index"
+               [class.rec-top]="i === 0">
+
+            <div class="rec-info">
+              <div class="rec-rank">#{{ i + 1 }}</div>
+              <div class="rec-details">
+                <span class="rec-name">{{ rec.fullName }}</span>
+                <span class="rec-job">{{ rec.jobTitle }} · {{ rec.experienceLevel }}</span>
+                <div class="rec-scores">
+                  <span class="rec-score">{{ (rec.confidenceScore * 100).toFixed(0) }}% confidence</span>
+                  <span class="rec-score">{{ (rec.skillSimilarity * 100).toFixed(0) }}% skill match</span>
+                  <span class="rec-score">{{ rec.currentWorkload }}% workload</span>
+                  <span class="rec-score">{{ (rec.onTimeRate * 100).toFixed(0) }}% on-time</span>
+                </div>
+                <div class="rec-skills"
+                     *ngIf="rec.matchingSkills && rec.matchingSkills.length > 0">
+          <span class="skill-chip"
+                *ngFor="let s of rec.matchingSkills">{{ s }}</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-select-rec"
+                    (click)="selectRecommendedEmployee(rec)">
+              Select
+            </button>
           </div>
         </div>
 
         <!-- Due Date + Hours -->
         <div class="form-row">
           <div class="form-group">
-            <label>Due Date</label>
-            <input class="form-control" type="date" [(ngModel)]="addForm.dueDate">
+            <label>Due Date <span class="req">*</span></label>
+            <input class="form-control" type="date" [(ngModel)]="addForm.dueDate"
+                   [class.is-invalid]="submitted && !addForm.dueDate">
+            <div class="invalid-feedback">Due date is required.</div>
           </div>
           <div class="form-group">
-            <label>Estimated Hours</label>
-            <input class="form-control" type="number" min="0"
-                   [(ngModel)]="addForm.estimatedHours" placeholder="e.g. 8">
+            <label>Estimated Hours <span class="req">*</span></label>
+            <input class="form-control" type="number" min="1"
+                   [(ngModel)]="addForm.estimatedHours" placeholder="e.g. 8"
+                   [class.is-invalid]="submitted && !addForm.estimatedHours">
+            <div class="invalid-feedback">Estimated hours is required.</div>
           </div>
         </div>
 
         <!-- Required Skills -->
         <div class="form-group">
-          <label>Required Skills</label>
-
+          <label>Required Skills <span class="req">*</span></label>
           <div class="skills-tags mb-2" *ngIf="addForm.requiredSkills?.length > 0">
-            <span class="skill-tag" *ngFor="let s of addForm.requiredSkills; let i = index">
-              {{ s.name }}
-              <button type="button" class="skill-tag-remove" (click)="removeSkill(addForm, i)">×</button>
-            </span>
+    <span class="skill-tag" *ngFor="let s of addForm.requiredSkills; let i = index">
+      {{ s.name }}
+      <button type="button" class="skill-tag-remove" (click)="removeSkill(addForm, i)">×</button>
+    </span>
           </div>
           <p *ngIf="!addForm.requiredSkills || addForm.requiredSkills.length === 0"
-             class="text-muted small mb-2">No skills selected.</p>
-
+             class="text-muted small mb-2"
+             [class.text-danger]="submitted && (!addForm.requiredSkills || addForm.requiredSkills.length === 0)">
+            {{ submitted && (!addForm.requiredSkills || addForm.requiredSkills.length === 0)
+            ? 'At least one skill is required.'
+            : 'No skills selected.' }}
+          </p>
           <div class="skill-input-row">
             <select class="form-control" [(ngModel)]="selectedCategory"
                     (change)="selectedSkillId = null" name="addSkillCategory">
@@ -353,8 +419,7 @@
           </div>
         </div>
 
-      </div>
-
+</div>
       <div class="modal-footer">
         <button class="btn-secondary" data-bs-dismiss="modal" (click)="resetAddForm()">Cancel</button>
         <button class="btn-primary" (click)="createTask()" [disabled]="saving">
@@ -363,9 +428,9 @@
         </button>
       </div>
 
-    </div>
-  </div>
-</div>
+    </div> <!-- fin modal-content -->
+  </div>   <!-- fin modal-dialog -->
+</div>     <!-- fin modal -->
 
 
 <!-- ══════════════════════════════════════════════

@@ -11,6 +11,7 @@ import { TaskStateService } from '../tasks-services/task-state.service';
 
 import { SkillService } from '../../shared/service/skill.service';
 import {EmployeeDto} from '../../shared/model/EmployeeDto';
+import { RecommendationService, EmployeeRecommendation } from '../tasks-services/recommendation.service';
 declare const bootstrap: any;
 
 @Component({
@@ -53,6 +54,11 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
   filterPriority = '';
   filterProject  = '';
 
+  recommendations: EmployeeRecommendation[] = [];
+  loadingRecommendations = false;
+  recommendationError = '';
+  showRecommendations = false;
+
   addForm:  any = this.emptyForm();
   editForm: any = this.emptyForm();
 
@@ -67,6 +73,7 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
     private authService: AuthService,
     private taskState      : TaskStateService,
     private skillService: SkillService,
+    private recommendationService: RecommendationService,
     private router: Router
   ) {}
 
@@ -221,7 +228,19 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
 
   createTask(): void {
     this.submitted = true;
-    if (!this.addForm.title || !this.addForm.projectId) return;
+
+    // Validation complète
+    if (!this.addForm.title ||
+      !this.addForm.projectId ||
+      !this.addForm.description ||
+      !this.addForm.status ||
+      !this.addForm.priority ||
+      !this.addForm.assignedToId ||
+      !this.addForm.dueDate ||
+      !this.addForm.estimatedHours ||
+      !this.addForm.requiredSkills || this.addForm.requiredSkills.length === 0) {
+      return;
+    }
 
     this.saving      = true;
     this.saveError   = '';
@@ -230,7 +249,7 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
     const payload = {
       ...this.addForm,
       projectId:      Number(this.addForm.projectId),
-      assignedToId:   this.addForm.assignedToId ? Number(this.addForm.assignedToId) : null,
+      assignedToId:   Number(this.addForm.assignedToId),
       requiredSkills: this.addForm.requiredSkills ?? []
     };
 
@@ -255,6 +274,9 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
     this.submitted    = false;
     this.saveSuccess  = false;
     this.saveError    = '';
+    this.recommendations = [];
+    this.showRecommendations = false;
+    this.recommendationError = '';
   }
 
   /* ── Edit ── */
@@ -347,5 +369,50 @@ export class ManagerTasksComponent implements OnInit, AfterViewInit {
       estimatedHours: undefined, dueDate: '',
       requiredSkills: []
     };
+  }
+
+  getAIRecommendations(): void {
+    // Vérification : dueDate et requiredSkills obligatoires
+    if (!this.addForm.dueDate) {
+      this.recommendationError = 'Please set a due date before getting recommendations.';
+      return;
+    }
+    if (!this.addForm.requiredSkills || this.addForm.requiredSkills.length === 0) {
+      this.recommendationError = 'Please add at least one required skill before getting recommendations.';
+      return;
+    }
+
+    this.loadingRecommendations = true;
+    this.recommendationError = '';
+    this.showRecommendations = false;
+
+    const request = {
+      title: this.addForm.title || 'Task',
+      requiredSkills: this.addForm.requiredSkills.map((s: any) => s.name),
+      dueDate: this.addForm.dueDate,
+      estimatedHours: this.addForm.estimatedHours || 8,
+      priority: this.addForm.priority || 'MEDIUM'
+    };
+
+    this.recommendationService.getRecommendations(request).subscribe({
+      next: (data) => {
+        this.recommendations = data;
+        this.showRecommendations = true;
+        this.loadingRecommendations = false;
+        if (data.length === 0) {
+          this.recommendationError = 'No recommendations found for these skills.';
+        }
+      },
+      error: () => {
+        this.loadingRecommendations = false;
+        this.recommendationError = 'Failed to get recommendations. Try again.';
+      }
+    });
+  }
+
+  selectRecommendedEmployee(rec: EmployeeRecommendation): void {
+    this.addForm.assignedToId = rec.employeeId;
+    this.showRecommendations = false;
+    this.recommendations = [];
   }
 }
