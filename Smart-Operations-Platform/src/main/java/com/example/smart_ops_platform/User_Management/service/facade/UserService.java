@@ -1,7 +1,10 @@
 package com.example.smart_ops_platform.User_Management.service.facade;
 
-import com.example.smart_ops_platform.User_Management.bean.User;
 import java.util.List;
+import java.util.Optional;
+
+import com.example.smart_ops_platform.User_Management.bean.User;
+import com.example.smart_ops_platform.auth.dto.RegisterRequest;
 
 public interface UserService {
     List<User> findAll();
@@ -14,5 +17,7 @@ public interface UserService {
 
     int deleteById(Long id);
 
-    User findByEmail(String email);
+    Optional<User> findByEmail(String email);
+
+    User register(RegisterRequest request);
 }

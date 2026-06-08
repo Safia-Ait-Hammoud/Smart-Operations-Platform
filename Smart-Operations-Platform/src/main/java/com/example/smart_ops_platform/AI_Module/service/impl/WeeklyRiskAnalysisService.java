@@ -1,13 +1,18 @@
-import com.example.smart_ops_platform.AI_Module.bean.RiskAlert;
-import com.example.smart_ops_platform.AI_Module.controller.dto.RiskAlertDTO;
-import com.example.smart_ops_platform.User_Management.bean.Employee;
-import com.example.smart_ops_platform.User_Management.repository.EmployeeRepository;
-import com.example.smart_ops_platform.AI_Module.service.facade.RiskAlertService;
+package com.example.smart_ops_platform.AI_Module.service.impl;
+
 import java.time.LocalDateTime;
 import java.util.List;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+
 import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
+
+import com.example.smart_ops_platform.AI_Module.bean.RiskAlert;
+import com.example.smart_ops_platform.AI_Module.controller.dto.RiskAlertDTO;
+import com.example.smart_ops_platform.AI_Module.service.facade.RiskAlertService;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
+import com.example.smart_ops_platform.User_Management.repository.EmployeeRepository;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor

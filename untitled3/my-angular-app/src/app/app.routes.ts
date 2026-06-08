@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './login/login.component';
-import {managerGuard, employeeGuard, adminGuard, hrGuard} from './login/auth-services/auth.guard';
+import {authGuard} from './login/auth-services/auth.guard';
+import {roleGuard} from './login/auth-services/role.guard';
 import { ManagerDashboardComponent } from './manager/manager-dashboard/manager-dashboard.component';
 import { ManagerProjectsComponent } from './projects/manager-projects/manager-projects.component';
 import { ProjectsComponent } from './projects/employee-projects/employee-projects.component';
@@ -24,7 +25,7 @@ export const routes: Routes = [
   // Manager protected routes
   {
     path: 'manager',
-    canActivate: [managerGuard],
+    canActivate: [roleGuard(['MANAGER'])],
     children: [
       { path: 'dashboard', component: ManagerDashboardComponent },
       { path: 'projects',  component: ManagerProjectsComponent  },
@@ -38,7 +39,7 @@ export const routes: Routes = [
   // Employee protected routes
   {
     path: 'employee',
-    canActivate: [employeeGuard],
+    canActivate: [roleGuard(['EMPLOYEE'])],
     children: [
       { path: 'dashboard', component: DashboardComponent },
       { path: 'projects',  component: ProjectsComponent  },
@@ -50,7 +51,7 @@ export const routes: Routes = [
   {
     path: 'admin',
     component: AdminComponent,
-    canActivate: [adminGuard],
+    canActivate: [roleGuard(['ADMIN'])],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       {path: 'dashboard', component: DashboardPagesComponent},
@@ -63,7 +64,7 @@ export const routes: Routes = [
   },
   {
     path: 'hr',
-    canActivate: [hrGuard],
+    canActivate: [roleGuard(['HR'])],
     children: [
       { path: 'leaves',  component: LeaveShellComponent },
       { path: '',          redirectTo: 'leaves', pathMatch: 'full' }
