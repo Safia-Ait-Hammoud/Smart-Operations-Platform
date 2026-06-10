@@ -11,7 +11,7 @@ public interface LeaveRequestService {
     LeaveRequestDto create(LeaveRequestDto dto);
 
     LeaveRequestDto update(LeaveRequestDto dto);
-
+    void deleteByUser(Long userId);
     int deleteById(Long id);
     List<LeaveRequestDto> findByEmployeeId(Long employeeId);
     List<LeaveRequestDto> getLeavesByManager(Long managerId);

@@ -1,19 +1,20 @@
 package com.example.smart_ops_platform.AI_Module.service.impl;
 
-import com.example.smart_ops_platform.AI_Module.bean.RiskAlert;
-import com.example.smart_ops_platform.AI_Module.controller.converter.RiskAlertConverter;
-import com.example.smart_ops_platform.AI_Module.controller.dto.RiskAlertDTO;
-import com.example.smart_ops_platform.User_Management.bean.Employee;
-import com.example.smart_ops_platform.AI_Module.repository.RiskAlertRepository;
-import com.example.smart_ops_platform.AI_Module.service.facade.RiskAlertService;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import com.example.smart_ops_platform.AI_Module.bean.RiskAlert;
+import com.example.smart_ops_platform.AI_Module.controller.converter.RiskAlertConverter;
+import com.example.smart_ops_platform.AI_Module.controller.dto.RiskAlertDTO;
+import com.example.smart_ops_platform.AI_Module.repository.RiskAlertRepository;
+import com.example.smart_ops_platform.AI_Module.service.facade.RiskAlertService;
+import com.example.smart_ops_platform.User_Management.bean.Employee;
 
 @Service
 public class RiskAlertServiceImpl implements RiskAlertService {
@@ -44,8 +45,10 @@ public class RiskAlertServiceImpl implements RiskAlertService {
     }
 
     @Override
-    public List<RiskAlert> findAllUnresolved() {
-        return repository.findByIsResolvedFalse();
+    public List<RiskAlertDTO> findAllUnresolved() {
+        return repository.findByIsResolvedFalse().stream()
+                .map(converter::toDto)
+                .collect(Collectors.toList());
     }
 
     @Override

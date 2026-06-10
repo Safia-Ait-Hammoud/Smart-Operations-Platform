@@ -162,4 +162,11 @@ public class Employee {
     public void setManager(Employee manager) {
         this.manager = manager;
     }
+    public List<Task> getTasks() {
+        return tasks;
+    }
+
+    public void setTasks(List<Task> tasks) {
+        this.tasks = tasks;
+    }
 }

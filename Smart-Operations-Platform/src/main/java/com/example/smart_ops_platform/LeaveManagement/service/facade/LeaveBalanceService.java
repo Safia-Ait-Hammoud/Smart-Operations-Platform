@@ -13,4 +13,5 @@ public interface LeaveBalanceService {
     LeaveBalanceDto update(LeaveBalanceDto dto);
 
     int deleteById(Long id);
+    void deleteByUser(Long userId);
 }

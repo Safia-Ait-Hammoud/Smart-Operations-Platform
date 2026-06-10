@@ -31,4 +31,5 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     List<Employee> findByManagerId(Long managerId);
     Optional<Employee> findByUser_Email(String email);
     Optional<Employee> findByUserId(Long userId);
+
 }

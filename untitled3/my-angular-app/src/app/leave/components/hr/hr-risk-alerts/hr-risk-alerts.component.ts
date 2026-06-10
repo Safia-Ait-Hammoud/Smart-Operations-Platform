@@ -26,6 +26,11 @@ export class HrRiskAlertsComponent implements OnInit {
   }
 
   resolve(id: number) {
-    this.service.resolve(id).subscribe(() => this.loadAlerts());
+    this.service.resolve(id).subscribe({
+      next: () => {
+        this.alerts = this.alerts.filter(alert => alert.id !== id);
+      },
+      error: err => console.error(err)
+    });
   }
 }

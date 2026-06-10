@@ -1,5 +1,19 @@
 package com.example.smart_ops_platform.AI_Module.controller.facade;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.example.smart_ops_platform.AI_Module.bean.RiskAlert;
 import com.example.smart_ops_platform.AI_Module.controller.converter.RiskAlertConverter;
 import com.example.smart_ops_platform.AI_Module.controller.dto.RiskAlertDTO;
@@ -7,12 +21,6 @@ import com.example.smart_ops_platform.AI_Module.repository.RiskAlertRepository;
 import com.example.smart_ops_platform.AI_Module.service.facade.RiskAlertService;
 import com.example.smart_ops_platform.User_Management.bean.Employee;
 import com.example.smart_ops_platform.User_Management.repository.EmployeeRepository;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/risk-alerts")
@@ -35,7 +43,7 @@ public class RiskAlertController {
 
     @GetMapping
     public ResponseEntity<List<RiskAlertDTO>> getAll() {
-        List<RiskAlertDTO> alerts = service.findAll();
+        List<RiskAlertDTO> alerts = service.findAllUnresolved();
         if (alerts.isEmpty())
             return ResponseEntity.noContent().build();
         return ResponseEntity.ok(alerts);

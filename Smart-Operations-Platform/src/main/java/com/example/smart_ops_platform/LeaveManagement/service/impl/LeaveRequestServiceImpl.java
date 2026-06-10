@@ -4,6 +4,8 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.example.smart_ops_platform.User_Management.bean.User;
+import com.example.smart_ops_platform.User_Management.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +29,8 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
     private LeaveBalanceRepository balanceRepo;
     @Autowired
     private EmployeeRepository employeeRepository;
+    @Autowired
+    private UserRepository userRepository;
 
     @Override
     public List<LeaveRequestDto> findAll() {
@@ -60,6 +64,19 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
 
         // 5. Convert to DTO
         return LeaveRequestConverter.toDto(saved);
+    }
+    @Override
+    @Transactional
+    public void deleteByUser(Long userId) {
+
+        Employee employee = employeeRepository
+                .findByUserId(userId)
+                .orElse(null);
+
+        if (employee != null) {
+            leaveRequestRepository.deleteByEmployee(employee);
+            leaveRequestRepository.deleteByManager(employee);
+        }
     }
 
     @Override
