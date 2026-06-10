@@ -16,6 +16,7 @@ export class HrAbsenceCalendarComponent implements OnInit {
   calendarOptions: CalendarOptions = {
   plugins: [dayGridPlugin, interactionPlugin], // ⭐ REQUIRED
   initialView: 'dayGridMonth',
+    initialDate: '2025-07-01',
   height: 'auto',
   events: []   // start empty to avoid crash
 };
