@@ -1,0 +1,125 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f4f7fb;
+  padding: 2rem;
+  font-family: Inter, sans-serif;
+  color: #111827;
+}
+
+// ─────────────────────────────
+// PAGE WRAPPER
+// ─────────────────────────────
+.calendar-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// ─────────────────────────────
+// TITLE
+// ─────────────────────────────
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+// ─────────────────────────────
+// CALENDAR CONTAINER
+// ─────────────────────────────
+full-calendar {
+  display: block;
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 30px rgba(0,0,0,.04);
+}
+
+// ─────────────────────────────
+// FULLCALENDAR CUSTOMIZATION
+// ─────────────────────────────
+::ng-deep .fc {
+  font-family: Inter, sans-serif;
+  background: transparent;
+}
+
+// Toolbar
+::ng-deep .fc-toolbar {
+  margin-bottom: 1rem;
+}
+
+::ng-deep .fc-toolbar-title {
+  font-size: 1.3rem !important;
+  font-weight: 800;
+  color: #111827;
+}
+
+// Buttons
+::ng-deep .fc-button {
+  background: #2845c8 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+  padding: .45rem .9rem !important;
+  box-shadow: none !important;
+}
+
+::ng-deep .fc-button:hover {
+  background: #1d36aa !important;
+}
+
+::ng-deep .fc-button:disabled {
+  opacity: .5 !important;
+}
+
+// Day grid
+::ng-deep .fc-daygrid-day-number {
+  color: #111827;
+  font-weight: 600;
+}
+
+::ng-deep .fc-col-header-cell {
+  background: #f8fafc;
+  padding: .5rem 0;
+  font-weight: 700;
+  font-size: .8rem;
+  color: #6b7280;
+}
+
+// Events
+::ng-deep .fc-event {
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 2px 5px;
+  font-size: .72rem;
+  font-weight: 600;
+  background: #2845c8;
+  color: white;
+}
+
+// Today highlight
+::ng-deep .fc-day-today {
+  background: rgba(40, 69, 200, 0.06) !important;
+}
+
+// ─────────────────────────────
+// RESPONSIVE
+// ─────────────────────────────
+@media (max-width: 900px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  full-calendar {
+    padding: 1rem;
+  }
+
+  ::ng-deep .fc-toolbar {
+    flex-direction: column;
+    gap: .5rem;
+  }
+}

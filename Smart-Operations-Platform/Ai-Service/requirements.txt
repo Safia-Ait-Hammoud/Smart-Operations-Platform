@@ -1,0 +1,47 @@
+# ── API ──────────────────────────────────
+fastapi==0.115.0
+uvicorn==0.30.6
+pydantic==2.8.2
+
+# ── Machine Learning ─────────────────────
+scikit-learn==1.5.1
+xgboost==2.1.1
+joblib==1.4.2
+
+# ── NLP (Sentence-BERT) ──────────────────
+sentence-transformers==3.0.1
+torch==2.4.0
+
+# ── Data ─────────────────────────────────
+numpy==1.26.4
+pandas==2.2.2
+
+# ── Dev / Tests ──────────────────────────
+pytest==8.3.2
+httpx==0.27.2
+jupyter
+
+# ══════════════════════════════════════════════════════════════
+#
+#  INSTALLATION STANDARD (pip) :
+#     pip install -r requirements.txt
+#
+#   SI ERREUR torch/fbgemm.dll SUR WINDOWS → utilise Conda :
+#
+#     1. Ouvre "Anaconda Prompt" (menu Démarrer)
+#
+#     2. conda create -n smart_ops python=3.11 -y
+#        conda activate smart_ops
+#
+#     3. conda install pytorch==2.4.0 torchvision torchaudio cpuonly -c pytorch -y
+#
+#     4. pip install -r requirements.txt  (sans torch, déjà installé)
+#
+#     5. Dans VS Code :
+#        Ctrl+Shift+P → "Python: Select Interpreter" → smart_ops
+#        Ctrl+Shift+P → "Terminal: Select Default Profile" → Command Prompt
+#
+#     6. conda activate smart_ops
+#        uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+#
+# ══════════════════════════════════════════════════════════════

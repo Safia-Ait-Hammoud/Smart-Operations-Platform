@@ -1,0 +1,215 @@
+<!-- ════════════════════════════════════════
+     KANBAN BOARD  –  nouveau style teal
+     ════════════════════════════════════════ -->
+<div class="page-shell">
+
+  <!-- ── Header ── -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Kanban Board</h1>
+      <p class="page-sub">Task statuses update automatically from the Tasks page</p>
+    </div>
+
+    <div class="header-actions">
+      <select
+        class="filter-select"
+        [(ngModel)]="selectedProjId"
+        (ngModelChange)="onProjectChange()"
+      >
+        <option value="">All Projects</option>
+        <option *ngFor="let p of projects" [value]="p.id">{{ p.name }}</option>
+      </select>
+
+      <button class="btn-secondary" (click)="forceRefresh()">Refresh</button>
+    </div>
+  </div>
+
+  <!-- ── Loading ── -->
+  <div *ngIf="loading" class="state-panel">
+    <div class="spinner"></div>
+    <span>Loading tasks…</span>
+  </div>
+
+  <!-- ── Error ── -->
+  <div *ngIf="!loading && error" class="state-panel error">
+    <span>Unable to load tasks.</span>
+    <button class="retry-btn" (click)="forceRefresh()">Retry</button>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       BOARD
+       ════════════════════════════════════════ -->
+  <div *ngIf="!loading && !error" class="kanban-board">
+
+    <div
+      *ngFor="let col of columns; trackBy: trackByStatus"
+      class="kanban-col"
+      [attr.data-status]="col.status"
+    >
+      <!-- Column header coloré -->
+      <div class="col-header">
+        <span class="col-label">{{ col.label }}</span>
+        <span class="col-count">{{ col.tasks.length }}</span>
+      </div>
+
+      <!-- Zone cartes -->
+      <div class="col-cards">
+
+        <!-- Empty state -->
+        <div *ngIf="col.tasks.length === 0" class="col-empty">No tasks</div>
+
+        <!-- ── Task Cards ── -->
+        <div
+          *ngFor="let task of col.tasks; trackBy: trackById"
+          class="task-card"
+          [class.card-overdue]="isOverdue(task)"
+          (click)="openDetail(task)"
+        >
+          <!-- Title + badges -->
+          <div class="card-header">
+            <div class="card-title-row">
+              <p class="card-title">{{ task.title }}</p>
+              <div class="card-badges">
+                <span class="badge {{ priorityClass(task.priority) }}">{{ task.priority }}</span>
+              </div>
+            </div>
+            <p class="card-description">{{ projectName(task.projectId) }}</p>
+          </div>
+
+          <!-- Description -->
+          <p *ngIf="task.description" class="card-description">
+            {{ truncate(task.description, 80) }}
+          </p>
+
+          <!-- Info rows -->
+          <div class="card-info">
+            <div class="info-row" *ngIf="task.dueDate">
+              <span [class.overdue-text]="isOverdue(task)">
+                Due: {{ task.dueDate | date:'MM/dd/yyyy' }}
+              </span>
+            </div>
+            <div class="info-row" *ngIf="task.estimatedHours">
+              <span>Est. {{ task.estimatedHours }} h</span>
+            </div>
+          </div>
+
+          <!-- Avatar rond -->
+          <div class="card-avatar">
+            {{ assigneeInitials(task) }}
+          </div>
+
+          <!-- Skills -->
+          <div *ngIf="task.requiredSkills && task.requiredSkills.length > 0" class="card-skills">
+            <span *ngFor="let s of task.requiredSkills | slice:0:3" class="skill-chip">
+              {{ s.name }}
+            </span>
+            <span *ngIf="task.requiredSkills.length > 3" class="skill-chip skill-more">
+              +{{ task.requiredSkills.length - 3 }}
+            </span>
+          </div>
+
+          <!-- Actions -->
+          <div class="card-actions">
+            <button
+              class="btn-action btn-detail"
+              (click)="openDetail(task); $event.stopPropagation()"
+            >Details</button>
+          </div>
+
+        </div>
+        <!-- /task card -->
+
+      </div>
+      <!-- /col-cards -->
+
+    </div>
+    <!-- /col -->
+  </div>
+  <!-- /board -->
+
+</div>
+<!-- /page-shell -->
+
+
+<!-- ════════════════════════════════════════
+     DETAIL MODAL  –  read-only
+     ════════════════════════════════════════ -->
+<div class="modal fade" #detailModalRef tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" *ngIf="selectedTask">
+
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="badge {{ statusBadgeClass(selectedTask.status) }}">{{ selectedTask.status }}</span>
+          <span class="badge {{ priorityClass(selectedTask.priority) }}">{{ selectedTask.priority }}</span>
+          <h5 class="modal-title">{{ selectedTask.title }}</h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="detail-section">
+          <p class="detail-section-title">Description</p>
+          <p class="detail-text">{{ selectedTask.description || 'No description provided.' }}</p>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Project</span>
+            <span class="detail-value">{{ projectName(selectedTask.projectId) }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Assigned To</span>
+            <span class="detail-value">{{ assigneeName(selectedTask) }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Status</span>
+            <span class="badge {{ statusBadgeClass(selectedTask.status) }}">{{ selectedTask.status }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Priority</span>
+            <span class="badge {{ priorityClass(selectedTask.priority) }}">{{ selectedTask.priority }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Due Date</span>
+            <span class="detail-value" [class.overdue-text]="isOverdue(selectedTask)">
+              {{ selectedTask.dueDate ? (selectedTask.dueDate | date:'MMM dd, yyyy') : '—' }}
+            </span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Estimated Hours</span>
+            <span class="detail-value">{{ selectedTask.estimatedHours ?? '—' }} h</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Actual Hours</span>
+            <span class="detail-value">{{ selectedTask.actualHours ?? '—' }} h</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Created</span>
+            <span class="detail-value">{{ selectedTask.createdAt | date:'MMM dd, yyyy' }}</span>
+          </div>
+        </div>
+
+        <div
+          class="detail-section"
+          *ngIf="selectedTask.requiredSkills && selectedTask.requiredSkills.length > 0"
+          style="margin-top:1rem"
+        >
+          <p class="detail-section-title">Required Skills</p>
+          <div class="skills-row">
+            <span *ngFor="let s of selectedTask.requiredSkills" class="skill-chip lg">
+              {{ s.name }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,140 @@
+:host {
+  display: block;
+}
+
+// ─────────────────────────────
+// OVERLAY
+// ─────────────────────────────
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn .15s ease;
+}
+
+// ─────────────────────────────
+// MODAL CARD
+// ─────────────────────────────
+.popup {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: 18px;
+  padding: 1.8rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  transform: translateY(0);
+  animation: pop .18s ease;
+
+  h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -.02em;
+  }
+}
+
+// ─────────────────────────────
+// TEXTAREA
+// ─────────────────────────────
+textarea {
+  width: 100%;
+  min-height: 120px;
+  resize: none;
+  padding: .9rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #e5e7eb;
+  font-size: .9rem;
+  font-family: inherit;
+  color: #111827;
+  background: #f8fafc;
+  outline: none;
+  transition: .2s ease;
+
+  &::placeholder {
+    color: #9ca3af;
+  }
+
+  &:focus {
+    border-color: #2845c8;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(40, 69, 200, 0.15);
+  }
+}
+
+// ─────────────────────────────
+// ACTION BUTTONS
+// ─────────────────────────────
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .7rem;
+  margin-top: 1.2rem;
+
+  button {
+    height: 40px;
+    padding: 0 1rem;
+    border-radius: 10px;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: .15s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  button:first-child {
+    background: #2845c8;
+    color: white;
+
+    &:hover {
+      background: #1d36aa;
+    }
+  }
+
+  button:last-child {
+    background: #f3f4f6;
+    color: #374151;
+
+    &:hover {
+      background: #e5e7eb;
+    }
+  }
+}
+
+// ─────────────────────────────
+// ANIMATIONS
+// ─────────────────────────────
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ─────────────────────────────
+// RESPONSIVE
+// ─────────────────────────────
+@media (max-width: 500px) {
+  .popup {
+    margin: 1rem;
+    width: calc(100% - 2rem);
+  }
+}

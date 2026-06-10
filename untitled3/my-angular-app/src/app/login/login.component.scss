@@ -1,0 +1,335 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+
+// ─── Layout ──────────────────────────────────────────────────────
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ─── Hero ────────────────────────────────────────────────────────
+.hero {
+  background: #2845c8;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 3rem;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__logo-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  &__logo-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    opacity: .7;
+  }
+
+  &__logo-sub {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  &__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 13px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    margin-bottom: 1.25rem;
+    width: fit-content;
+  }
+
+  &__badge-dot {
+    width: 6px;
+    height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &__headline {
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -.03em;
+    margin-bottom: 1rem;
+    max-width: 380px;
+  }
+
+  &__description {
+    font-size: .875rem;
+    line-height: 1.7;
+    opacity: .75;
+    max-width: 360px;
+    margin-bottom: 2rem;
+  }
+
+  &__stats {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__footer {
+    font-size: .7rem;
+    opacity: .4;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ─── Stat cards ──────────────────────────────────────────────────
+.stat {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: .75rem 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  &__value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+
+  &__label {
+    font-size: .7rem;
+    font-weight: 500;
+    opacity: .6;
+  }
+}
+
+// ─── Sign-in panel ───────────────────────────────────────────────
+.signin-panel {
+  background: #f8f9fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+}
+
+.signin-card {
+  background: #fff;
+  border: 1px solid #e2e5ed;
+  border-radius: 16px;
+  padding: 2.25rem;
+  width: 100%;
+  max-width: 380px;
+
+  &__header {
+    margin-bottom: 1.75rem;
+  }
+
+  &__eyebrow {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: #2845c8;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+  }
+
+  &__title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -.03em;
+    margin-bottom: .35rem;
+  }
+
+  &__subtitle {
+    font-size: .8rem;
+    color: #6b7280;
+    line-height: 1.55;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__divider {
+    height: 1px;
+    background: #e2e5ed;
+    margin: 1.5rem 0 1.25rem;
+  }
+
+  &__footer-link {
+    font-size: .75rem;
+    color: #9ca3af;
+    text-align: center;
+
+    a {
+      color: #2845c8;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover { text-decoration: underline; }
+    }
+  }
+}
+
+// ─── Fields ──────────────────────────────────────────────────────
+.field {
+  margin-bottom: 1rem;
+
+  &__label {
+    display: block;
+    font-size: .75rem;
+    font-weight: 600;
+    color: #374151;
+    letter-spacing: .02em;
+    margin-bottom: .4rem;
+  }
+
+  &__input {
+    width: 100%;
+    height: 42px;
+    padding: 0 13px;
+    font-size: .875rem;
+    font-family: inherit;
+    color: #111827;
+    background: #f8f9fc;
+    border: 1.5px solid #e2e5ed;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+
+    &::placeholder { color: #b0b7c3; }
+    &:hover { border-color: #c5cad6; }
+    &:focus {
+      border-color: #2845c8;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(40, 69, 200, .1);
+    }
+  }
+}
+
+// ─── Button ──────────────────────────────────────────────────────
+.btn-primary {
+  width: 100%;
+  height: 44px;
+  background: #2845c8;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: .02em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 1.25rem;
+  transition: background .15s, transform .1s, opacity .15s;
+
+  &__arrow { opacity: .7; font-size: .8rem; }
+
+  &:hover:not(:disabled) { background: #1e36a8; }
+  &:active:not(:disabled) { transform: scale(0.99); }
+
+  &:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+  }
+
+  &--loading { pointer-events: none; }
+
+  &__spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─── Form message ────────────────────────────────────────────────
+.form-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: .8rem;
+  font-weight: 500;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  margin-top: 1rem;
+  line-height: 1.5;
+
+  &__icon {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  &--error  { color: #9b1c1c; background: #fef2f2; border-color: #fecaca; }
+  &--success { color: #065f46; background: #ecfdf5; border-color: #a7f3d0; }
+}

@@ -1,0 +1,35 @@
+<div class="popup-overlay">
+
+  <div class="popup">
+
+    <button class="close-btn" (click)="close.emit()">✕</button>
+
+    <h2>Create Leave Request</h2>
+
+    <form (ngSubmit)="submitLeave()">
+
+      <label>Start Date</label>
+      <input type="date" [(ngModel)]="leave.startDate" name="startDate" required>
+
+      <label>End Date</label>
+      <input type="date" [(ngModel)]="leave.endDate" name="endDate" required>
+
+      <label>Type</label>
+      <select [(ngModel)]="leave.type" name="type">
+        <option>ANNUAL</option>
+        <option>SICK</option>
+        <option>UNPAID</option>
+      </select>
+
+      <label>Reason</label>
+      <textarea [(ngModel)]="leave.reason" name="reason"></textarea>
+
+      <div class="actions">
+        <button type="button" class="cancel" (click)="close.emit()">Cancel</button>
+        <button type="submit">Submit</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
