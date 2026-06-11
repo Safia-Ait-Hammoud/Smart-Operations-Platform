@@ -73,7 +73,7 @@ public class TaskRecommendationServiceImpl implements TaskRecommendationService 
             payload.put("required_skills", request.getRequiredSkills());
             payload.put("experience_level", employee.getExperienceLevel().name());
             payload.put("workload_percent", employee.getCurrentWorkload() / 100.0);
-            payload.put("on_time_delivery_rate", employee.getOnTimeRate());
+            payload.put("on_time_delivery_rate", employee.getOnTimeRate() / 100.0);
             payload.put("tasks_completed", employee.getTasksCompleted());
 
             try {
