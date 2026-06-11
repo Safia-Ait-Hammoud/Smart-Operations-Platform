@@ -10,6 +10,7 @@ export interface DashboardStats {
   pendingTasks: number;
   inProgressTasks: number;
   completionRate: number;
+  taskCompletionRate: number;
 }
 
 @Injectable({ providedIn: 'root' })

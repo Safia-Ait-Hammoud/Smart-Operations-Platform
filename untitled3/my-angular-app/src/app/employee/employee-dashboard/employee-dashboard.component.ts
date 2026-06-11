@@ -55,7 +55,7 @@ export class DashboardComponent implements OnInit {
   }
 
   get completionPercent(): number {
-    return Math.round(this.stats?.completionRate ?? 0);
+    return Math.round(this.stats?.taskCompletionRate ?? 0);
   }
 
   logout(): void {

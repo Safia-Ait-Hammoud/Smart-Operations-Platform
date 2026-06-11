@@ -16,5 +16,7 @@ public interface AIRecommendationRepository extends JpaRepository<AIRecommendati
     List<AIRecommendation> findByEmployee(Employee employee);
 
     List<AIRecommendation> findByTaskOrderByScoreDesc(Task task);
+    void deleteByTaskId(Long taskId);
+
 
 }

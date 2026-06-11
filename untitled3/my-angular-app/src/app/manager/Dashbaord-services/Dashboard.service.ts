@@ -11,6 +11,7 @@ export interface DashboardStats {
   inProgressTasks: number;
   totalEmployees: number;
   completionRate: number;
+  taskCompletionRate: number;
 }
 
 @Injectable({ providedIn: 'root' })

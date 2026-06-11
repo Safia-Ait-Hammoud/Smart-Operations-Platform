@@ -1,5 +1,6 @@
 package com.example.smart_ops_platform.Project_Management.service.impl;
 
+import com.example.smart_ops_platform.AI_Module.repository.AIRecommendationRepository;
 import com.example.smart_ops_platform.Project_Management.bean.Task;
 import com.example.smart_ops_platform.bean_enums.TaskStatus;
 import com.example.smart_ops_platform.Project_Management.repository.TaskRepository;
@@ -16,6 +17,8 @@ public class TaskServiceImpl implements TaskService {
 
     @Autowired
     private TaskRepository repository;
+    @Autowired
+    private AIRecommendationRepository recommendationRepository;
 
     @Override
     public List<Task> findAll() { return repository.findAll(); }
@@ -42,6 +45,8 @@ public class TaskServiceImpl implements TaskService {
     @Transactional
     public int deleteById(Long id) {
         if (repository.findById(id).orElse(null) == null) return -1;
+        Task task = repository.findById(id).orElse(null);
+        recommendationRepository.deleteByTaskId(id);
         repository.deleteById(id);
         return 1;
     }
